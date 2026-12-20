@@ -1,5 +1,12 @@
 # Changes
 
+## Version 1.1 (20 December 2026)
+
+Not yet peer reviewed.
+
+- **Text.** Version 1.1 adds Sections 9 to 17: deterministic attainment and the need for lotteries, restrictions on every optimal auction, attained price measures, two strict improvements of the menu of Section 6.1, tests for conditional menus, constraints on deterministic prices under stated hypotheses, and an audit of these proofs; sentences that called the lower-bound menu not claimed optimal or that listed now settled questions as open were updated, and the paragraph of Appendix B on what remained beyond the exact answer was removed. Two wordings were corrected: the twenty-digit lower bounds for R-hat and R_new in Section 6 now use only digits that follow from the printed bounds on R_det, and the example of Appendix A states the base prices exactly. The new sections credit the single-buyer and Bayesian results they extend; seven references were added. No other result changed. The section "How this work was carried out" is now Section 18. The new statements continue the shared counter (Theorem 5 to Theorem 21); no statement of version 1.0 changed its number.
+- **Programs.** New: `code/phase/` (`passive.py`, `passive_independent.py`, `forced.py`), `code/lower/check_lottery.py`, run by `code/verify-structural.sh`, with the reference output `code/structural-replay.txt`; `code/SHA256SUMS` remade.
+
 ## Version 1.0 (20 December 2026)
 
 First public version of "A Revenue-Optimal DSIC Auction for Two Bidders and Two Items with Independent Uniform Values: An Exact Limit Construction and Certified Revenue Bounds". Not yet peer reviewed.

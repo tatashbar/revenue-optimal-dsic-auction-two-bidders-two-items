@@ -5,8 +5,9 @@ This folder holds the programs, input data and certificates of the paper *A Reve
 ## What the programs check
 
 1. Sections 2 to 4 of the paper define a Borel optimal auction at every profile and prove equality with a convergent rational series. That proof uses no program. The programs in `grid/` check the small finite certificates (grid sizes one to four) and evaluate the finite transfer of Section 4.4.
-2. Sections 5 and 6 give an executable deterministic lower bound. The rational interpolation earns 0.87697648305164247250... and is not claimed optimal. The programs in `lower/` compute its revenue exactly and test the menu at many reports.
+2. Sections 5 and 6 give an executable deterministic lower bound. The rational interpolation earns 0.87697648305164247250... and is strictly improvable (Section 14). The programs in `lower/` compute its revenue exactly and test the menu at many reports.
 3. Section 7 proves the upper bound 154619366160837650896 / 176120502681600000000 from the integer array `upper/stream.z` and a monotonicity argument. The programs in `upper/` recompute it in integer arithmetic.
+4. Sections 9 to 17 (new in version 1.1) give structural results on optimal auctions. Most of them use no program. The programs in `phase/` compute the exact integer bounds behind Theorem 8 and the localized sale constraint of Section 11 from `upper/stream.z`, and `lower/check_lottery.py` checks the lottery variation of Section 14.
 
 ## How to run
 
@@ -35,6 +36,16 @@ sh verify.sh full
 ~~~
 
 The expanded run includes a second exact integration of the interpolated menu, more field checks, Butler's target calculation and reconstruction, and the Bayesian checks of the author's earlier text with an additional hull test. See `replay.txt` for captured output. Runtimes can vary. The final line should say "Requested checks passed." Assertions remain on except for the separate Butler run, which uses explicit error checks and also passed without -O. The much longer upstream Fang driver and the memory-intensive stream computation of the earlier text are separate commands below.
+
+### Checks of the structural results (version 1.1)
+
+Run from this folder:
+
+~~~sh
+sh verify-structural.sh
+~~~
+
+It runs `lower/check_lower.py`, `lower/check_lottery.py`, `phase/passive.py`, `phase/forced.py` and `phase/passive_independent.py upper/stream.z`. The first four Python steps use only the Python standard library; `phase/passive_independent.py` needs NumPy (the reference run used CPython 3.12.16 and NumPy 2.3.5). The two exclusion computations must both print `2471232742860947496173 / 2817928042905600000000`, the localized sale test must print `851475717617948881703` for the deleted score saving, and the last line is `Structural checks passed.` The reference output is `structural-replay.txt`. None of these programs imports code from `fang/fangrepo/` or `butler/`. `lower/check_lottery.py` imports the package's module `profile`, a name the Python standard library also uses, so it must be run from inside `lower/` and without Python's isolated mode (`-I`, `-P` or `PYTHONSAFEPATH`); `verify-structural.sh` does this.
 
 ## Try the auctions
 
@@ -74,6 +85,7 @@ The small grid files carry certificates for both the LP optimum and a projection
 | audit/ | Alternative proof of the grid upper bound, failed ray rule, proof audit and Lean inspection |
 | fang/ | Independent integration, comparison code, mathematical replay log, attribution in AUDIT.md and NOTICE.md, and the pinned source snapshot fangrepo/ |
 | butler/ | Track 2 input and original checker, independent reconstruction, original Lean project and upstream logs; NOTICE.md |
+| phase/ | Exact integer checks of Section 11: the exclusion bound computed in two ways (`passive.py`, `passive_independent.py`) and the localized sale test (`forced.py`) |
 | butler/atashbar/ | Certificates and verification scripts of the author's earlier text on the Bayesian and DSIC claims |
 
 The folder includes the inputs used in the numerical proofs. The SHA-256 digest of upper/stream.z is 6e7b3567615211b822272f6f8e3989eb37045ba5ce004e686132e4af41e8d2dd. The signed field was found with floating-point optimization. Its validity follows from exact checks on the frozen array and the proof in Section 7. To repeat the search in a fresh scratch copy of upper, with no iron36.npy present, use
