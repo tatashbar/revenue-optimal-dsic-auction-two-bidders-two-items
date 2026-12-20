@@ -1,0 +1,10 @@
+{
+  "status": "PASS_SAVED_AUDIT",
+  "candidate_sha256": "986ad35634a2e72ddedbb3095f5b9f9583738316d27f37207d3e365db85dbe8f",
+  "upper_fraction": "930318295428931/1048576000000000",
+  "target": "372431922023109/419430400000000",
+  "strict_margin": "1523019257683/2097152000000000",
+  "precision_replay_upper": "18606431629403/20971520000000",
+  "self_contained_source_check": true,
+  "int64_and_error_bounds_check": true
+}

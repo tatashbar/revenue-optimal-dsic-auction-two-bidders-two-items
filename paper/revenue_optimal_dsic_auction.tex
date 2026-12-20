@@ -1,0 +1,1814 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{array,longtable}
+\usepackage{graphicx}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={A Revenue-Optimal DSIC Auction for Two Bidders and Two Items with Independent Uniform Values: An Exact Limit Construction and Certified Revenue Bounds},pdfauthor={Tohid Atashbar}]{hyperref}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+% The numbering scheme of the first version is kept: lemmas, propositions and corollaries share the
+% theorem counter (Theorem 1, Lemma 2, Lemma 3, Corollary 4), so that reports citing these numbers stay valid.
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\prog}[1]{\expandafter\nolinkurl\expandafter{\detokenize{#1}}}  % program paths
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|_2}
+\newcommand{\UpperPrint}{0.87791803797181}
+\renewcommand{\labelitemi}{$\bullet$}
+\makeatletter   % title footnote marks: *, dagger, double dagger
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\title{\vspace{-3em}A Revenue-Optimal DSIC Auction for Two Bidders and Two Items\\ with Independent Uniform Values\\[0.6ex] \large An Exact Limit Construction and Certified Revenue Bounds}
+\author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the
+author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 20 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check \url{https://github.com/tatashbar/revenue-optimal-dsic-auction-two-bidders-two-items}.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent A seller has two goods and two bidders. Each bidder's value for each good is an independent draw, uniform between zero and one, and the seller may keep a good unsold. The auction must make truth telling a dominant strategy: reporting the true values must be best for each bidder against every report of the other. What is the largest expected revenue such an auction can earn, and which auction earns it? We study dominant-strategy incentive compatible (DSIC) auctions, possibly randomized, in which no bidder pays more than the value of what it receives. We prove that an optimal auction exists and specify one by an exact limit construction: a measurable (Borel) auction defined at every pair of reports through nested projections and limits. Its revenue, the optimal revenue, is the limit of a decreasing sequence of optimal values of finite linear programs on finer and finer grids, with an explicit error bound; the grids needed even for three correct decimals are far too large to compute. The construction is exact but not explicit: we have no finite stopping rule for the allocation at an arbitrary pair of reports and no closed form for the optimal prices. A deterministic menu with three prices earns more than 0.87697648305164; this is a lower bound, and the menu is not claimed to be optimal. A rational vector field, together with the monotonicity of each bidder's allocation in its own value, shows that no such auction earns more than 0.87791803797181. The optimal revenue therefore lies in an interval of width below 0.000942. The exact result does not rely on either numerical bound. The paper has not yet been peer reviewed.
+\end{abstract}
+
+\noindent\textbf{JEL:} D44, D82, C61, C63. \quad \textbf{Keywords:} optimal auctions, multi-item auctions, dominant-strategy incentive compatibility, revenue maximization, linear programming, certified bounds, mechanism design.
+
+\section{Introduction}\label{sec:intro}
+How much expected revenue can a seller earn from two goods and two bidders when truthful bidding must be a
+dominant strategy? We call an auction dominant-strategy incentive compatible (DSIC) when truth telling is
+optimal for each bidder against every report of the rival. This section states the answer and two numerical
+bounds that make it usable.
+
+Two additive bidders compete for two indivisible goods. All four values are
+independent uniform draws on $[0,1]$. The seller may withhold goods. Truth
+telling must be optimal against every rival report, with only the mechanism's
+lottery averaged. This paper proves that an optimal auction exists in the class of measurable
+rules. It specifies one such auction by an explicit limit construction and writes the optimal revenue as the
+limit of a decreasing sequence of finite linear programs, with an explicit error bound. It does not give a
+closed form for the optimal prices. Its numerical enclosure of the optimal revenue has width below
+$0.000942$.
+
+\begin{theorem}[Exact limit representation]\label{thm:main}
+Let $G_n$ be the optimal value of the finite linear program of Section~\ref{sec:grid} (a rational number).
+The Borel auction of Section~\ref{sec:rule} is dominant-strategy incentive compatible at every pair of
+reports and individually rational in every realized outcome. It attains the supremum of expected revenue
+over all Lebesgue-measurable, possibly randomized auctions that are dominant-strategy incentive compatible
+and individually rational. Its total expected payment is the real number
+\[
+ V=2-\sum_{m=0}^\infty (G_{4^m}-G_{4^{m+1}}),\qquad
+ 0\le G_{4^m}-V\le 22\,2^{-m}+2\,4^{-m}\quad(m\ge1).
+\]
+Every summand is nonnegative. Every such auction earns at most $V$, even if individual rationality is required only in expectation over
+the lottery.
+The rule has nonnegative payments and nonnegative truthful utility in each
+realized outcome.
+\end{theorem}
+
+The coefficients require just rational arithmetic, with an explicit stopping
+rule for the \emph{revenue} that is effective only in principle (Section~\ref{sec:grid}). The allocation uses iterated limits, a convergence
+test and a specified joint rule on exceptional profiles. It makes no choice
+of an unknown continuum optimizer. We have no effective stopping rule for
+these limits at an arbitrary report, or closed form for the optimal prices.
+The smaller finite calculations below are useful because the worst-case
+grid sizes in the theorem are enormous.
+
+\paragraph{Separate, computationally useful enclosure.}
+\[
+ 0.87697648305164 < V < \UpperPrint .
+\]
+A deterministic three-price menu (Section~\ref{sec:profile}) gives the lower bound. A rational vector
+field, coordinatewise monotonicity and item capacity give the upper bound.
+The width is below $0.000942$, about $18\%$ of the width $0.00524$ between Fang's lower bound
+$0.8765143410$ (Fang, 2026) and Butler's upper bound $0.8817556131$ (Butler, 2026).
+
+\paragraph{Comparison.} The construction of Fang (2026), whose revenue Fang encloses in
+$[0.876514341,\allowbreak 0.876514356]$, earns $0.8765143484197\ldots$ by our independent integration
+(Appendix~\ref{sec:fang-independent}). The new menu changes the
+prices and removes the lottery and reserve transformation. Butler's finer
+Track 2 certificate (Butler, 2026) gives $0.8817556131$ from a lowest-order Raviart--Thomas flux on a
+ten-by-ten grid of each bidder's own-value square. We use a different field on a finer grid and average its decreasing
+segments before enforcing both bidders' monotonicity. The exact proof is independent of both numerical certificates.
+Jiang, Parkes and Wang (2026) use the same grid linear programs. They prove that their optima do not increase
+under refinement (their Theorem~7) and lift grid duals to a continuous upper bound (their Theorem~12; $0.8919$
+on a $50\times50$ grid). They give no lower-side transfer and no matching auction.
+The extra steps are a reverse transfer preserving \emph{exact}
+incentives, simultaneous convergence of selected grid rules, and a repair
+that works even on exceptional rival slices. No priority claim is made.
+
+\paragraph{Plan of the paper.} Section~\ref{sec:model} sets out the incentive constraints, the normalization
+of payments and the implementation by a lottery. Section~\ref{sec:grid} defines the rational numbers $G_n$ and
+proves that they bound the optimum from above and, after a transfer to all reports, from below.
+Section~\ref{sec:rule} specifies the auction at every profile and completes the proof of
+Theorem~\ref{thm:main}. Sections~\ref{sec:lower} and~\ref{sec:patch} give the deterministic lower bound,
+Section~\ref{sec:field} the upper bound, and Section~\ref{sec:lit} the record of related work.
+Appendix~\ref{sec:fang-independent} recomputes the revenue of Fang's auction, and Appendix~\ref{sec:audit}
+describes the audit of the proof and the replays of earlier certificates. Section~\ref{sec:how} says how
+this work was carried out and gives the status of every result.
+
+\section{Incentives, transfers and lotteries}\label{sec:model}
+Let $D=[0,1]^2$. Write $v$ for own type, $z$ for rival report and
+$r$ for an alternative report. Each bidder's arguments are in this order,
+even when evaluating both bidders at a common profile. The utility
+$u_i(v,z)=v\cdot x_i(v,z)-p_i(v,z)$ satisfies precisely
+\begin{equation}\label{eq:support}
+ u_i(v,z)\ \ge\ u_i(r,z)+(v-r)\cdot x_i(r,z).
+\end{equation}
+Indeed the right side is the utility from reporting $r$. For fixed $z$,
+$u_i$ is the supremum of the report planes, with equality at the truthful
+plane. Thus it is convex, nondecreasing, and $1$-Lipschitz in each
+coordinate, with $x_i$ a relative subgradient even on the edges.
+Conversely these support inequalities with the payment identity give
+every deviation comparison. Summing them around a cycle eliminates the
+utilities. In particular
+$(v-r)\cdot(x_i(v,z)-x_i(r,z))\ge0$. We will use the full comparisons,
+including nonlocal ones. See also Rochet (1987).
+
+\paragraph{Normalization without a transfer restriction.}
+Start with finite expected payments of either sign. Individual rationality
+(IR) gives $u_i(0,z)\ge0$. Increase every payment on the slice by
+$u_i(0,z)$ and decrease every utility there by that constant. Monotonicity
+preserves IR and all comparisons are unchanged. With the new utility
+zero at the origin, \eqref{eq:support} at $v=0$ yields
+\[
+       0\le p_i(r,z)\le r\cdot x_i(r,z).
+\]
+The original positive part is bounded, so even a negative tail giving
+revenue $-\infty$ cannot raise the supremum. For Borel mechanisms the
+trace is Borel. For completed Lebesgue measurability, recover it almost
+everywhere in $z$ by taking means of $\min(u_i,M)$ on shrinking corner
+squares in own type, then letting the integer $M$ increase. Fubini and
+own continuity justify the means and limits. The actual trace differs
+from this measurable version on at most a null set and is measurable in
+the completion. Use the actual trace everywhere. If extended payments are admitted, IR excludes
+$+\infty$, and a payment of $-\infty$ forces that entire rival slice to
+pay $-\infty$ by truthfulness. Set that bidder to zero allocation and
+payment on those slices before normalizing. The same truncated trace test
+identifies them, and capacity only improves. The final optimum is Borel.
+
+\paragraph{Implementation.}
+For each item independently draw a uniform number on $[0,1)$.
+Give the item to bidder 1 on $[0,x_{1j})$, bidder 2 on
+$[x_{1j},x_{1j}+x_{2j})$ and otherwise withhold it, reading both
+allocations at the common profile. These disjoint intervals exist
+exactly under pointwise capacity. At report $r$ put $W=r\cdot x_i(r,z)$.
+If $W>0$, charge fraction $p_i(r,z)/W$ of the reported value of the
+realized bundle. If $W=0$, charge zero since $p_i=0$. This preserves the
+expected payment for \emph{every} report and hence every deviation payoff,
+including when the true type differs from $r$. The fraction is between zero
+and one, giving outcome-wise IR for truthful reports and no subsidies.
+Universal truthfulness conditional on the random seed is not asserted.
+
+\paragraph{Symmetry.}
+Permuting the two bidders or simultaneously exchanging the items preserves
+the constraints, prior and objective. Undoing the permutation on outputs
+and mixing uniformly over this four-element group preserves each linear
+constraint and revenue. This allows symmetric marginals with no loss.
+Our finite selections are symmetric by uniqueness.
+
+\section{The rational numbers and the two transfers}\label{sec:grid}
+Put $h=1/n$, $T_n=\{h,2h,\ldots,1\}^2$. Let $Q_n$ round up by coordinate,
+fixing grid points and sending zero to $h$. Write $Y=(x_1,u_1,x_2,u_2)$
+in joint profile order, a vector of six scalar fields. On the grid these
+are $6n^4$ real variables. Impose the following finite inequalities for
+both bidders, both items, and all $t,r,w\in T_n$:
+\begin{align}
+ x_{ij}(t,w)&\ge0,\qquad x_{1j}(t,w)+x_{2j}(w,t)\le1,\nonumber\\
+ 0\le u_i(t,w)&\le t\cdot x_i(t,w),\qquad
+ u_i(t,w)\ge u_i(r,w)+(t-r)\cdot x_i(r,w). \label{eq:grid}
+\end{align}
+Write $p_i(t,w)=t\cdot x_i(t,w)-u_i(t,w)$ and let $R_n(Y)$ be the
+sum of the two payments averaged over all $n^4$ ordered profiles.
+Define $G_n$ to be the largest $R_n$ at the vertices of this polytope.
+Equivalently, enumerate sets of $6n^4$ independent tight rows, solve by
+determinants, discard infeasible answers and take the largest value.
+The zero array is feasible and the polytope is bounded. Elementary linear
+programming gives the same maximum over the polytope. All coefficients
+of the series are thus specified by finite rational operations.
+
+\subsection{Coarsening preserves the comparisons}
+Fix independent offsets $d_i$ uniform in $[0,h]^2$. Given a normalized
+continuum mechanism, on the grid use its allocation and utility at
+$(t-d_i,w-d_{-i})$. This increases the corresponding payment by
+$d_i\cdot x_i$. A deviation from $t$ to $r$ now has exactly the original
+payoff at true type $t-d_i$ from reporting $r-d_i$. The offset must be the
+same across the alternatives. Capacity holds jointly for both bidders.
+Averaging over offsets gives a feasible grid array whose revenue is at
+least the original expected revenue, since the translated uniform grid
+mixture is uniform on the cube. In the completed-measure case the
+translations are full-dimensional and the finite averages are legitimate.
+This proves $\OPT\le G_n$ where $\OPT$ initially denotes the supremum.
+
+For a fine grid of size $bn$ use offsets uniform on
+$\{0,1/(bn),\ldots,(b-1)/(bn)\}$ independently per coordinate. The very same argument gives $G_{bn}\le G_n$. Jiang, Parkes and Wang (2026, Theorem~7) prove the same monotonicity by lifting dual solutions. In terms of step functions on
+the cube, the resulting coarse $Y$ is exactly the block average of the
+fine $Y$. \emph{Payments} are recomputed from the coarse type.
+Finally $G_1=2$ by the welfare bound and a sale of both goods for two
+on the singleton grid.
+
+\subsection{A feasible transfer to all reports}
+Fix any feasible grid array with revenue $R=R_n(Y)$ and abbreviate $Q_n$ to $Q$.
+For $w\in T_n$ define its menu utility on all of $\mathbb R^2$ by
+\[
+ H_i(y,w)=\max\big\{0,\ \max_{t\in T_n}
+                 (y\cdot x_i(t,w)-p_i(t,w))\big\}.
+\]
+It agrees with $u_i$ on the grid, is convex, and is nondecreasing and
+$1$-Lipschitz in each own coordinate. Choose $0<L<1$, $a=1-L$.
+For the two bidders take independent $S_i$ uniform on $[0,L]^2$.
+Write $Z_i=av+S_i$, $q_i=Q(Z_i)$ for the bidder reporting $v$,
+and $Z_{-i}=az+S_{-i}$, $q_{-i}=Q(Z_{-i})$. Define
+\[
+ F_i(v,z)=\frac1a\mathbb E\big[H_i(Z_i,q_{-i})-
+                         H_i(S_i,q_{-i})\big],
+ \qquad b_i(v,z)=\nabla_v F_i(v,z).
+\]
+This convex, nondecreasing utility vanishes at own zero. For each fixed
+rival grid point the menu is a finite maximum of affine functions. Its
+nondifferentiability set lies in finitely many lines. Dominated
+convergence gives both partial derivatives at every profile, including
+the boundary by extending in the own variables. They are the expectations
+of the corresponding menu slopes at $Z_i$.
+
+\begin{lemma}[Capacity after the transfer]\label{lem:capacitytrans}
+At every profile and for each coordinate $j$,
+\[
+ -2h/L \le b_{ij}(v,z)-\mathbb E x_{ij}(q_i,q_{-i})\le h/L .
+\]
+\end{lemma}
+\begin{proof}
+Fix the rival grid report and fix the other own coordinate $s$ of $Z_i$.
+Write $t$ for coordinate $j$, uniform on some $[A,B]$ of length $L$,
+and suppress the rival argument. Its averaged derivative equals
+$[H_i(B,s)-H_i(A,s)]/L$ by absolute continuity on lines. Replacing $s$
+by $Q(s)$ changes each endpoint value by a quantity in $[0,h]$,
+so it changes this quotient by at most $h/L$. Write
+$f(t)=H_i(t,Q(s))$, with the coordinates put in the proper order. At
+$Q(t)$ the specified grid slope $x_{ij}(Q(t),Q(s))$ supports $f$.
+For almost every $t$ it lies between $f'(t)$ and $f'(t+h)$ by
+monotonicity of slopes. The integrals of the two derivatives over
+$[A,B]$ differ by at most $h$, since $0\le f'\le1$ on the whole
+line. Integrating the inequalities and averaging over the fixed
+coordinates gives the claim. In particular no choice of slope on a
+grid indifference line was presumed.
+\end{proof}
+
+With $c=1+2h/L$, take the continuous-domain allocation $b_i/c$ and
+payment $(v\cdot b_i-F_i)/c$. The same rounded profile underlies both
+expectations in Lemma~\ref{lem:capacitytrans}, so the sum for each
+item is at most one after scaling. The supporting inequalities for
+$F_i/c$ give truthfulness and nonnegative payment, and $F_i/c\ge0$.
+These are expected allocations. The draws in these integrals do not enter the final lottery. All functions
+are Borel by integration of bounded Borel functions on the relevant boxes.
+
+Let $R'$ be its expected total payment. The lemma and
+$aF_i\le\mathbb E u_i(q_i,q_{-i})$ imply
+\begin{align*}
+ a(v\cdot b_i-F_i)
+ &\ge\mathbb E\big[p_i(q_i,q_{-i})
+       -(q_i-av)\cdot x_i(q_i,q_{-i})\big]-4ah/L .
+\end{align*}
+Every coordinate of $q_i-av$ is at most $L+h$. Summing over bidders
+loses at most $2(L+h)$ in that term by grid capacity. Conditional
+on the offsets, the four coordinates of $Z$ are uniform on a box of
+volume $a^4$ inside the unit cube. The total variation distance to the
+uniform law on that cube is $1-a^4\le4L$. Grid total payment lies in
+$[0,2]$, so evaluating it on $Q(Z)$ instead of a uniform grid costs at
+most $8L$ in expectation. Hence
+\[
+ acR'\ge R-10L-2h-8ah/L,\qquad
+ R\le \OPT+10L+2h+12h/L,
+\]
+using $R'\le\OPT\le 2$ and $ac\le 1+2h/L$. Now put $n_m=4^m$, $L=2^{-m}$ for $m\ge1$. This gives
+\begin{equation}\label{eq:sand}
+ G_{n_m}-D_m\le\OPT\le G_{n_m},\qquad D_m=22\,2^{-m}+2\,4^{-m}.
+\end{equation}
+In particular the series in Theorem~\ref{thm:main} converges to $\OPT$,
+with the claimed tail bound. No mechanism on an uncountable domain is
+needed to compute any term. As a concrete stopping rule, $m=b+5$ suffices
+for absolute error below $2^{-b}$ for any nonnegative integer $b$. For example, three correct decimals need $m=15$, a grid with $4^{15}$ points per coordinate and about $8\times10^{36}$ variables, so this rule is not a practical computation.
+
+\section{One exact auction at every profile}\label{sec:rule}
+We now select the coefficients of an allocation rule. An arbitrary
+sequence of grid maximizers could oscillate, and a rule recovered only
+almost everywhere would leave some deviations untreated. The following
+two limits address these issues separately.
+
+\subsection{A canonical sequence}
+For $m\ge0$ define
+\[
+ B_m=\max\big(\{5/6\}\cup
+      \{G_{4^j}-D_j:1\le j\le m\}\big).
+\]
+For a single item a second-price auction with reserve $1/2$ earns
+$1/4$ from exactly one bidder qualifying and $1/6$ from both qualifying
+(probability $1/4$ times conditional expected minimum $2/3$).
+Each bidder faces a threshold independent of their report, with any
+fixed priority at equality. Selling separately proves $5/6\le\OPT$.
+Thus $B_m\uparrow V$.
+
+Let $Y_m$ be the unique minimizer of the squared norm of $Y$ over
+\eqref{eq:grid} at $n=4^m$ subject to $R_n(Y)\ge B_m$.
+Here
+$\norm{Y}^2$ is the average over joint profiles of the sum of the six
+coordinate squares. Use the grid cells of $Q_n$ to extend $Y_m$ as a
+step function. This norm is then exactly the $L^2$ norm on $D^2$.
+Existence follows from \eqref{eq:sand} and compactness, and uniqueness
+from strict convexity. These arrays are rational too. Enumerate all
+independent subsets of inequality rows, including the empty subset.
+For rows $A$ and right side $b$, test $A^\top(AA^\top)^{-1}b$ (zero
+for the empty set), and use the feasible candidate of least norm.
+Indeed the minimizer is orthogonal to the directions of its minimal
+face, by varying in both directions. Independent tight rows spanning
+its row space therefore recover it. This is a finite prescription even
+under degeneracy.
+
+\begin{lemma}[Nested projections]\label{lem:projection}
+For $\ell\ge m$,
+\[
+ \norm{Y_\ell-Y_m}^2\le \norm{Y_\ell}^2-\norm{Y_m}^2 .
+\]
+Consequently the full sequence converges strongly in $L^2$.
+\end{lemma}
+\begin{proof}
+Let $P_m$ average on the coarse cells. By the coarsening calculation,
+$P_mY_\ell$ satisfies the coarse constraints and has coarse revenue at
+least $B_\ell\ge B_m$. Differentiate the squared norm along the feasible
+segment from $Y_m$ to $P_mY_\ell$ at its starting point. This gives
+\[
+ 0\le\langle Y_m,P_mY_\ell-Y_m\rangle
+     =\langle Y_m,Y_\ell-Y_m\rangle.
+\]
+Expanding the square proves the inequality. The squared norms are
+nondecreasing and bounded by $12$ since each allocation lies in $[0,1]$
+and each utility in $[0,2]$. Completeness gives the conclusion.
+\end{proof}
+
+\subsection{The report rule}
+These instructions use only the rational arrays just specified.
+At level $k\ge0$ let $A_k$ average on the product of the four intervals
+of length $2^{-k}$ containing the profile. Use intervals open at the left
+and closed at the right, including zero in the first interval.
+Compute the following limits of finite rational averages on each box:
+\[
+ (X^k,U^k)=\lim_{m\to\infty}A_k Y_m,
+\]
+grouping allocations and utilities by bidder. They exist on every box
+by Lemma~\ref{lem:projection} and Cauchy--Schwarz.
+
+\begin{enumerate}
+\item For bidder $i$, call $z$ good when $U_i^k(\cdot,z)$ is uniformly
+Cauchy on $D$. Set $U_i(v,z)=\lim_k U_i^k(v,z)$ when $z$ is good.
+Otherwise set $U_i(\cdot,z)=0$ on that entire slice.
+\item At the joint profile, start with the closed box $[0,1]^4$
+in allocation space, in bidder then item order. Bisect each side
+and choose the lexicographically first closed child containing
+infinitely many terms of the joint sequence $X^k$. Order children by
+their lower corners. Repeat inside the chosen box. The intersection
+is a single vector $X^\circ$. Set $x_i^\circ$ to its bidder $i$ part if
+the rival report is good for that bidder and zero otherwise.
+\item Set $p_i^\circ(v,z)=v\cdot x_i^\circ(v,z)-U_i(v,z)$. For a symmetric
+version, which we take as the final auction, average the four relabelled
+rules of Section~\ref{sec:model} at the level of marginals and expected
+payments. Use the intervals and fraction charges of that section.
+\end{enumerate}
+
+Every comparison in the uniform Cauchy test reduces to comparing two
+finite step functions on their common refinement. The test uses countably
+many tolerances and indices. Infinitely many visits is also a countable
+Borel test. A child always exists because the union of finitely many
+children covers the parent. Increasing visit indices in shrinking boxes
+show that $X^\circ$ is a joint cluster point. These operations specify a
+Borel rule, including at every boundary, without referring to a preferred
+representative of an $L^2$ equivalence class.
+
+\subsection{Why it works}
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+By taking $m$ with $2m\ge k$, each level-$k$ box is a union of fine
+cells. Average \eqref{eq:grid} over the fine points in two own boxes,
+independently, using the \emph{same} fine rival point in both comparisons.
+Each own point differs from the corresponding report by at most $d=2^{-k}$
+per coordinate. Passing to the limit in $m$ gives, at every triple,
+\begin{align}
+ U_i^k(t,z)&\ge U_i^k(v,z)+(t-v)\cdot X_i^k(v,z)-4d,\label{eq:dyadic}\\
+ 0&\le U_i^k(v,z)\le v_1+v_2+2d.\nonumber
+\end{align}
+The four allocations obey capacity jointly. Exchanging $t,v$ in
+\eqref{eq:dyadic} also gives
+$|U_i^k(t,z)-U_i^k(v,z)|\le\|t-v\|_1+4d$.
+
+For the measure calculation let $Y_\infty$ be the $L^2$ limit. The box
+averages above are those of $Y_\infty$. Dyadic differentiation gives
+convergence to it almost everywhere. By Fubini, for almost every $z$,
+utility convergence holds on a full-measure dense set of own types.
+For any $\eta>0$ take a finite $\eta$-net from this set in $\ell^1$.
+The uniform oscillation bound gives the uniform Cauchy property by
+comparison at the finitely many net points and then letting $\eta$ go
+to zero. Almost every rival is therefore good.
+
+At \emph{every} profile take the joint subsequence approaching $X^\circ$.
+For a bidder facing a good rival, pass to the limit in \eqref{eq:dyadic}.
+This gives the support inequality for every $t$ with the same selected
+slope at $v$. The limit utility is nonnegative and zero at own zero.
+A bidder facing a bad rival has identically zero utility and allocation,
+which satisfy all comparisons. Even if exactly one rival is bad, zeroing the allocation of
+the bidder facing that rival only weakens capacity. No other bidder's support
+inequality changes. This proves the pointwise claims before relabelling.
+Section~\ref{sec:model} proves them after averaging and realization.
+
+Finally the rule before relabelling agrees almost everywhere in allocations
+and utilities with $Y_\infty$, since at convergence points the joint
+cluster point is unique. The functional
+$\mathcal R(Y)=\int\sum_i(v_i\cdot x_i-u_i)$ is continuous on $L^2$.
+Here $v_i$ is the actual own vector of bidder $i$ in the joint integral.
+Replacing it by the upper corner costs at most $2/4^m$ in total
+by capacity. Hence
+\[
+ B_m-2/4^m\le\mathcal R(Y_m)\le G_{4^m},
+ \qquad
+ \mathcal R(Y_\infty)=V.
+\]
+Relabelling preserves this number. This is the revenue of the specified
+auction, equal to the upper bound for every competitor.
+\end{proof}
+
+\begin{corollary}[Minimal norm]\label{cor:unique}
+Among normalized optimizers, the marginal allocations and expected payments of this auction uniquely minimize
+$\int\sum_i(x_{i1}^2+x_{i2}^2+u_i^2)$ up to changes on null sets. Several lotteries can realize those same marginals.
+\end{corollary}
+\begin{proof}
+Coarsen any normalized maximizer. Its block averages are feasible for each
+projection because their coarse revenue is at least $V$. Averaging can
+only reduce squared norm. Pass to the limit and use strict convexity on
+the convex set of optimal arrays. Each relabelling has this same norm
+and therefore agrees almost everywhere.
+\end{proof}
+\subsection{What a finite stage produces}\label{sec:finite}
+There is also a sequence of auctions defined on the whole cube, with an
+effective price for truncation in expected revenue. At $m\ge1$, apply the
+transfer in Section~\ref{sec:grid} directly to $Y_m$ using $L=2^{-m}$.
+Write $\widetilde Y_m$ for its allocations and utilities. Then
+\[
+ V-2D_m \le B_m-D_m \le \mathcal R(\widetilde Y_m)\le V,\qquad
+ \widetilde Y_m\longrightarrow Y_\infty\quad\text{in }L^2.
+\]
+Each finite rule is exactly feasible and truthful, with normalized
+payments. At rational reports, the averages in this rule require only
+rational linear comparisons, polygon areas and integrals of affine
+functions. Indeed each rival box is cut by the grid and the own box
+by finitely many menu indifference lines. Merge identical planes first.
+The surviving tie lines have area zero. The file \prog{code/grid/transfer.py}
+evaluates these integrals by polygon clipping. It includes a test of the
+first smoothed projection and the realized payments.
+
+To prove convergence, let $T_L f(v,z)=\E f(av+S_1,az+S_2)$ on the
+full array in joint bidder order. Jensen and the box change of variables
+give $\|T_L\|_{2\to2}\le a^{-2}$. On continuous functions $T_L$ tends
+uniformly to the identity by uniform continuity. Density and the uniform
+operator bound for $L\le1/2$ therefore give
+$T_LY_m\to Y_\infty$ in $L^2$.
+Lemma~\ref{lem:capacitytrans} bounds the allocation difference before
+scaling by $2h/L$ per coordinate. For the utility,
+\[
+ |aF_i-(T_Lu_i^m)(v,z)|\le 2h+2L,
+\]
+where $u_i^m$ denotes the utility component of $Y_m$.
+Indeed rounding up changes the menu utility by at most $2h$, and
+$0\le H_i(S_i,q_{-i})\le2L$ by nonnegative prices. Since $a,c\to1$,
+these errors vanish even after scaling. The revenue bound follows from the transfer estimate, since $X/(ac)\ge X-4h/L$ for $0\le X\le2$, and $B_m\ge G_{4^m}-D_m$.
+
+\paragraph{A small exact check.}
+The supplied finite certificates give
+\[
+ G_1=2,\qquad G_2=25/16,\qquad G_3=109/81,\qquad G_4=1257/1024 .
+\]
+In particular the first term subtracted from two is $791/1024$. The values $G_2$ and $G_4$ agree with the exact grid optima $1.5625$ and $1.2275$ reported in Table~2 of Jiang, Parkes and Wang (2026), which also reports $1.0574$ and $1.0212$ for $n=8,10$.
+Only sizes one and four in this list belong to the chosen subsequence.
+At size one the projection has all four allocations $5/24$ and utilities
+zero, by symmetry and the $5/6$ floor. Each finite witness checks every
+inequality and expresses the gradient of the maximized linear revenue
+or negative half squared norm as a nonnegative combination of tight
+constraint normals. Concavity then proves optimality. No finite
+extrapolation from these checks enters the formula for $V$.
+\section{An improved deterministic lower bound}\label{sec:lower}
+
+The following auction has revenue $R_{\rm det}$ satisfying
+\[
+  0.87697507707142297244 < R_{\rm det} < 0.87697507707142297245.
+\]
+It changes Fang's menu construction. It identifies the two singleton
+thresholds $a=A$, increases the split cost, removes the fee and the lottery
+region, and dispenses with the initial reserve transformation. Importantly, it
+retains a separate bundle floor $t+c$ in the constrained menu. This floor
+becomes active at the new prices.
+
+\paragraph{Rule at all reports.}
+Use the following rational constants and quadratic function.
+\[
+ \begin{gathered}
+ A=2/3,\quad \kappa=0.442812,\quad q=0.189791,\quad b_0=0.861929,
+ \qquad G(k)=5/6+3k^2/4,\\
+ d=G(\kappa)-\kappa,\qquad c=d-q,\qquad b=A+c,\qquad s=A+d.
+ \end{gathered}
+\]
+Against a report $w$ write $t=\max w$, $\rho=\min w$, $z=t+\rho$.
+The high item of $w$ is called scarce, with item 2 high at equality.
+The other item is called safe. Offer empty at zero and the scarce
+singleton, safe singleton and bundle at prices $P,B,C$, respectively.
+The formulas use the original reports.
+\[
+\begin{array}{c|ccc}
+ &P&B&C\\ \hline
+ t\le d &\max(A,z-c)&\max(A,z-c)&\max(b_0,z)\\[2pt]
+ t>d &\max\{A,t+\min(q,(\rho-c)_+)\}&C-t+q&
+           \max\{z,t+c,G(t-q)\}
+\end{array}
+\]
+Each bidder retains only the empty choice if maximum utility is zero,
+and all maximizers otherwise. Use the lexicographically first feasible
+pair of retained choices, ordering bidders by index and choices by empty,
+item 1, item 2, bundle. Charge the displayed price of each chosen option.
+
+\paragraph{Why this pair exists.}
+Set $T=\kappa+q$, $u=1-q$. By direct substitution,
+\[
+ 0<c<\kappa<d<T<A<u<b_0<1<b<2d,\quad
+ G(c)<2d,\quad G(A-q)<b,\quad G(1-q)<1+c.
+\]
+In particular $G(t-q)\le t+c$ on $[A,1]$ by convexity.
+Classify a report as $Q$ if $t\le A$ and $z\le b$ and as base otherwise.
+A $Q$ report with $t\le d$ gives prices $A,A,\max(b_0,z)$.
+For a $Q$ report with $t>d$ the scarce price is $A$ since
+$t+\rho-c\le A$. The safe price satisfies $B\ge\max(d,\rho+q)$
+and $C-B=t-q$.
+
+Against a base report the prices equal
+\[
+ H=\max(0,t-A,z-b),\qquad
+ P_j=H+\min(A,s-w_{3-j}),\qquad C=H+b,
+\]
+where $P_j$ is the singleton price for physical item $j$.
+Indeed, for $t\le d$ the base condition gives $z>b$, so both singletons
+cost $z-c$. For $t>d$ we have $C=\max(z,t+c)$ because if $t\le A$ then
+$G(t-q)\le G(A-q)<b<z$, and otherwise the bound on $[A,1]$ applies.
+The singleton formulas now follow by separating $\rho\le d$ and $\rho>d$.
+
+For two base reports, maximize total reported value minus cost over
+feasible assignments, with costs $0,A,b,s$ for no sale, a single item,
+one bundle and a split, respectively. For either bidder the maximum
+conditional on that bidder receiving a specified set, less $H$, equals
+their value for the set minus its menu price. Thus a common maximizer
+gives a feasible pair of menu maximizers. Replacing every zero-utility
+choice by empty preserves feasibility and satisfies the retention rule.
+
+For a $Q$ report $w=(t,\rho)$ with item 1 high and a base report
+$v=(x,y)$, the bidder of type $w$ can buy only item 1 positively.
+In fact both base singleton prices are at least $d$, the low coordinate
+is at most $b/2<d$, and the bundle costs at least $b$. A purchase therefore
+requires $t>d$. For $y\le d$ its price is at least $\max(x,x+y-c)$.
+If $v$ consumes item 1 as a singleton, $x>A\ge t$.
+If it buys the bundle, $x+y>C\ge t+c$. Either precludes a positive
+purchase of item 1 by $w$. For $y>d$ the base price of item 1 is at least
+$x+q$. A bundle for $v$ requires $x\ge C-B=t-q$ by comparison with safe,
+and its scarce singleton requires $x>A$. Again no conflict is possible.
+
+For two $Q$ reports, among singleton choices only safe can give positive utility,
+and then both reports must have high coordinate above $d$ and the high
+items must differ. Thus two singletons are disjoint. Two positive bundle
+purchases are impossible since $C\ge z$ in both menus.
+If $v=(x,y)$ buys safe against $w=(t,\rho)$ as above, then
+$y>B\ge \rho+q$ and item 2 is high for $v$. A bundle for $w$ would
+require $\rho\ge y-q$ by comparison with its safe option, a contradiction.
+This exhausts all cases, including positive ties. The finite comparisons
+give a Borel selection. Any deviation selects from the same menu while
+truth attains its maximum, proving every DSIC inequality. Empty guarantees
+participation and prices are nonnegative. There is no randomization.
+
+\paragraph{Conditional revenue and the price choice.}
+In computing areas only, clip each singleton price to one.
+The resulting $P,B$ satisfy $\max(P,B)\le C\le P+B$.
+For $t\le d$ this follows from $C\le 2d<2A$ and the displayed menu.
+For $t>d$, $C\ge t+c$ and $C\ge z$ imply $C\ge P$,
+while $C-B=t-q>0$ before clipping. Also $P\ge t$ after clipping.
+If $B$ is clipped, use $C\le t+1$, which follows from
+$G(t-q)\le G(1-q)<1+c$ and $t>d>c$.
+Clipping can change choices only on null own-type edges.
+The conditional expected payment is
+\[
+ F(P,B,C)=P(1-P)(C-P)+B(1-B)(C-B)
+   +C\left[(1-C+P)(1-C+B)-\tfrac12(P+B-C)^2\right].
+\]
+Indeed a scarce sale needs $x\ge P$ and $y\le C-P\le B$,
+and similarly for safe. The bundle region is the rectangle
+$x\ge C-B$, $y\ge C-P$ with the triangle $x+y<C$ removed.
+The formula holds also for $C>1$. As a check on the construction,
+$\partial_P F=(P-C)(3P-2)$ and
+$\frac{d}{dC}F(A,C-k,C)=2(G(k)-C)$.
+Thus $G$ gives the stationary bundle price when the upgrade threshold is
+held fixed. These one-menu derivatives imply no global optimality.
+
+\paragraph{Exact integral.}
+For $0\le z\le 2d$ let $p=\max(A,z-c)$ and set
+\[
+ L(z)=\tfrac12\min(z,2d-z)F(p,p,\max(b_0,z)).
+\]
+The factor is the length of the feasible $t$ interval at fixed
+$z=t+\rho$ on $0\le\rho\le t\le d$.
+For $d<t\le A$ write $m=\max(c,G(t-q)-t)$, $r=b-t$.
+We have $m\le r\le d$ since $G(t-q)\le G(A-q)<b<2d$.
+For $A<t\le1$ write $e=\min(d,1+c-t)$, $\ell=\min(t,u)$.
+Splitting at the price and clipping thresholds gives
+\begin{align*}
+ M(t)={}&mF(A,m+q,t+m)+\int_m^r F(A,y+q,t+y)\,dy\\
+       &+\int_r^d F(t+y-c,y+q,t+y)\,dy
+         +\int_d^t F(t+q,y+q,t+y)\,dy,\\
+ N(t)={}&cF(t,d,t+c)+\int_c^e F(t+y-c,y+q,t+y)\,dy
+           +\int_e^d F(1,y+q,t+y)\,dy\\
+       &+\int_d^\ell F(\ell+q,y+q,t+y)\,dy
+           +\int_\ell^t F(1,1,t+y)\,dy .
+\end{align*}
+Two bidders and the two orderings of the opposing coordinates give
+\[
+ R_{\rm det}=4\left(\int_0^{2d}L(z)\,dz+
+               \int_d^A M(t)\,dt+\int_A^1 N(t)\,dt\right).
+\]
+All inner integrands have degree at most three. Split $L$ at
+$d,b_0,b$, $M$ at $T$ and $N$ at $u$.
+Indeed $G(t-q)-t$ decreases for $d\le t\le A$ and equals $c$ at $T$.
+Every resulting outer integrand has degree at most eight, by substitution
+of endpoints of degree at most two in primitives of total degree at most
+four. The included \prog{code/lower/check_lower.py} integrates the interpolating
+polynomials with rational weights, checking all monomial moments and
+repeating the calculation with two extra degrees. It gives
+$\lfloor 10^{20}R_{\rm det}\rfloor=87697507707142297244$
+and a nonzero remainder. The rational integral above is an exact revenue
+formula, independent of any search tolerances.
+\section{A further gain from changing reciprocal prices}\label{sec:patch}
+
+Keep the constants of Section~\ref{sec:lower}. The following additional
+change yields the stronger deterministic lower bound
+\[
+ 0.87697648249641475692<R_{\rm new}<0.87697648249641475693.
+\]
+The key observation is that an opponent with a sufficiently low second
+coordinate cannot win a bundle. This lets us reduce a safe singleton price
+below $d$ in selected menus. We adjust other singleton prices so that the
+new bundle sales remain feasible.
+
+\paragraph{The modified rule.}
+Let $L=b_0-A$, $E=0.0106$, $W=0.0475$. For $a\ge A$ define
+\[
+ e(a)=E\big(1-(a-A)/W\big)_+,\qquad h(a)=a+c-e(a).
+\]
+Write $\pi(z)=A$ for $z\le h(A)$ and $\pi(z)=h^{-1}(z)$ otherwise.
+The inverse is unambiguous since $h$ is continuous, strictly increasing
+and unbounded. Against an opponent $w$ use the previous bundle price $C$,
+except that $C=h(t)$ when $t>A$ and $\rho<L$.
+For $t>d$ use the safe price $B=C-t+q$. For every other singleton
+(both when $t\le d$, only scarce otherwise) charge
+\[
+ P_j(w)=\max\{A,w_j,\min(w_j+q,\pi(z))\}.
+\]
+Use the same empty option and selection rule as before.
+
+\paragraph{All-profile feasibility.}
+The constants satisfy $0<E<\min(q,c-L)$, $A-E>T$,
+$G(c)>b_0$ and $A+c-E>b_0$. In particular $C\ge z$ even in
+a modified menu. Each singleton price is at least its corresponding
+opposing coordinate. Two positive singleton sales cannot conflict,
+and two positive bundles are impossible.
+
+Every bundle sale requires both own coordinates to be at least $L$.
+Indeed $C-B=t-q>c$ when $t>d$. For the other prices, if the maximum
+is attained by $A$, use $C\ge b_0$. If attained by $w_j>A$,
+use $C\ge t+c-E$. Otherwise a price above $A$ is at most $\pi(z)$,
+so $C-P_j\ge z-\pi(z)\ge c-E>L$. Comparing bundle with each
+singleton gives the assertion, including ties.
+
+Suppose $v$ receives the bundle against $w$. All prices for singletons
+against $v$ are at least $d$, since $\min v\ge L$ precludes the bundle
+price reduction there. Thus only a coordinate $w_j>d$ can conflict.
+Now $t>d$ and $C(w)$ minus the price of the other item is at least
+$w_j-q$. For the scarce item this is equality, and for the safe item use
+$C(w)\ge z$ and the scarce price bound $t+q\ge A$.
+Hence $v_j\ge w_j-q$. If $j$ takes the safe-price formula against $v$,
+its price is at least $v_j+q\ge w_j$. Otherwise its price is at least $A$,
+and if $w_j>A$ then
+\[
+ v_1+v_2>C(w)\ge h(t)\ge h(w_j)
+ \quad\Longrightarrow\quad \pi(v_1+v_2)>w_j.
+\]
+The displayed maximum defining $P_j(v)$ then also gives at least $w_j$.
+This rules out every conflict. Measurability, DSIC, realized participation
+and nonnegative charges follow by the same menu argument.
+
+\paragraph{Exact gain.}
+Without the reduction $e$, these formulas recover the previous menu:
+in the free region $z-c\le w_j+q$ for both items. The formula $F$
+continues to apply. The singleton changes outside the reduced menus
+only increase prices, and they leave $C$ above each price by the
+upgrade bounds. In the reduced menus the scarce price remains $t$ since
+$z<h(t)$, and $C=t+c-e(t)$, $B=d-e(t)$ satisfy $C-B=t-q<t$.
+Write $D=3q^2/4-(d-1/2)$. In the ordered opponent triangle,
+the gain on the reduced menus for each $A<t<A+W$ is
+\[
+ L\big[F(t,d-e(t),t+c-e(t))-F(t,d,t+c)\big]
+ =L\big[(-2D+3q(t-A))e(t)-e(t)^2\big].
+\]
+
+For the other change integrate the marginal cost of raising a singleton
+price through level $a$, namely $(3a-2)(C-a)$ by the derivative of $F$.
+Fix its physical item and denote the corresponding opposing coordinate by
+$x$, the other by $y$. Up to endpoints, crossing a level $A<a<A+W$
+occurs exactly when
+\[
+ a-q<x<a,\qquad h(a)<x+y<a+c.
+\]
+Indeed these are precisely the floor, cap and inverse-price comparisons.
+They imply $y<d$, so either $x$ is high or both coordinates are at most $d$
+and the singleton formula applies. Conversely no other coordinates can
+cross that level. There is no clipping since $a<1$.
+Put $x=a-r$, $x+y=a+c-s$; then $0<r<q$, $0<s<e(a)$,
+with unit absolute Jacobian and $c-E<y<d$. In particular no reduced
+bundle price applies on this strip.
+
+Here $C=a+c-\min(r,s)$. To see this, if $x\le d$ then
+$C=x+y>b_0$ and $r>s$ since $a-E>T>d$. If $x>d$ then
+$C=\max(x+y,x+c)$, since for $x\le T$ one has
+$G(x-q)\le T+c<h(A)$ and for $x\ge T$ one has
+$G(x-q)\le x+c$ by convexity and the endpoint bounds.
+Thus, writing $e=e(a)$, the total cost density for one physical item
+over the full opposing square is
+\[
+ (3a-2)\int_0^e\int_0^q (c-\min(r,s))\,dr\,ds
+ =(3a-2)(qce-qe^2/2+e^3/6).
+\]
+Where both prices change, the derivatives are independent of the other
+singleton price, so the costs add. There are two bidders and two items
+in this cost, and two bidders and two opposing orientations in the gain.
+Consequently
+\begin{align*}
+ R_{\rm new}-R_{\rm det}
+ &=4\int_A^{A+W}\!\left[
+ L\big((-2D+3q(a-A))e-e^2\big)
+ -(3a-2)(qce-qe^2/2+e^3/6)\right]da\\
+ &=\frac{421627497535341829207}{300000000000000000000000000}.
+\end{align*}
+The included \prog{code/lower/check_patch.py} evaluates this polynomial of degree
+at most four and separately integrates the unsimplified price differences
+and the two triangles cut by $r=s$ in the cost integral.
+\subsection{Optimizing a continuous price adjustment}
+\label{sec:profile}
+The triangular reduction in Section~\ref{sec:patch} can be sharpened
+slightly. This also tests a continuous family of menus without assuming
+that stationary prices for the separate menus are jointly feasible.
+
+Allow $e(A+x)=f(x)$ with $0\le f\le E$, continuous, nonincreasing on
+$[0,\infty)$ and zero from $H=1/20$ onwards. Keep the inverse-price
+adjustment. The proof above applies unchanged: $h$ is strictly increasing,
+$h(A)\ge A+c-E>T+c$, $A+H+q<1$, and the same crossing strips follow
+directly by comparing $h(a)$ and $a+c$ with $z$. In particular no
+derivative of the inverse is required. By the preceding integration the
+gain over $R_{\rm det}$ is $4\int_0^H g(x,f(x))\,dx$, where
+\[
+ g(x,y)=a(x)y-b(x)y^2-xy^3/2,\qquad
+ a(x)=-2DL-3xq(c-L),\quad b(x)=L-3xq/2>0.
+\]
+Put $X=-2DL/[3q(c-L)]$. Direct substitution gives
+$0<X<H$ and $0<-D<E<c-L$. The maximizing reduction in this family is
+\[
+ f_*(x)=
+ \begin{cases}
+ \displaystyle\frac{a(x)}{b(x)+\sqrt{b(x)^2+3xa(x)/2}}&0\le x<X,\\
+ 0&x\ge X.
+ \end{cases}
+\]
+Indeed $g_{yy}\le-2b(H)<0$. The derivative at zero height changes sign
+at $X$, and $g_y$ decreases in $x$ since
+$-3q(c-L)+3qy-3y^2/2<0$ on $[0,E]$. Hence the positive root of
+$g_y=0$ decreases from $-D$ to zero and is admissible. The original
+triangular choice differs on a positive interval, so the gain is strict.
+
+\paragraph{A rational, executable version.}
+Take $x_j=jX/64$ for $j=0,\ldots,64$. At each knot take the largest
+multiple of $10^{-12}$ below or equal to $f_*(x_j)$, tested by
+$g_y(x_j,y)\ge0$. Interpolate linearly to obtain $\hat f$, zero beyond
+$X$. This is still admissible. Denote its revenue by $\widehat R$.
+The resulting bounds are
+\[
+ 0.87697648305164247250<\widehat R
+ \le R(f_*) < 0.87697648305164251420 .
+\]
+Indeed the gain integrand for $\hat f$ has degree at most four on each
+interval. The additional gain at each $x$ before the factor four is at
+most $g_y(x,\hat f(x))^2/(4b(H))$ by the quadratic tangent bound,
+which integrates a polynomial of degree at most six. The rational program
+\prog{code/lower/profile.py} integrates both, and checks the gain separately with
+the unsubstituted menu formula. The upper endpoint here concerns only
+this restricted family. The joint threshold certificate below applies to
+all mechanisms.
+
+\paragraph{Independent check.}
+The alternative program \prog{code/lower/profile-direct.py} reconstructs all 65
+heights with integer square roots and integrates the actual price changes
+on the opposing square. On each linear section the change of variable
+$z=t+c-e(t)$ has constant positive Jacobian. Split the resulting region
+at $z=A+c$ where necessary. The price differences are cubic or lower
+on strips with affine boundaries. After integration in one variable the
+degree is at most four, so five equally spaced nodes with normalized
+weights $(7,32,12,32,7)/90$ suffice. This gives the same rational
+$\widehat R$ as the price-level calculation. The file
+\prog{code/lower/auction.py} evaluates this rule at rational reports.
+\section{A continuum upper certificate on 36 intervals per coordinate}\label{sec:field}
+This is an independent numerical upper bound. The grid here parametrizes
+a vector field against the \emph{original} mechanism. It does not
+discretize the incentive constraints. Our construction combines the
+radial score and stream idea in Fang (2026), the rectangular flux representation used by Butler (2026), and monotonicity along entire value lines. The argument uses only expected allocations, item capacity, monotonicity of each own allocation in its own value at a fixed rival report, and nonnegative utility. It therefore bounds all randomized DSIC mechanisms with individual rationality in expectation, a class larger than the one in Theorem~\ref{thm:main}.
+
+\subsection{Accounting and slack}
+Hold the rival fixed. Off an own null set the gradient of the convex
+utility is the chosen allocation. For Lebesgue measurable rules the
+calculations suffice for almost every rival, by Fubini. Integrating
+$v\cdot\nabla u-u$ gives
+\[
+ R_i(z)=\int_0^1[u(1,t)+u(t,1)]\,dt-3\int_D u.
+\]
+For a piecewise affine vector field $F$ on a rectangular partition,
+assume continuous normal components across own faces, first and second
+component traces $F_j=0$ at $v_j=0$, $F_j=1$ at $v_j=1$, and
+$\operatorname{div}_v F\le3$. Then
+\begin{equation}\label{eq:field}
+ \int_D F\cdot x-R_i(z)=\int_D(3-\operatorname{div}_v F)u\ge0.
+\end{equation}
+This follows from integration by parts along lines on each rectangle.
+Internal contributions cancel. Upper traces at least one and lower traces
+at most zero would add nonnegative boundary terms.
+No continuity in the rival is used.
+
+Raising a score after this step is valid by $x_j\ge0$. Also, on a cell
+where a score decreases affinely in its own value, replace it by its
+mean on that interval. The original covariance with $x_j$ is nonpositive
+by the two-report inequality. Indeed twice the covariance is the mean
+product of differences at two independent points. Thus this operation
+can only increase the integral against the mechanism. Denote the new
+scores by $f_{ij}$ and let $\pi_j=\max(0,f_{1j},f_{2j})$. Capacity gives
+a final nonnegative slack at each profile and item of
+\[
+ \pi_j(1-x_{1j}-x_{2j})+\sum_i(\pi_j-f_{ij})x_{ij}.
+\]
+These terms separate exclusion where the divergence inequality is strict,
+monotonicity where a decreasing score was flattened, unsold positive-price
+capacity, and assignment to a lower score. For example, equality forces
+constant allocation almost everywhere along strictly decreasing segments,
+and any fractional sale requires a tie with the other recipient or seller
+when the pointwise maximum is used.
+
+\subsection{Field and data}
+Set $N=36$, $D_0=10^8$. For own cell indices $i,j$ and rival cell indices
+$k,l$ in $\{0,\ldots,N-1\}$, use the following first-component values on
+vertical faces $i=0,\ldots,N$:
+\[
+ \begin{split}
+ b_{0j}&=0,\qquad
+ b_{ij}=\frac{3i}{2N}-\frac N2
+ \begin{cases}1/i& j<i,\\ i/[j(j+1)]& j\ge i\end{cases}
+ \quad(i>0),\\
+ F^1_{ij;kl}&=b_{ij}+
+ \frac{H_{i,j+1;k,l}-H_{i,j;k,l}}{D_0}.
+ \end{split}
+\]
+Interpolate linearly from face $i$ to $i+1$ within the cell.
+For the second component exchange both pairs of item indices and
+interpolate in the second own coordinate. For the other bidder exchange
+own and rival roles. The integer array $H$ vanishes when either own vertex
+index is $0$ or $N$, and $H_{i,j;k,l}=-H_{j,i;l,k}$.
+In \prog{code/upper/stream.z}, decompress with zlib and read the strict
+upper triangle in row order as signed little-endian 32-bit integers.
+The row index is $(i-1)N+k$ and column index $(j-1)N+l$ for
+$1\le i,j<N$, both starting at zero. Supply the opposite triangle by
+antisymmetry and put zeros on the diagonal.
+
+The two mixed differences of $H$ cancel. The traces at zero and one
+are zero and one. To check the divergence write $b_{ij}=3i/(2N)-N a_{ij}/2$.
+Off the diagonal with $0<i<j$, the first forward difference of $a_{ij}$
+is $1/[j(j+1)]$ and the swapped difference is its negative. This also
+holds at $i=0<j$. For $i=j>0$ both differences vanish. At $i=j=0$
+both equal one. Thus the divergence is exactly three except on the first
+own square, where it is $3-N^2$. In particular the excluded corner enters
+\eqref{eq:field} with a \emph{positive} slack coefficient.
+
+\paragraph{Exact evaluation.}
+Only after using \eqref{eq:field} replace $b_{ij}$ by
+$\lceil D_0 b_{ij}\rceil/D_0$ and flatten decreasing score segments.
+Treating the rounded field as the original flux would fail the
+divergence test on 496 of the 1296 own cells.
+For one item on a joint cell the resulting scores are independent
+uniform intervals $[a,b],[c,d]$, with constants allowed. Endpoints are
+in units of $1/(2D_0)$. For CDFs $F_1,F_2$ of those intervals,
+\[
+ \E\max(0,X,Y)=M-\int_0^M F_1(s)F_2(s)\,ds,\qquad
+ M=\max(0,b,d).
+\]
+On each interval between breakpoints integrate the product of two linear
+functions exactly using one-sided endpoints. The checker rounds up each
+cell mean in endpoint units to a multiple of $10^{-10}$, weights by
+$N^{-4}$, and doubles for the two goods. This gives
+\[
+ U_{\rm point}=
+ \frac{1474642306458459716476385}{1679616000000000000000000}
+ <0.87796395512931.
+\]
+\prog{code/upper/check_upper.py} uses integer arithmetic. A separate calculation
+in \prog{code/upper/stream-audit.py} uses joint survival functions on all ordered
+cells and agrees exactly. \prog{code/upper/second.py} checks divergence directly
+and integrates without the preliminary ceiling, giving
+$0.87796394790939$ as another upper bound.
+
+\subsection{A tighter bound by optimizing over thresholds}
+\label{sec:threshold}
+The pointwise maximum forgets that a bidder's probability of getting
+an item is nondecreasing in its value, even across distant cells.
+Retain this condition for one bidder at a time. Use the same
+rounded scores with decreasing segments replaced by their means.
+
+For item 1 fix the second-value cells $j,l$, one for each bidder, and
+the first-value cell $k$ of bidder 2. Write $s\in[0,1]$ for bidder 2's
+fractional position in $k$. In cell $i$ of bidder 1's first value let
+$a_i\le b_i$ be the two endpoint scores for bidder 1. Let $c_i,d_i$
+be the corresponding scores for bidder 2 as its own value traverses
+$k$, with bidder 1 in cell $i$. Thus bidder 1 has score
+$A_i(t)=a_i+(b_i-a_i)t$ at fractional position $t$.
+Write
+\[
+ m_i=(a_i+b_i)/2,\qquad v_i(s)=\max\{0,c_i+(d_i-c_i)s\},
+ \qquad P_i(v)=\int_0^1\max\{A_i(t),v\}\,dt.
+\]
+Ignoring the common cell length $1/N$, an upper bound along this line is
+\[
+ B_{jlk}(s)=
+ \max_{0\le i<N}\left\{
+ \sum_{h<i}v_h(s)+P_i(v_i(s))+\sum_{h>i}m_h\right\}.
+\]
+Indeed, for bidder 1's allocation probability $q$, capacity bounds the
+other bidder's contribution by $(1-q)v_i(s)$. For fixed remaining
+coordinates, two-report IC makes $q$ nondecreasing in the first value.
+By $q=\int_0^1\mathbf{1}_{\{q>r\}}\,dr$, the resulting integral is
+an average over threshold rules, including always and never allocating.
+A threshold in cell $i$ yields the two displayed sums. Within that cell,
+$A_i(t)$ is nondecreasing, so a threshold attains the integral of the
+maximum, with either choice on ties. This proves the bound. All endpoints
+of $s$ here are one-sided evaluations of the formula on the fixed cell.
+
+Each $B_{jlk}$ is convex in $s$, since maxima and integrals preserve
+convexity. Use $K=32$ equal subdivisions and let
+\[
+ T_{jl}=\sum_k\sum_{r=0}^K \omega_r B_{jlk}(r/K),\qquad
+ \omega_0=\omega_K=1,\quad \omega_r=2\ (0<r<K).
+\]
+Secants bound each integral from above. Interchanging bidder roles
+bounds the same block by $T_{lj}$, since the scores respect their
+exchange. The two inequalities apply separately to every mechanism.
+After the two other values have been integrated over their cells,
+and using the identical bound for item 2, we obtain
+\[
+ \OPT\le \frac{2}{2KN^4}\sum_{j,l}\min\{T_{jl},T_{lj}\}
+ \le \frac{603986813144257826}{687970713600000000}
+ <0.87792518083180 .
+\]
+\prog{code/upper/threshold.py} uses endpoints in units of $1/(2D_0)$, with
+$D_0=10^8$. At each quadrature node it rescales the two own endpoints
+and $v$ to integers $a,b,v$ in units of $1/(2D_0K)$. In the finer units
+$1/(4D_0K)$, the cell contribution $P$ is $a+b$ if $v\le a$, $2v$ if
+$v\ge b$, and otherwise $2v+(b-v)^2/(b-a)$, rounded upward. The script
+starts with all cells assigned to bidder 1 and moves the threshold
+one cell at a time, checking the possible interior gain. The denominator
+is $4D_0K^2N^4$, including both items. The proof needs neither a numerical
+optimizer nor a finite-grid approximation to an incentive constraint.
+\subsection{A joint bound using both bidders' thresholds}
+\label{sec:boththreshold}
+A stronger relaxation keeps monotonicity for both bidders on the same
+array. It still uses the rounded scores with decreasing segments
+replaced by their means. For item 1, fix the remaining value cells
+$j,l$ and take $M=NK$. Sample the two first-item values on a square
+array at
+\[
+ \big((x+\alpha)/M,(y+\beta)/M\big),\qquad
+ 0\le x,y<M,\qquad 0<\alpha,\beta<1.
+\]
+The same offsets are used for every entry. Integrating the array average
+over the two offsets recovers the continuous integral exactly by change
+of variables. The other two values can be held fixed anywhere inside
+their cells, since the scores depend only on their cell labels.
+
+Write $A_{xy},B_{xy}$ for the two scores. The first bidder's allocation
+$q_1$ is nondecreasing along each row in $x$, the second bidder's $q_2$
+along each column in $y$. For $r$ uniform on $(0,1)$ give a point to
+bidder 1 if $q_1>r$ and to bidder 2 if $q_2\ge 1-r$. These choices cannot
+overlap, and their means are $q_1,q_2$. Thus a deterministic selection
+of disjoint row and column suffixes gives at least the fractional
+weighted sum for some $r$. Empty suffixes are allowed.
+
+Consider paths from $(0,0)$ to $(M,M)$ using right and up steps.
+An up step at $(x,y)$ allows bidder 1 any suffix of row $y$ beginning
+at or beyond $x$. A right step there allows bidder 2 any suffix of
+column $x$ beginning at or beyond $y$. The choices are disjoint,
+since whichever of the two steps comes later cannot claim their
+intersection. Conversely, let $L_y$ and $J_x$ be the row and column
+suffix starts of any disjoint selection, using $M$ for empty. Take
+the up step for row $y$ at horizontal position
+$\min_{s\ge y}L_s$. These positions are nondecreasing. If $J_x<M$,
+every $L_s$ with $s\ge J_x$ exceeds $x$ by disjointness. The right
+step for column $x$ therefore occurs by height $J_x$. This path
+admits all the given choices.
+
+Define $D(x,y)$ as the maximum remaining sum from a vertex to the
+end. It equals zero on $x=M$ or $y=M$. The recursion is
+\[
+ D(x,y)=\max\left\{
+ D(x,y+1)+\max_{a\ge x}\sum_{t=a}^{M-1} A_{ty},\
+ D(x+1,y)+\max_{b\ge y}\sum_{t=b}^{M-1} B_{xt}
+ \right\},
+\]
+where suffix starts may equal $M$. Write $W_{jl}(\alpha,\beta)=D(0,0)$.
+Each fixed selection has affine score in the two offsets, since each
+point stays in its original cell. Thus $W_{jl}$ is convex on the
+closed square, using the affine extensions from within each cell.
+The four-corner mean bounds the integral above by two applications of
+the secant inequality. These endpoint scores need no assumptions on
+allocations at the cell boundaries. Symmetry doubles the item bound,
+and
+\[
+ \begin{aligned}\OPT&\le \frac{2}{4N^2M^2}
+ \sum_{j,l}\sum_{\alpha,\beta\in\{0,1\}}W_{jl}(\alpha,\beta)
+ \\&=\frac{154619366160837650896}{176120502681600000000}
+ \ <\ 0.87791803797181
+ \qquad(K=64).\end{aligned}
+\]
+The checker \prog{code/upper/path.py} uses \prog{code/upper/path.cpp} for the recursion.
+It reads the same field, rescales endpoint units to $1/(2D_0K)$ and
+uses integer arithmetic. Hence the final denominator is $4D_0N^4K^3$.
+Transposing the array exchanges the two bidders and their offsets,
+so it suffices to sum over $j\le l$ with multiplicity two off the
+diagonal. The checker bounds every intermediate sum by twice the number
+of points times the largest absolute encoded score and verifies that it
+fits in a signed 64-bit integer. The final sum uses arbitrary precision.
+An alternative recursion in \prog{code/upper/path-audit.cpp} subtracts the
+opportunity cost of reserving each point for a row from the best
+column-suffix baseline. It obtains the same integers.
+
+\subsection{Testing the proposed allocation from the scores}\label{sec:diagnostic}
+The following diagnostic uses the simpler rule of Section~\ref{sec:lower}
+before any further price modifications. At the $36^4=1{,}679{,}616$
+joint cell centers, the comparisons with the rounded and flattened
+field give the same counts for each item.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Comparison at the center & Count per item\\\midrule
+Unused despite a positive score&15,081\\
+Awarded at negative score&5,948\\
+Awarded below the rival's score, own score nonnegative&16,052\\
+Pointwise maximizing, including ties&1,642,535\\\bottomrule
+\end{tabular}
+\end{center}
+The first bidder's maximal utility is zero at 816,270 centers.
+These counts in \prog{code/upper/diagnose.py} locate disagreements. They are
+neither continuum masses nor an estimate used in the proof. Many center
+profiles lie on total-value ties.
+
+The pointwise virtual winner itself fails. In units of $1/72$ take
+$z=(55,71)$ and change the own report from $(67,51)$ to $(71,51)$.
+The first-good scores, in units of $1/(4D_0)$, change from
+$(520585468,518991672)$ to $(486699054,487294900)$ in bidder order.
+The first bidder loses the first good when its value rises with the
+second unchanged. The strict signs persist in small neighborhoods
+within the cells. Thus a two-report incentive cycle rules out this
+candidate, even up to null modifications. Both threshold tests use this monotonicity. Even the joint test drops
+incentives linking goods.
+The exact series proof avoids assuming those relaxations are tight.
+\section{Related work}\label{sec:lit}
+The table lists the related records as of 20 December 2026. Dates in the table are in
+2026. References link to pinned sources. The middle column gives the
+earliest record located and the latest version inspected. A commit
+date alone does not establish when a repository became public. Mirror
+postings count once. Replay refers to the numerical checks in the
+appendices.
+
+\begingroup\small\renewcommand{\arraystretch}{1.19}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.175\linewidth}>{\raggedright\arraybackslash}p{.23\linewidth}p{.5\linewidth}}
+\toprule
+Record & Dates and version & Result, scope and audit status\\\midrule
+\endhead
+Jiang, Parkes and Wang (2026)
+& 8 Jun, arXiv v1
+& Theorem 12 gives a lifted uniform grid upper bound. Reported
+$0.8919$ in this model. Original learned array not replayed.
+See the repair below.\\
+EconCS Bench (2026)
+& 18 Jun, file last changed 9 Nov \texttt{5fe2cb4}, head 11 Dec
+& Asks for some continuous product instance, allowing unit demand or
+additivity, with nonnegative payments. Status partial, citing
+Liu et al. The present instance is within its scope. Our limit description is not a closed form, and we do not claim that it meets either stated goal.\\
+Fang (2026)
+& 26 Aug commit, current bracket 7 Sep, revision 14 Sep \texttt{fb8a122},
+release 5 Oct
+& Same four uniforms, withholding, expected transfers. Reserve
+$83/10000$. Lower $0.8765143410$, upper on all mechanisms
+$0.882351585489$. Replayed mathematics and independently integrated
+the auction. The fixed-rule upper is distinct.\\
+Liu, Liu and Wang (2026)
+& 8 Oct, v2 on 23 Nov
+& Theorem A gives a deterministic optimum for two-point marginals,
+competing against randomized rules. Its support restriction excludes
+this benchmark. Statement checked.\\
+Butler (2026)
+& 26 Nov, v5.0.0 \texttt{5472caf}
+& Track 2 finer DSIC upper $0.8817556131$ replayed. Separate Lean
+separation uses a coarser bound. Track 1 is unit demand with
+$L+U^2$ values.\\
+Atashbar (2026a)
+& 28 Nov, v1.5 on 3 Dec, \texttt{f83e24e} and Hexagon v1 on 19 Dec
+& Bayesian bracket $[0.893600608274,0.893926593180]$ and an earlier
+Fang field reevaluated at $0.884476380$ for DSIC. Numerical checks
+replayed. The gap paper credits Butler for earlier separation.\\
+Okada and Mikami (2026)
+& 28 Nov, v2 on 3 Dec, Lean \texttt{5765570} on 28 Nov
+& Theorem 1 requires complete sale. Theorem 2 allows withholding for
+a sufficiently large shift. Linked formalization covers the older
+threshold. Statements checked.\\
+Yin (2026)
+& 13 Dec, arXiv v1, repository \texttt{b36be83} on 14 Dec
+& Theorems 1--2 characterize the Bayesian optimum and prove strict
+loss under dominant strategies for all $n,d\ge2$. No DSIC optimizer
+identified. Statements and proof structure checked.\\
+Atashbar (2026b)
+& 18 Dec, Hexagon v1
+& Appendix A uses specialists plus one flexible buyer. With two goods
+there are three buyers and an asymmetric law. Reported additive optimum
+$107/32+\sqrt2/24$. Statement checked.\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\paragraph{Sources and versions.}
+The Zenodo records \href{https://doi.org/10.5281/zenodo.24789767}{Atashbar v1.5} (all versions 10.5281/zenodo.24637319) and \href{https://doi.org/10.5281/zenodo.25143133}{Yin v1} (all versions 10.5281/zenodo.25143132) were read through the Zenodo interface.
+We did not read Adachi (2027) in full. We test the specific ray rule discussed
+by Yin and attribute no general conclusion to that paper.
+
+The gap repository's
+v1.1 corrected the domain of its positive slack statement and Fang
+provenance. Its v1.4 credited Butler. We know of no exact solution
+for the stated unshifted, optional-sale instance.
+Revision identifiers and audit links are in the bibliography and
+companion files.
+
+\paragraph{Where the hypotheses matter.}
+In Okada--Mikami v2 let values be uniform on $[c,c+1]$.
+A split penalty of $1/3$ relative to bundles yields the stated
+compulsory-sale optimum $2c+637/810$. The optional-sale theorem adds a
+bundle reserve $2c+\eta$, $\eta=(\sqrt{4c^2+6}-2c)/3$,
+and gives $2c+637/810+\eta^3/12+3\eta^5/40$ for $c\ge91/15$.
+Substitution of $c=0$ in the latter theorem is invalid. In the former,
+$637/810$ is already below separate selling with withholding.
+Yin's Bayesian comparisons average over a rival before testing deviations.
+Atashbar's and Butler's realized participation constructions preserve
+interim transfers for their Bayesian menus. Realized participation alone
+does not strengthen a Bayesian incentive inequality.
+
+\paragraph{Earlier routes and a local repair.}
+The screening and field methods draw on Rochet (1987) and Giannakopoulos and Koutsoupias (2018). GemNet (Wang, Jiang and Parkes, 2024) makes learned menus compatible by grid price adjustments with a safety margin. Its Table~2 reports $0.878$ for this setting, and Jiang, Parkes and Wang (2026) quote $0.876$ for it. Neither value is certified, and three decimals are insufficient for a fine ranking. A value of $0.878$ is compatible with our enclosure only if the unrounded revenue lies below $0.877918$. For several bidders and items, Gonczarowski and Weinberg (2021, Appendix~A, Open Problems~2 and~3) leave open whether approximately DSIC auctions can be made exactly DSIC with negligible revenue loss. Our transfer does not settle that question, since it starts from an exactly incentive-compatible array for the discretized prior.
+For Jiang, Parkes and Wang (2026), distinguish the uniform upper bound (33) from the pointwise within-cell identity stated after their Theorem~12 (equation and theorem numbers as in the PDF of arXiv v1). In our reading that identity needs an extra term; the bound (33) itself still holds by the following argument. Independently spreading the
+endpoints in (24) leaves an extra term. For a grid parent $w$ and mesh
+$\Delta$, the incoming coordinate mean in a cell is its upper endpoint
+minus $\Delta/2$. Substituting into the score gives, coordinatewise,
+\[
+ \Phi(v)=\Phi_{\rm grid}(w)-(w-v)+
+ \alpha(w)\,[v-(w-\Delta/2)],
+\]
+where $\alpha$ is incoming mass divided by grid mass. For two equally
+likely points $1/2,1$ with the top mass sent to the bottom and all
+accumulated mass then sent to the sink, the extra term is $-1/8$ at
+$v=1/8$. The stated upper inequality still follows. Apply the finite
+dual to the shifted payments of Section~\ref{sec:grid} at a fixed
+common offset, then subtract the allocation-dependent payment adjustment
+\emph{before} maximizing virtual welfare. This leaves exactly
+$\Phi_{\rm grid}-d$ on the right. Average the offsets. No limiting
+exchange of optimizers is required. A small correction in a lifted upper
+inequality does not by itself furnish a feasible reverse transfer or
+an attaining rule. Our proof is independent of the interpretation of
+the convergence claim in that paper.
+\appendix
+\section{Fang's benchmark and an independent revenue enclosure}
+\label{sec:fang-independent}
+
+\paragraph{Record.}
+The source is Jiarui Fang's \emph{An Explicit Mechanism and Primal--Dual Revenue
+Certificates for a Two-Bidder, Two-Item Auction}, GitHub
+\href{https://github.com/Baymax-ray/two-bidder-two-item-dsic-certificates/tree/fb8a1222446c0543bd9f875b142ccbc32c3c1833}{commit \texttt{fb8a122}}.
+The oldest commit found is dated 26 August 2026 and has weaker bounds.
+Commit \texttt{00c9ec4} already states the current bracket on 7 September.
+The manuscript and citation file give 14 September (version 1.5.1).
+Tag \texttt{v1.0.0} resolves to the same 14 September commit as the main
+branch. The GitHub release is dated 5 October. Commit dates alone cannot
+establish when the files became public. The original model uses jointly measurable
+allocation probabilities, integrable expected payments, and pointwise
+incentives and participation with respect to the internal lottery.
+This section reconstructs Fang's rule. The integration below uses a separate
+calculation on the actual own-type square.
+
+\subsection{Menus and ties}
+Unless specified otherwise, use the seed coordinates. Set
+\[
+ A=2/3,\quad d=1/2,\quad c=157/500,\quad q=d-c,\quad
+ a=A+q^2/2,\quad b=a+c,\quad s=a+d,
+\]
+\[
+ b_0=(4-\sqrt2)/3,\quad T=1-2c/3,\quad U=5/3-2c,\quad
+ m=3421/10000,\qquad \lambda=4/5.
+\]
+Write $t=\max w$, $r=\min w$, $z=t+r$ for the rival report $w$.
+Call its high item scarce and the other safe, designating item 2 scarce on
+ties. Define
+\[
+ g(x)=\lambda(m-x){\bf1}_{[c,m]}(x),\quad
+ h(x)=x+q+g(x),\qquad J=g(c).
+\]
+For $d<t\le A$ the least $x$ with $h(x)\ge t$ is
+\[
+ k(t)=
+ \begin{cases}
+ c & t\le d+J,\\
+ (t-q-\lambda m)/(1-\lambda)&d+J<t<m+q,\\
+ t-q&t\ge m+q.
+ \end{cases}
+\]
+Thus $x\ge k(t)$ implies $h(x)\ge t$, including on the plateau.
+Each menu offers empty for zero, the scarce and safe singletons at $P,B$
+and the bundle at $C$.
+\begin{itemize}
+\item For $Q=\{t\le A,\ z\le b\}$ and $t\le d$ use
+$P=B=A$ and $C=\max(b_0,z)$. Call this free $Q$.
+For the remainder of $Q$ use $k=k(t)$ and
+\[
+ C_0(k)=5/6+3k^2/4,\quad C=\max(C_0(k),z,k+h(r)),\quad
+ P=A,\quad B=\min(A,C-k).
+\]
+\item For $E=\{A<t<T,\ r<c\}$ set
+$\delta=9(T-t)(U-t)/16$, $\ell=(3t-2)/2$, $\beta=\ell/(\ell+\delta)$.
+Use $(P,B,C)=(t,d+\delta,t+c+\delta)$ and offer the additional
+allocation $(1,\beta)$ in scarce/safe order for $t+\beta c$.
+\item Everywhere else (base), set $H=\max(0,t-a,z-b)$ and
+\[
+ P=H+\min(a,s-r),\quad B=H+\min(a,s-t)+g(r),\quad C=H+b+g(r).
+\]
+\end{itemize}
+Retain only empty at zero maximum utility, and retain all maximizers
+otherwise. Choose the lexicographically first feasible pair of retained
+options, bidder 1 first. Put empty first, followed by singletons in physical
+order for free $Q$ and base, safe then scarce otherwise, then bundle, then
+the lottery if present.
+
+\paragraph{Price checks.}
+For constrained $Q$, write $K=A-q$ and $r_*=b-A$.
+On $[c,K]$, $C_0(k)-k$ decreases from below $A$ to above $d$.
+Off the fee support $k+h(r)\le z$. On the support, for $r\le r_*$,
+\[
+ C_0(k)-k-h(r)\ \ge\ C_0(K)-K-h(r_*)=37/5000000.
+\]
+For $r\ge r_*$ on the support, use $k\le b-r-q$.
+The resulting lower bound $C_0(b-r-q)-(b-r-q)-h(r)$ has derivative
+at least $\lambda-3K/2>0$ on the interior. Hence $C=\max(C_0(k),z)$.
+Also $C_0(k)-k\ge d+g(k)$ by monotonicity off the support and
+by checking the minimum at $c$ on the support. Thus $C_0(k)\ge t+c$.
+In the constrained menu $B\ge h(r)$ when uncapped.
+When capped $B=A$ precludes a positive purchase by a $Q$ type.
+For $E$ let $Y=c+\delta+\ell$ and $j=t-\ell=1-t/2$.
+Here $c<Y<d<d+\delta<A$ and $d<j<A$.
+Indeed $\delta+\ell$ increases up to $q$ at $T$ and
+$\delta(A)=3q^2/4$. A maximizing lottery needs $c\le y\le Y$ and
+$x\ge j$, by comparison with scarce, bundle and empty, where $x,y$
+denote own scarce and safe values.
+
+\subsection{Checking simultaneous choices}
+For base against base, first delete the fee. Maximize total reported
+value minus costs $0,a,b,s$ for no sale, one singleton, one bundle,
+or a split. Optimizing the other bidder's bundle conditional on one's
+own gives exactly the uncharged menu prices relative to empty. Any joint
+maximizer supplies feasible conditional choices. Removing a zero-utility
+choice in favor of empty keeps feasibility.
+The uncharged singleton sum exceeds the bundle price by at least $q$.
+Indeed when neither, one, or both coordinates exceed $d$, use respectively
+$H\ge0$, $H\ge t-a$, or $H\ge z-b$. Adding $g$ to safe and bundle
+allows a maximizing subset of each chosen option. Empty and scarce
+remain optimal if chosen. For a chosen safe singleton, comparison with
+bundle implies the scarce singleton gives strictly negative utility,
+so safe or empty works. For a chosen bundle every replacement is a subset.
+This proves the base assertion even at ties.
+
+Now let $w=(t,r)$ be a $Q$ or $E$ report in physical order and $(x,y)$
+the other report, in the base region. In the base menu $w$ can buy
+only its high item positively. For $Q$ use $z\le b$, $r\le b/2<d$
+and singleton prices at least $d$. For $E$ use $r<c$ and bundle
+upgrade at least $c$. The uncharged high price facing $w$ is at least
+$\max(x,x+y-c)$ when $y\le d$, and at least $x+q$ when $y>d$.
+A free $Q$ type must be empty. For constrained $Q$ and $y\le d$,
+a rival purchase using the high item requires $x\ge A$ or
+$x+y\ge C_0(k)\ge t+c$. For $y>d$, a positive high purchase by $w$
+would imply $x<t-q<d<y$, making that item subject to the fee and the
+price at least $h(x)$. The other buyer needs $x\ge k(t)$ for a bundle
+or scarce singleton, excluding this conflict.
+For $E$ against base with $y\le d$, the analogous three necessary
+conditions are $x\ge t$, $x+y\ge t+c+\delta$, or $x+\beta(y-c)\ge t$.
+Each makes the base high price at least $t$. When $y>d$ the lottery
+is impossible and any bundle needs $x\ge t-q$.
+
+For $Q$ against $Q$, any positive singleton is an uncapped safe
+purchase on the buyer's own high item. Two such purchases use different
+items. Both bundles cannot be positive because $C\ge z$ in both
+menus. If a safe purchase has value $y>B\ge h(r)$, the contrary bundle
+would require $r\ge k(y)$, a contradiction. Here $y>d$ and the other
+menu is constrained. For $E$ against $Q$, a $Q$ buyer facing $E$ can
+buy only safe. Its bundle utility is at most $a-t-\delta<0$.
+For $y\ge c$ its lottery utility is at most $A-t+\beta(a-A)<0$,
+since $(t-A)/\beta=t-A+2\delta/3$ increases from $a-A$.
+For $y<c$ scarce dominates the lottery. Positive safe purchase requires
+$y>d$, hence the reverse constrained menu needs a scarce value at least
+$k(y)\ge c$ for any conflict, impossible for the $E$ low coordinate.
+Two $E$ types with matching high items can buy only scarce, and only
+the strictly higher value buys. With opposite orientations the own
+scarce value lies below $c$, ruling out scarce, bundle and lottery.
+These cases use strict positivity only where zero utility selects empty.
+
+The finite comparisons give a Borel rule. Each selected conditional
+option maximizes utility over a fixed menu, including at ties. The prices
+and upgrade thresholds are positive, and the lottery needs both values
+positive. No zero coordinate receives an item.
+
+\paragraph{Reserve.}
+At actual reports replace every coordinate $v$ by
+$\hat v=(v-\tau)_+/(1-\tau)$ with $\tau=83/10000$.
+Keep the selected seed allocation $X$ and charge expected payment
+$(1-\tau)p+\tau\sum_j X_j$ for seed payment $p$.
+The actual utility of any option is at most its scaled utility for
+$\hat v$, with equality for the truthful selection by zero exclusion.
+This proves the incentive and participation requirements through the clamp,
+including $v=\tau$. The report transformation can put positive mass on
+every zero face.
+
+\subsection{Direct conditional integration}
+The calculation in \prog{code/fang/independent.py} avoids using earlier face
+moment enclosures. Let $D_\tau(t,r)$ be a single bidder's expected payment
+with uniform \emph{actual} values facing the transformed rival $(t,r)$.
+Write $f=1-\tau$, $p=\tau+f\min(P,1)$, $v=\tau+f\min(B,1)$,
+$w=2\tau+fC$. The ordinary three-price menu contributes
+\[
+ p(1-p)(w-p)+v(1-v)(w-v)
+ +w\left[(1-w+p)(1-w+v)-\frac{(p+v-w)^2}{2}\right].
+\]
+Indeed singleton regions are rectangles and the bundle region is a
+rectangle missing a triangle. Clipping prices above one affects no
+positive-area choices. The inequalities $\max(p,v)\le w\le p+v$
+follow directly for $Q,E$. For base, before scaling, the two upgrades are
+$c+(r-d)_++g(r)$ and $c+(t-d)_+$, at most one. Use also $C\le2$
+and the bundle discount, which together handle clipping of both prices.
+
+For $E$ add $f^2\delta\ell(f\ell+\tau)/2$.
+To see this in the seed square, let $L=\delta+\ell$ and $e=1-t$.
+The lottery is chosen on $c\le y\le c+L$, $x\ge t-\beta(y-c)$,
+of area $eL+\ell L/2$. The old purchases there were scarce on area
+$e\delta$ and bundle on area $e\ell+\ell^2/2$. Subtracting the old
+revenue and number of items from the new totals gives
+$\delta\ell^2/2$ and $\delta\ell/2$, respectively.
+This entire region scales in area by $f^2$ and the reserve payment adds
+$\tau$ per expected item. Independence and symmetry now give
+\[
+ R_\tau=2\left[\tau^2D_\tau(0,0)+2\tau f\int_0^1D_\tau(t,0)\,dt
+ +2f^2\int_0^1\!\int_0^tD_\tau(t,r)\,dr\,dt\right].
+\]
+In particular, coalesced opponent reports on axes contribute explicit
+terms. The own-type integration already counts the corresponding own faces.
+
+\paragraph{Certificate.}
+For this integration alone replace $b_0$ by a rational within
+$\epsilon=10^{-36}$, checked by squaring. All conditional utility
+functions change by at most $\epsilon$. Integration by parts on the
+two own coordinates expresses expected payment as the two upper-edge
+utility integrals minus three times the square integral, so this costs
+at most $10\epsilon$ for both bidders.
+Split the $t$ axis at $d,d+J,m+q,A,a,T,1-q$. On each interval
+use the following cuts in $r$, retaining those in $[0,t]$:
+\[
+ 0,\ t,\ c,\ m,\ d,\ 1-q,\ b-t,\ 1+c-t.
+\]
+Add $b_0-t$ below $d$, or $C_0(k)-t,A+k-t$ between $d$ and $A$.
+These exhaust the maxima and minima. In particular $H$ changes at
+$t=a$, $z=b$, $r=c$. In the region $H=z-b$, clipping scarce occurs at
+$z=1+c$ for $r\le d$ and $t=1-q$ otherwise. Safe can clip only at
+$r=1-q$. Outside this region base prices need no clipping. The line
+$r=0$ needs only the stated $t$ splits.
+
+All cuts are quadratic or lower. The program proposes extra $t$ splits
+near pairwise intersections and proves the order on each accepted interval
+using endpoint and vertex minima of the differences. Unresolved strips
+have total area below $10^4\epsilon$, and are charged between zero and
+eight times that area for the two-bidder integral. In each accepted cell
+each price is linear in $r$ and at most quadratic in $t$ with no mixed
+terms. The formula is cubic in prices and the lottery correction has
+degree at most four. Substituting $r$ as an affine interpolation of
+the two cuts and including its Jacobian yields degrees at most three
+in the interpolation variable and eight in $t$. The program checks
+the required monomial moments for both open quadrature rules exactly.
+With rational arithmetic and outward rounding it gives
+\[
+ \begin{aligned}
+ 0.8764641644717980499449061130 &\le R_0 \le 0.8764641644717980499449061131,\\
+ 0.8765143484197072913641092909 &\le R_\tau \le 0.8765143484197072913641092910 .
+ \end{aligned}
+\]
+These upper endpoints apply only to the specified rules.
+\subsection{When polynomial corrections cannot give equality}\label{sec:obstruction}
+Fang's predecessor calculations test strict slack on particular lottery
+boxes. There is also a qualitative obstruction independent of the
+particular coefficients. Suppose an upper proof uses
+\[
+ R\le \int\sum_{i,j}\phi_{ij} X_{ij}
+ \le\int\sum_j\max(0,\phi_{1j},\phi_{2j})
+\]
+with integrable coefficients. On a measurable region $D$ suppose that,
+apart from null sets, each coefficient has the form
+\[
+ \phi_{ij}=\frac{(3r_i^2-1)v_{ij}}{2r_i^2}+P_{ij}(v),
+ \qquad r_i=\max(v_{i1},v_{i2}),
+\]
+where each $P_{ij}$ selects from a countable collection of polynomials
+in the four values. Then equality forces deterministic allocation of
+each item almost everywhere on $D$.
+
+Indeed, discard the coordinate ties and zeros and fix each bidder's
+high coordinate and the polynomial choices. For either rival $k\ne i$,
+multiply $\phi_{ij}$ or $\phi_{ij}-\phi_{kj}$ by $2r_i^2r_k^2$.
+In the resulting polynomial in $r_i$, the constant term is
+$-v_{ij}r_k^2$ when $j$ is the low item. When $j$ is the high item,
+the linear coefficient is $-r_k^2$. Neither is an identically zero
+polynomial. A nonzero polynomial has a null zero set by induction
+on dimension and Fubini, and countably many such sets are still null.
+Thus the itemwise maximum is unique almost everywhere. Equality in
+the second integral requires placing all the mass on that maximizer,
+including withholding when the seller wins.
+
+This applies to Fang's polynomial stream correction and boxwise
+incentive terms where neither bidder lies in the switch region
+\[
+ [0,.43]^2\ \cup\ ((.43,.5]\times[0,.35])\
+ \cup\ ([0,.35]\times(.43,.5]).
+\]
+For example take transformed values $(.755,.075,.900,.325)$ and
+actual values obtained by applying $v=\tau+(1-\tau)\hat v$.
+Both rival reports are outside that region. The second bidder faces
+$E$ with own $x>t$ and $c<y<c+\ell+\delta<d$. Its unique choice is
+the lottery. The first bidder faces base prices at least $.911$ for
+item 1, $.511$ for item 2 and $1.225$ for the bundle, so takes empty.
+The strict inequalities persist locally. Consequently these rules and
+any rule preserving this open lottery region cannot attain equality
+with coefficients of this form there. This only excludes that route
+to a matching proof. Limits of polynomial corrections need not have
+the same property.
+\section{Proof audit and replication boundaries}\label{sec:audit}
+
+\paragraph{Scope of review.}
+Separate AI-assisted checks reconstructed the transfers and attacked
+the convergence argument, exceptional reports, rational checks and
+allocation compatibility. These were internal checks, without external
+peer review. No result depends on an unavailable Lean build.
+Theorem~\ref{thm:main} uses no computer-assisted inequality.
+The pointwise prescription requires infinite operations.
+
+\paragraph{Adversarial checks on the limit argument.}
+\begin{itemize}
+\item The grid upper proof translates all reports by the same offsets.
+Independent offsets on the two ends of a deviation would change its
+payoff. The reverse proof instead averages a convex menu, then scales
+both the utility and its gradient. Capacity holds for the resulting
+marginals at every profile, even if individual menu draws would conflict.
+\item The projection comparison requires the rising lower levels $B_m$.
+Using maximizers at successive grid sizes would not justify that
+the projected point is feasible for the preceding maximizer face.
+The projection estimate controls the entire tail, with no assumed
+pointwise convergence of grid optimal actions.
+\item Only the identification of expected revenue uses an almost-everywhere
+limit. The support inequalities are first averaged at each finite box
+size. Independently taking cluster points for the two bidders could
+break feasibility. For example the sequence of allocations
+$(1,0),(0,1),(1,0),\ldots$ for a single good has both coordinatewise
+limsups equal to one. The joint selection and whole-slice zero rule
+avoid this.
+\end{itemize}
+
+\paragraph{Failed constructions with exact inputs.}
+On a one-good grid $\{1/2,1\}$ a price of $3/4$ is truthful. Extending
+by ceiling makes value $3/5$ buy for $3/4$ despite the option of
+reporting $1/2$. Conversely, give a bidder the good for $3/4$ just when
+own report is $1$ and the other report is $1/2$. This grid rule is
+truthful. Rounding only the opponent down and allowing each bidder to
+choose optimally from the resulting menu would sell twice at
+$(4/5,4/5)$. Withhold the second good to embed these tests.
+
+In Section~\ref{sec:patch} lowering only the bundle and safe prices
+also fails. Take $w=(0.678,0.1)$ and $v=(0.56,0.46)$.
+Type $v$ strictly wants both goods since $h(0.678)<1.02$ and
+both singleton utilities are negative. Under the original opposing
+singleton price $1.02-c<0.678$, type $w$ strictly wants item 1.
+The corrected $\pi(1.02)>0.678$ removes the conflict.
+The report checkers test 9,025 ordered profiles in each of two versions,
+with nonlocal comparisons and explicit cycle tests for the triangular
+version. They supplement the all-report proof. The file \prog{code/upper/path-small.py}
+also compares both recursions with enumeration of every row threshold
+on all 256 sign patterns for a pair of $2\times2$ arrays and on 256
+further array and offset combinations.
+
+
+For another two-report test, from Yin's Appendix~F, which applies the virtual VCG rule of Adachi (2027) to this instance (Section~4.2 there), put
+$\phi(v)=(3-\|v\|_\infty^{-2})v/2$ off zero.
+Integrating $u(v)-u(0)=\int_0^1 v\cdot x(tv)\,dt$ along rays gives
+$R_i=\int\phi\cdot x-u(0)$ by substitution. The rule
+maximizing this score against $z=(1/5,9/10)$ gives only item 1 to
+$r=(2/5,4/5)$ but nothing to $s=(1/2,1/5)$. Incentives would require
+$1/2\le p(r,z)-p(s,z)\le2/5$. The file \prog{code/audit/audit.md}
+extends this to disjoint positive-volume boxes and proves a relaxed
+score deficit of at least $81/78125000$. This concerns the ray score,
+not Yin's Bayesian optimum.
+
+\subsection{Reproduction of the comparison certificates}
+\paragraph{Fang.}
+The original mathematical driver passed, including the 46-entry
+predecessor package, both full upper traversals, the 13 V5 mathematical
+checks, the selected reserve and implementation tests. The explicit
+upper arithmetic gives less than $0.882351585489$. This replay relies
+on the author's analytic inequalities and on directed binary64 steps
+in one traversal. We checked the assembly separately without writing
+a second exhaustive traversal. The original revenue enclosure lies
+within $[0.87651434102706,0.87651435542406]$.
+Appendix~\ref{sec:fang-independent} independently narrows it.
+The package contains the source snapshot under its original license,
+except for its compiled manuscript. We did not rebuild that manuscript.
+
+\paragraph{Butler.}
+For the $N=10$ certificate the first component's face table has indices
+$(k,l,i,j)$ and denominator $10^5$. The second component swaps the two
+item coordinates of both types. Check the two exterior traces and
+$N(\Delta_i F^1+\Delta_j F^2)\le3$ on every cell. Apply
+\eqref{eq:field} and the itemwise maximum. The author's polygon integral
+and an independent CDF computation agree as rational numbers, giving
+\[
+ 0.881755613079467687272356<U_{10}\le0.881755613079467687272357.
+\]
+All 10,000 cells have divergence deficit $\sigma\ge10^{-4}$.
+In component $j$ subtract $\tfrac12\int_{v_j}^1\sigma(t,v_{-j})\,dt$
+on that own slice, with the rival fixed. This increases divergence to
+three, keeps right traces one, lowers left traces and lowers scores.
+The resulting upper is at most $0.88145459644092$, or
+$0.88144890968883$ after averaging decreasing segments. This explains
+part of the original slack independently of the 36-grid computation.
+
+The Lean separation data are different. The $72$ equal-area own
+triangles carry an allocation matrix with denominator $18$. The
+checker tests capacity, interim utility domination on every triangle
+vertex, and prices computed from the common utility table. Affinity
+extends these tests to each closed triangle. Choosing the first
+containing triangle handles all boundaries. For a report, multiply the
+realized bundle value by the ratio of tariff to interim reported value,
+zero at zero value. This gives nonnegative payments and realized IR and
+preserves the Bayesian comparisons. The four-grid field on the DSIC
+side has denominator $1920$. A product of one-dimensional trapezoid
+bounds for the convex maximum, with weights $(1,2,2,2,1)/8$, gives
+\[
+ \mathrm{BIC\ witness}=62105/69984 >
+ 2324277/2621440\ \ge\ \OPT.
+\]
+This is an independent arithmetic reconstruction. The finer ten-grid
+inequality is not a consequence of the reported Lean check.
+
+\paragraph{Atashbar.}
+The certificate tests for the 1,119 Bayesian menu regions, their convex
+hulls, the higher-order Bayesian upper field and the earlier Fang field
+were run. The lower is greater than $0.8936006082746258$, the Bayesian
+upper is $140602495705489729/157286400000000000$, and the earlier DSIC
+field gives less than $0.884476380$.
+We did not rerun the explicit flow-table generator. Instead the checked
+prefix inequalities suffice. For each good the demand of bidder cells
+of total probability $a$ is bounded by $a-a^2/2$ by sorting interim
+probabilities and interpolating prefixes by concavity. For two
+sets with masses $a,b$, combined demand is at most
+$a+b-(a^2+b^2)/2\le a+b-ab$, the mass of adjacent joint profiles.
+Connect ordered cell pairs with capacities equal to their masses to
+the respective bidder cells. These are exactly the cut inequalities.
+Max-flow/min-cut supplies the required marginals. The interim payment
+ratio above applies. Together with Section~\ref{sec:boththreshold}
+this gives a Bayesian advantage greater than $0.0156825703028$ in
+this model. Such a strict inequality alone does not determine the DSIC
+optimizer.
+
+\subsection{Formalizations and remaining limitations}
+\begin{itemize}
+\item Butler's \texttt{AuctionSep.main\_theorem\_equal\_ex\_post\_ir}
+uses the integrability, incentive and capacity definitions in
+\texttt{Problem.lean}. We inspected its dependencies and reconstructed
+the two numerical sides above. The upstream checker logs report
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\item Yin's \texttt{UniformResult.independent\_uniform\_optimal} is a
+Bayesian optimization statement. \texttt{Economics.Discount.strict\_order}
+compares suprema. The source has 205 axiom queries. The guide reports
+the same three axioms. Both projects use Lean 4.36.0.
+\item Okada--Mikami's Lean 4.35.0 project uses the earlier critical shift
+of approximately $7.93635$, not the later $91/15$. Its entry point
+checks for axioms outside the same three. The no-reserve revenue
+calculation by itself does not certify complete-sale optimality.
+\end{itemize}
+The local source scans found no explicit \texttt{sorry}, \texttt{admit}
+or new axiom in the inspected proof modules. Build attempts stopped
+because \texttt{lake} and Lean were absent, with about 1.3 GiB free
+for toolchains and dependencies. We did not recompute transitive axioms.
+See \prog{code/butler/README.md} and \prog{code/audit/audit.md} for revisions,
+commands and distinctions between source inspection and kernel verification.
+
+\paragraph{What remains beyond this answer.}
+The measurable problem has an exact limit solution. A finite formula
+for optimal conditional menus, a practical rate for recovering actions,
+and whether an optimizer can be deterministic remain separate questions.
+For example, the norm inequality would give an effective $L^2$ rate
+from upper bounds tending effectively to the limiting minimum squared
+norm. The available coarse norms approach from below. Even an $L^2$
+rate would need an additional argument at individual discontinuities.
+A concrete next check is to obtain such upper bounds from near-optimal
+menus with a certified bound on their distance to the optimal face.
+The numerical interval alone supplies no such distance estimate.
+
+\setcounter{section}{8}
+\renewcommand{\thesection}{\arabic{section}}
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems,
+\mbox{Astra~6.3} (OpenAI) and \mbox{Claude Fable~5.2} (Anthropic), along with his own AI modeling tool,
+Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under
+the author's direction and step-by-step guidance. The author chose the problem, directed the work at each
+stage, decided which results to pursue and set the standards of verification. Under that direction
+the results, their proofs, the programs and the first version of the text were obtained with Astra; separate
+checks, made with \mbox{Claude Fable~5.2}, went through the proofs, reran the programs of the repository that need no compiler and no third-party
+code, recomputed the two bounds with separately written programs and compared the cited results with their
+sources, and led to corrections (credit to Jiang, Parkes and Wang (2026) for the grid linear programs, their
+monotonicity under refinement and their upper bound was added; the opening claim was restated as the existence
+of an optimal auction with a limit construction; the class of auctions was named in Theorem~\ref{thm:main};
+the stopping rule for the revenue is called effective in principle only; and statements on other work were
+corrected against the sources). The author has read the statements of the results and
+followed the overall structure of the proofs, but has not checked every argument line by line. The
+line-by-line verification was delegated to a second AI system, \mbox{Claude Fable~5.2}, which checked the
+arguments in separate readings and corrected them where needed. The author is responsible for the content
+and for any errors. The results have not yet been peer reviewed.\par}
+
+{\setlength{\emergencystretch}{8em}
+
+\textbf{Status of the results:} The numbered statements keep the numbering of the first version of the
+text, in which lemmas and corollaries share the counter of the theorems: Theorem~\ref{thm:main},
+Lemmas~\ref{lem:capacitytrans} and~\ref{lem:projection} and Corollary~\ref{cor:unique}. The list also gives
+the status of the numerical bounds, which are not numbered.
+\begin{itemize}
+\item Theorem~\ref{thm:main} (exact limit representation): proved in Sections~\ref{sec:model}
+to~\ref{sec:rule}; the proof uses no computer-assisted inequality and no numerical bound of the paper. The
+tail bound and the stopping rule for the revenue follow from \eqref{eq:sand}. Each step was derived again in a separate reading, which found no error.
+\item Lemma~\ref{lem:capacitytrans} (capacity after the transfer): proved. Derived again in the separate reading; its two constants were checked.
+\item Lemma~\ref{lem:projection} (nested projections): proved. Derived again in the separate reading.
+\item Corollary~\ref{cor:unique} (minimal norm): proved. Derived again in the separate reading.
+\item The values $G_1$ to $G_4$ and the projection at size one in Section~\ref{sec:finite}: computer-assisted;
+exact finite certificates (feasibility and a nonnegative combination of tight constraint normals) checked by
+\prog{code/grid/check.py}. They do not enter the formula for $V$. The finite transfer of
+Section~\ref{sec:finite} is tested by \prog{code/grid/transfer.py}. A separately written program solved the four linear programs from their definition and confirmed $G_1$ to $G_4$ with exact certificates on both sides; the projections were not recomputed separately.
+\item The deterministic lower bounds of Sections~\ref{sec:lower} and~\ref{sec:patch} ($R_{\rm det}$,
+$R_{\rm new}$ and $\widehat R$): feasibility and incentives are proved in the text at all reports; the
+revenues are exact rational integrals (computer-assisted), computed by \prog{code/lower/check_lower.py},
+\prog{code/lower/check_patch.py} and \prog{code/lower/profile.py}; \prog{code/lower/profile-direct.py}
+integrates the actual price changes separately and gives the same rational $\widehat R$. The report checkers in
+\prog{code/lower/} test 9,025 ordered profiles in each of two versions; they supplement the proof. A separately written program recomputed $R_{\rm det}$ exactly and $R_{\rm new}$ to within $10^{-31}$, with the same leading 20 digits; for $\widehat R$ a separately written version of the menu agrees with the stated value to nine digits. The final menu was also tested for a sale of one good to both bidders on more than 1.6 million grid and near-threshold profiles, with no failure.
+\item The upper bounds of Section~\ref{sec:field}: the inequality \eqref{eq:field}, the flattening step and the
+threshold and path relaxations are proved; the values $U_{\rm point}$, the threshold bound and the joint bound
+$154619366160837650896/176120502681600000000$ are exact integer computations (computer-assisted) by
+\prog{code/upper/check_upper.py}, \prog{code/upper/threshold.py} and \prog{code/upper/path.py} with
+\prog{code/upper/path.cpp}. Separate calculations: \prog{code/upper/stream-audit.py} and
+\prog{code/upper/second.py} for $U_{\rm point}$, the alternative recursion \prog{code/upper/path-audit.cpp},
+and enumeration on small arrays in \prog{code/upper/path-small.py}. The field was found by floating-point
+optimization; its validity rests only on the exact checks of the stored array \prog{code/upper/stream.z}. A separately written program decoded the array, checked the trace and divergence conditions exactly and recomputed $U_{\rm point}$ and the joint bound, with the same rationals. The threshold bound was reproduced by the three programs of the repository only. The machine of the separate checks had no C++ compiler, so the two compiled recursions and \prog{code/upper/path-small.py} were not rerun there; their output is in \prog{code/replay.txt}.
+\item The counts in Section~\ref{sec:diagnostic}: computed by \prog{code/upper/diagnose.py}; they locate
+disagreements and enter no proof. Rerun in the separate checks, with the same counts.
+\item Appendix~\ref{sec:fang-independent}: the enclosures of $R_0$ and $R_\tau$ are computed in rational
+arithmetic with outward rounding by \prog{code/fang/independent.py}; the obstruction of
+Section~\ref{sec:obstruction} is proved. Rerun in the separate checks, with the same enclosures.
+\item Appendix~\ref{sec:audit}: replays of the certificates of Fang (2026), Butler (2026) and Atashbar (2026a),
+partly with their own programs; these are computed checks of other work, not results of this
+paper. In the separate checks no program of Fang or of Butler was executed. Butler's bound for his ten-by-ten field was recomputed from his data by a separately written program; the two values of the reconstruction of his certificate, the two rationals quoted with them and the earlier bound $0.884476380$ were not recomputed.
+\end{itemize}
+
+\textbf{What remains open:} The paper gives no effective stopping rule for the limits that define the
+allocation at an arbitrary report, and no closed form for the optimal prices; the worst-case grid sizes in
+Theorem~\ref{thm:main} are too large for direct computation. A finite formula for the optimal conditional
+menus, a practical rate for recovering the optimal actions, and whether an optimizer can be deterministic are
+open (Appendix~\ref{sec:audit}). The optimal revenue is known only to lie between the two bounds of the
+introduction, an interval of width below $0.000942$. The relaxations behind the upper bound drop the incentive
+constraints that link the two goods, and Section~\ref{sec:diagnostic} shows that the pointwise maximizer of
+the scores is not incentive compatible.
+
+\textbf{Limits:} The results concern two additive bidders, two goods and four independent values uniform on
+$[0,1]$, with withholding allowed, incentives that average only the mechanism's lottery, and nonnegative
+payments with nonnegative truthful utility in each realized outcome. Universal truthfulness conditional on
+the random seed is not asserted. The auction of Theorem~\ref{thm:main} is a mathematical rule defined by
+limits; it is not a practical procedure. The lower bound is the revenue of one family of deterministic menus
+and the upper bound rests on one stored integer array; both are exact computations by the programs of the
+repository. The replays of Appendix~\ref{sec:audit} rely in part on the analytic inequalities and programs of
+the cited authors, and no Lean build was run.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs are in the folder \prog{code/} of
+\url{https://github.com/tatashbar/revenue-optimal-dsic-auction-two-bidders-two-items}, in the subfolders
+\prog{grid/}, \prog{lower/}, \prog{upper/}, \prog{audit/}, \prog{fang/} and \prog{butler/}. The command
+\texttt{sh}~\prog{verify.sh}, run inside \prog{code/}, checks the small grid certificates, evaluates the finite
+transfer, recomputes the deterministic revenues, tests nonlocal deviations, recomputes the three upper
+certificates, compares the two path recursions, tests small arrays by enumeration and runs the separate
+integration of Fang's auction; \texttt{sh}~\prog{verify.sh full} adds a second exact integration of the
+interpolated menu, further field checks, the reconstruction of Butler's certificate and the checks of the
+author's earlier Bayesian certificates. The default run needs Python~3 with its standard library and a C++17
+compiler (\texttt{g++}), which builds the two recursions \prog{upper/path.cpp} and \prog{upper/path-audit.cpp}
+as shared libraries; the full run also needs numpy, sympy and mpmath (\prog{requirements.txt}); scipy is used
+only by the optional search scripts, which propose parameters and are not part of any proof. The captured
+output of a complete run on CPython~3.12 is in \prog{code/replay.txt}, and \prog{code/SHA256SUMS} lists the
+digests of the files. Two steps execute third-party code: the default run calls \prog{fang/audit.py}, which
+imports a program of Fang's repository snapshot in \prog{fang/fangrepo/} to compare menus, and the full run
+calls \prog{butler/reconstruct.py}, which imports Butler's checker \prog{butler/verify_all_certificates.py}.
+The folder \prog{fang/fangrepo/} is an unchanged copy of Fang's repository at commit \texttt{fb8a122} (text and
+data under CC BY 4.0, Python files under the MIT License), and \prog{butler/} holds Butler's certificate,
+checker and Lean project under the MIT License; \prog{butler/atashbar/} holds files of the author's earlier
+repository. \prog{THIRD_PARTY.md} and the two \prog{NOTICE.md} files name the sources.\par}
+
+\textbf{Earlier work:} The lower bound changes the menu construction of Fang (2026), whose auction and revenue
+enclosure are the starting point of Section~\ref{sec:lower}; the upper certificate combines the radial score
+and stream idea of Fang (2026), the rectangular flux representation of Butler (2026) and monotonicity along
+value lines. Jiang, Parkes and Wang (2026) use the same grid linear programs, prove that their optima do not
+increase under refinement and lift grid duals to a continuous upper bound; the transfer to all reports and the
+attaining auction are not in their work. The screening and field methods draw on Rochet (1987) and
+Giannakopoulos and Koutsoupias (2018). The author's earlier text (Atashbar, 2026a) shows that Bayesian auctions
+earn strictly more than DSIC auctions in this model, with a DSIC upper bound below $0.884476380$; with the
+upper bound of Section~\ref{sec:boththreshold} the Bayesian advantage exceeds $0.0156825703028$
+(Appendix~\ref{sec:audit}). Section~\ref{sec:lit} records the other related work and its scope.
+
+}
+
+{\sloppy\begin{thebibliography}{99}\small
+\bibitem{adachi} Adachi, H. (2027). Multidimensional mechanism design and robust revenue maximization in
+multi-object auctions. \emph{Games and Economic Behavior} 161, 104084.
+\href{https://doi.org/10.1016/j.geb.2026.104084}{doi:10.1016/j.geb.2026.104084}.
+\bibitem{ata} Atashbar, T. (2026a). {Bayesian} auctions earn strictly more than dominant-strategy auctions for
+two bidders and two uniform items: A certified gap. Preprint, not yet peer reviewed, version 1.5 of
+3 December 2026; also Hexagon 2612.04407v1. \url{https://github.com/tatashbar/bic-dsic-gap-two-bidders-two-uniform-items}.
+\href{https://doi.org/10.5281/zenodo.24637319}{doi:10.5281/zenodo.24637319}.
+\bibitem{limits} Atashbar, T. (2026b). The limits of mechanism design: Communication constraints, payment caps,
+and welfare in multi-item auctions. The Limits of Economic Policy, Paper VII. Preprint, not yet peer
+reviewed; also Hexagon 2612.04064v1. \url{https://github.com/tatashbar/limits-of-mechanism-design}.
+\href{https://doi.org/10.5281/zenodo.25400054}{doi:10.5281/zenodo.25400054}.
+\bibitem{butler} Butler, J. (2026). Continuous multi-item auction optimal {DSIC} mechanisms and {BIC}--{DSIC}
+certificates. Software and certificates, release v5.0.0 of 26 November 2026, commit 5472caf.
+\url{https://github.com/joe-butler-23/auction-bic-dsic-certificates/tree/5472caf9d3d82526accc6ba0e33ede9ce9c72d38}.
+\bibitem{econ} {EconCS Bench} (2026). Provably revenue optimal {DSIC} sealed-bid auctions. Open problem
+contributed by Y. Jiang, D. C. Parkes and T. Wang; problem file of 9 November 2026, commit 5fe2cb4.
+\url{https://github.com/aieconcs/econcs-bench/blob/5fe2cb4b4f2d98d6bfdf731ae3e6f5e099c8d434/revenue-optimal-dsic-auction/PROBLEM.md}.
+\bibitem{fang} Fang, J. (2026). An explicit mechanism and primal--dual revenue certificates for a two-bidder,
+two-item auction. Preprint and software, version 1.5.1 of 14 September 2026, commit fb8a122.
+\url{https://github.com/Baymax-ray/two-bidder-two-item-dsic-certificates/tree/fb8a1222446c0543bd9f875b142ccbc32c3c1833}.
+\bibitem{gk} Giannakopoulos, Y. and Koutsoupias, E. (2018). Duality and optimality of auctions for uniform
+distributions. \emph{SIAM Journal on Computing} 47(1), 121--165.
+\href{https://doi.org/10.1137/16M1072218}{doi:10.1137/16M1072218}.
+\bibitem{gw} Gonczarowski, Y. A. and Weinberg, S. M. (2021). The sample complexity of up-to-$\varepsilon$
+multi-dimensional revenue maximization. \emph{Journal of the ACM} 68(3), 1--28.
+\href{https://doi.org/10.1145/3439722}{doi:10.1145/3439722}.
+\href{https://arxiv.org/abs/1808.02458v4}{arXiv:1808.02458v4}.
+\bibitem{jpw} Jiang, Y., Parkes, D. C. and Wang, T. (2026). Duality for optimal multi-item, multi-bidder auction
+design: Revenue certificates through deep learning. \href{https://arxiv.org/abs/2606.10112v1}{arXiv:2606.10112v1}.
+\bibitem{liu} Liu, B., Liu, Z. and Wang, Z. (2026). Optimal multi-item auctions with i.i.d.\ values.
+\href{https://arxiv.org/abs/2610.11051v2}{arXiv:2610.11051v2}.
+\bibitem{om} Okada, G. and Mikami, S. (2026). Revenue-optimal auctions for two additive bidders with two
+uniformly valued items. \href{https://arxiv.org/abs/2611.38727v2}{arXiv:2611.38727v2}. Earlier {Lean}
+formalization: commit 5765570,
+\url{https://github.com/silsilatun/optimal_auction_lean/tree/576557034fe537da0505dbb16c69b743a5622005}.
+\bibitem{rochet} Rochet, J.-C. (1987). A necessary and sufficient condition for rationalizability in a
+quasi-linear context. \emph{Journal of Mathematical Economics} 16(2), 191--200.
+\href{https://doi.org/10.1016/0304-4068(87)90007-3}{doi:10.1016/0304-4068(87)90007-3}.
+\bibitem{gem} Wang, T., Jiang, Y. and Parkes, D. C. (2024). {GemNet}: Menu-based, strategy-proof multi-bidder
+auctions through deep learning. Extended abstract in \emph{Proceedings of the 25th ACM Conference on
+Economics and Computation}, 1100.
+\href{https://doi.org/10.1145/3670865.3673454}{doi:10.1145/3670865.3673454}.
+\href{https://arxiv.org/abs/2406.07428v3}{arXiv:2406.07428v3}.
+\bibitem{yin} Yin, Z. (2026). Optimal multi-item auctions and the cost of dominant strategies.
+\href{https://arxiv.org/abs/2612.20462v1}{arXiv:2612.20462v1}. Repository commit b36be83,
+\url{https://github.com/jason003355/optimal-multi-item-auctions/tree/b36be8328e6d5f60bbdeede0c5258bb7f16b8fe3}.
+\href{https://doi.org/10.5281/zenodo.25143132}{doi:10.5281/zenodo.25143132}.
+\end{thebibliography}}
+
+\end{document}

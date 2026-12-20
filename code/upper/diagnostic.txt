@@ -1,0 +1,10 @@
+Good 1 center counts in order: unused costly, sold at negative, sold below rival (nonnegative), exact best
+[15081, 5948, 16052, 1642535]
+total missed score units [1349491827828, 46439561552, 175562142632, 0] unit 1/ 400000000
+Good 2 center counts in order: unused costly, sold at negative, sold below rival (nonnegative), exact best
+[15081, 5948, 16052, 1642535]
+total missed score units [1349491827828, 46439561552, 175562142632, 0] unit 1/ 400000000
+zero utility count bidder 1: 816270 positive utility ties: 0
+first-coordinate reversal with scores in units 1/ 400000000
+low high other rival lowown lowopp highown highopp
+33 35 25 (27, 35) 520585468 518991672 486699054 487294900

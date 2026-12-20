@@ -1,0 +1,82 @@
+[
+  {
+    "path": "certificate/coordinated_primal_dual/source/V4_6_1_1_lower_bound/verifier/refined_candidate.py",
+    "stage": "output/output/two_bidder_two_item_full_dsic_exact_auction/V4_6_1_1_lower_bound/verifier/refined_candidate.py",
+    "sha256": "a96febdad8ca1e0ddb320a59ab9520891a25ae9542d0a866396bbb6f35b75852"
+  },
+  {
+    "path": "certificate/coordinated_primal_dual/source/V4_6_1_1_lower_bound/certificate/refined_revenue.json",
+    "stage": "output/output/two_bidder_two_item_full_dsic_exact_auction/V4_6_1_1_lower_bound/certificate/refined_revenue.json",
+    "sha256": "17dcac71c6642f66ed273931e03de4af21840a787a2ed86828f2a95c90afccc1"
+  },
+  {
+    "path": "certificate/coordinated_primal_dual/source/V4_6_2_upper/verifier/sparse_cycle.py",
+    "stage": "output/output/two_bidder_two_item_full_dsic_exact_auction/V4_6_2_upper/verifier/sparse_cycle.py",
+    "sha256": "d38af061f319f8b54758d0b022fb434478def623a02cfe51eb543aaac4f2420d"
+  },
+  {
+    "path": "certificate/coordinated_primal_dual/source/V4_6_2_upper/flow_majorant_certificate.json",
+    "stage": "output/output/two_bidder_two_item_full_dsic_exact_auction/V4_6_2_upper/flow_majorant_certificate.json",
+    "sha256": "fc09a0d0de3d1ebd00912e92cc7157f13d7e97a61f5475c11d1625b37e9f84cd"
+  },
+  {
+    "path": "certificate/coordinated_primal_dual/source/V4_6_2_upper/certificate/conditional_global_splice.json",
+    "stage": "output/output/two_bidder_two_item_full_dsic_exact_auction/V4_6_2_upper/certificate/conditional_global_splice.json",
+    "sha256": "fee205278dcabdfbd0ca273846e4fd40b17a109bc5e94c464bff68ce93ec3058"
+  },
+  {
+    "path": "certificate/coordinated_primal_dual/source/V4_6_2_upper/certificate/sparse_cycle.json",
+    "stage": "output/output/two_bidder_two_item_full_dsic_exact_auction/V4_6_2_upper/certificate/sparse_cycle.json",
+    "sha256": "4797a412b882dec7d86e39925f8300c6b446e76b1d5604c6928f184c719d39df"
+  },
+  {
+    "path": "certificate/coordinated_primal_dual/source/V4_6_2_upper/certificate/upper_ledger.json",
+    "stage": "output/output/two_bidder_two_item_full_dsic_exact_auction/V4_6_2_upper/certificate/upper_ledger.json",
+    "sha256": "05656b35cc57bfbc761a829fd264e5b9b50b2f4b5d993206e7b5aebc8bc6f625"
+  },
+  {
+    "path": "certificate/coordinated_primal_dual/source/V4_6_2_upper/research_log/conditional_global_splice.md",
+    "stage": "output/output/two_bidder_two_item_full_dsic_exact_auction/V4_6_2_upper/research_log/conditional_global_splice.md",
+    "sha256": "132b799e89696ba1f1cb52ba336f7d1ddd6da3629b1af6332a77292e8c473678"
+  },
+  {
+    "path": "certificate/joint_residual_screening_lower_bound/source/V3/verifier/joined_threshold.py",
+    "sha256": "b8c36f6c342dbc60008873a727dd3bca8012c6030e72db20c323679c43de404f",
+    "stage": "output/output/two_bidder_two_item_full_dsic_exact_auction/V3/verifier/joined_threshold.py"
+  },
+  {
+    "path": "certificate/joint_residual_screening_lower_bound/source/V3/verifier/baseline_mechanism.py",
+    "sha256": "5c2b50701f9b7403222853d974f9aa1178ead5572b288dbd678a596081906c6b",
+    "stage": "output/output/two_bidder_two_item_full_dsic_exact_auction/V3/verifier/baseline_mechanism.py"
+  },
+  {
+    "path": "certificate/joint_residual_screening_lower_bound/source/V3/verifier/stationary_s.py",
+    "sha256": "e55464b1bfdf45eb87fe4d85aede622ec23fa160d9669e34e10a5bcf361b7c77",
+    "stage": "output/output/two_bidder_two_item_full_dsic_exact_auction/V3/verifier/stationary_s.py"
+  },
+  {
+    "path": "certificate/joint_residual_screening_lower_bound/source/V3/certificate/baseline_mechanism.json",
+    "sha256": "98baccdc7fdfc79df31bd0acb0e3b16ae90334e40b5e9e9dc457d7deeb482fdc",
+    "stage": "output/output/two_bidder_two_item_full_dsic_exact_auction/V3/certificate/baseline_mechanism.json"
+  },
+  {
+    "path": "certificate/continuous_stream_degree4_two_level_nonuniform_upper_bound/manifest.json",
+    "stage": "research/closed/two-bidder-two-item-dsic-certificates/certificate/continuous_stream_degree4_two_level_nonuniform_upper_bound/manifest.json",
+    "sha256": "65040d3569530e81c2c026a351c6b9fab84c4f556ebe95425ec6abf433d287a4"
+  },
+  {
+    "path": "certificate/continuous_stream_degree4_two_level_nonuniform_upper_bound/independent_replay.py",
+    "stage": "research/closed/two-bidder-two-item-dsic-certificates/certificate/continuous_stream_degree4_two_level_nonuniform_upper_bound/independent_replay.py",
+    "sha256": "0ef2377a11fe0a490e925bb9f0af28b90cf24110239becbb4467f5e3b7e17fbe"
+  },
+  {
+    "path": "certificate/continuous_stream_degree4_two_level_nonuniform_upper_bound/verify_stream_dual.py",
+    "stage": "research/closed/two-bidder-two-item-dsic-certificates/certificate/continuous_stream_degree4_two_level_nonuniform_upper_bound/verify_stream_dual.py",
+    "sha256": "7e6cdc6834bc28c7e9878ea76077fc62dbd3b9743a79b676a19aa441d1557e29"
+  },
+  {
+    "path": "certificate/continuous_stream_degree4_two_level_nonuniform_upper_bound/dual_polynomials.py",
+    "stage": "research/closed/two-bidder-two-item-dsic-certificates/certificate/continuous_stream_degree4_two_level_nonuniform_upper_bound/dual_polynomials.py",
+    "sha256": "4b5665490f70576efd0e93dc8fbfcbab084362cfabfc6ed035db5a65f7822481"
+  }
+]

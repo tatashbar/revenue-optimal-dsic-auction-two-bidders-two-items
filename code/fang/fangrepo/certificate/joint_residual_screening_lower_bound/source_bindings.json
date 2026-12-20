@@ -1,0 +1,851 @@
+{
+  "scope": "Selected self-contained mathematical closure. Historical preservation manifests and discovery files are not part of the supported replay.",
+  "files": [
+    {
+      "path": "source/V3/certificate/baseline_mechanism.json",
+      "origin": "auction/V3/certificate/baseline_mechanism.json",
+      "sha256": "98baccdc7fdfc79df31bd0acb0e3b16ae90334e40b5e9e9dc457d7deeb482fdc",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3/certificate/joined_independent.json",
+      "origin": "auction/V3/certificate/joined_independent.json",
+      "sha256": "0a2c7a90d7b9054b99ffea4626e0e7c7cede9aaf16321d0213d53a547e0ee7cb",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3/certificate/joined_threshold.json",
+      "origin": "auction/V3/certificate/joined_threshold.json",
+      "sha256": "188deeda1fd5d7e7cb01ef6353fe1b5a2758907543564aa7a47990a76badbbcd",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3/certificate/stationary_s.json",
+      "origin": "auction/V3/certificate/stationary_s.json",
+      "sha256": "eca060bec042537f3ff8b7ecf4c91e824291f938a31fbaacde1c0d83db2684dc",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3/research_log/admissible_variations.md",
+      "origin": "auction/V3/research_log/admissible_variations.md",
+      "sha256": "350e4961200ef72e652e4fea94a5e1dc0768a6a4a79b03ee8cccda7ebfbc5f85",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3/research_log/baseline_mechanism.md",
+      "origin": "auction/V3/research_log/baseline_mechanism.md",
+      "sha256": "278e895682c5bf27d19768f26c8cac1c7a09ae32cc77ad4601cb7e0f049f9eb9",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3/research_log/candidate_certificate.md",
+      "origin": "auction/V3/research_log/candidate_certificate.md",
+      "sha256": "596f169d77f3fdfa85623a5c28ea3bc207ae9643e89f7c9c82057977757a17fd",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3/research_log/classification_techniques.md",
+      "origin": "auction/V3/research_log/classification_techniques.md",
+      "sha256": "b710173f6cb4a4681921a582db00fa5ebc426fc85e5995f9776950ff8cd6132c",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3/research_log/gap_ledger.md",
+      "origin": "auction/V3/research_log/gap_ledger.md",
+      "sha256": "f917358fded821c1281d7a0c7087dc7d3ae548cafe39e976e81be66a524b3d19",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3/research_log/joined_geometry.md",
+      "origin": "auction/V3/research_log/joined_geometry.md",
+      "sha256": "940fd5b34d8057943e532b555481051e53d88b400d8421b32de0edd0d17f2930",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3/research_log/joined_independent_audit.md",
+      "origin": "auction/V3/research_log/joined_independent_audit.md",
+      "sha256": "5c666cfd35b1964960adbfd9a3f5feb09726bc5575bd82da9a3ae82af683ef78",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3/research_log/joined_proof_audit.md",
+      "origin": "auction/V3/research_log/joined_proof_audit.md",
+      "sha256": "717c30e6e6d0baccda3e9f83de0b3538fe97e1657303cf274a793fd798294b3b",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3/research_log/joined_threshold_candidate.md",
+      "origin": "auction/V3/research_log/joined_threshold_candidate.md",
+      "sha256": "104c18035f9a1aaf80c5c938532d1223121c926abb80a676dcbef10ea7bfbda6",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3/research_log/retrieval_tickets.md",
+      "origin": "auction/V3/research_log/retrieval_tickets.md",
+      "sha256": "1e869b4c6407ccd4f2e19430fe4be93793f46c52764d18152f4091113251cf0d",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3/research_log/route_ledger.md",
+      "origin": "auction/V3/research_log/route_ledger.md",
+      "sha256": "fb3039275d9503e3c009bc672aa4b254e0982ac2e7a428d6091f091e11bb742c",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3/verifier/baseline_mechanism.py",
+      "origin": "auction/V3/verifier/baseline_mechanism.py",
+      "sha256": "5c2b50701f9b7403222853d974f9aa1178ead5572b288dbd678a596081906c6b",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3/verifier/baseline_replay.py",
+      "origin": "auction/V3/verifier/baseline_replay.py",
+      "sha256": "f4b4696dbd3baa6e2374de7f3b5f1c09ee11a155eb495d409d0388cb3d5ca9ce",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3/verifier/joined_independent.py",
+      "origin": "auction/V3/verifier/joined_independent.py",
+      "sha256": "d6bfb5a6677ea39dcc618a04eef35067372800472a2a3e9eee14020fea70f35d",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3/verifier/joined_threshold.py",
+      "origin": "auction/V3/verifier/joined_threshold.py",
+      "sha256": "b8c36f6c342dbc60008873a727dd3bca8012c6030e72db20c323679c43de404f",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3/verifier/stationary_s.py",
+      "origin": "auction/V3/verifier/stationary_s.py",
+      "sha256": "e55464b1bfdf45eb87fe4d85aede622ec23fa160d9669e34e10a5bcf361b7c77",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3_1/REPORT.md",
+      "origin": "auction/V3_1/REPORT.md",
+      "sha256": "797762ee98899fcd456d8bdb37d8edf715371b8c3deddb0ed06b4c01654bdae9",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3_1/certificate/constrained_candidate.json",
+      "origin": "auction/V3_1/certificate/constrained_candidate.json",
+      "sha256": "a36b54898d7614b4473479a13ada3a00a59b66e01970494f202223bf1264d322",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3_1/certificate/constrained_screening.json",
+      "origin": "auction/V3_1/certificate/constrained_screening.json",
+      "sha256": "1d7321bd13a9188628e93aec10edd32a9dc1622f210f09cd1e7cfdb63476ce08",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3_1/certificate/independent_revenue.json",
+      "origin": "auction/V3_1/certificate/independent_revenue.json",
+      "sha256": "b43ed1315b3dc19ab5754dc35aa9d426aca50f7eeb329efb79350357ce5df4c0",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3_1/research_log/actual_residual_geometry.md",
+      "origin": "auction/V3_1/research_log/actual_residual_geometry.md",
+      "sha256": "9c6a2ae59c26a11b121b6cbded5cba2e9c48e7e01f42f28762c21aaa42020bf5",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3_1/research_log/closed_region_audit.md",
+      "origin": "auction/V3_1/research_log/closed_region_audit.md",
+      "sha256": "3b33f887801abf8f9afb9af791e5e712429967154dc74593223405248a6b3d0f",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3_1/research_log/closed_region_independent_audit.md",
+      "origin": "auction/V3_1/research_log/closed_region_independent_audit.md",
+      "sha256": "1b40b32f07a1b5992c406324a73b94b7932fdc9b322e9b15528fef381882b9fd",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3_1/research_log/constrained_screening.md",
+      "origin": "auction/V3_1/research_log/constrained_screening.md",
+      "sha256": "517f38d3c0d15fc7d8cb4f475b6d599660e038a8a9a2b8f053bfc733fec4ad56",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3_1/research_log/forced_gradient_constraints.md",
+      "origin": "auction/V3_1/research_log/forced_gradient_constraints.md",
+      "sha256": "ae4bb456528cabcfc2bef42173abf1c280e3be818fb18449ccc8533ccab3d7fd",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3_1/research_log/trial_scope.md",
+      "origin": "auction/V3_1/research_log/trial_scope.md",
+      "sha256": "769fbbd6b37a20860c6035ef7c44879f493a79597daf2eeb7673589114566eb5",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3_1/research_log/verification.md",
+      "origin": "auction/V3_1/research_log/verification.md",
+      "sha256": "2ae10c8444d8ce9006ee9adfc7a96e0f08e618890ebc3015c7e5f1e018bde183",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3_1/verifier/constrained_candidate.py",
+      "origin": "auction/V3_1/verifier/constrained_candidate.py",
+      "sha256": "b775f8104c21ef778fa04c7f113826005206fb4fae43dfeeefc5e8b993d53f04",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3_1/verifier/constrained_screening_verify.py",
+      "origin": "auction/V3_1/verifier/constrained_screening_verify.py",
+      "sha256": "891801de585dca6fab3348173e3039d89c17883c11fe8becfedf8f974a93dbce",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V3_1/verifier/independent_revenue.py",
+      "origin": "auction/V3_1/verifier/independent_revenue.py",
+      "sha256": "295891886780e167ad6dd7f4bfa84c469bf3bca23610f0c8e495e473a8009144",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4/certificate/combined_revenue.json",
+      "origin": "auction/V4/certificate/combined_revenue.json",
+      "sha256": "43e5bc42d9fa31436706d6a01a9512b7a430fed202034bcad9b9db438bdb0ce2",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4/certificate/free_capacity_fibers.json",
+      "origin": "auction/V4/certificate/free_capacity_fibers.json",
+      "sha256": "4946f02f1a60d7969e25670455cbef4afca8e034dc02eedf4d02e9973339bd05",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4/research_log/free_capacity_fibers.md",
+      "origin": "auction/V4/research_log/free_capacity_fibers.md",
+      "sha256": "5135c8196cf8ade931175e0d63d83a45e728ed5375b0684a7db4d87b195a3405",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4/research_log/functional_independent_audit.md",
+      "origin": "auction/V4/research_log/functional_independent_audit.md",
+      "sha256": "cc1925fb5f0848aa80a962af6219168b15bfdab25aa53f92ca402cd8f18352e2",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4/research_log/gap_ledger.md",
+      "origin": "auction/V4/research_log/gap_ledger.md",
+      "sha256": "970d2f6dfa43abc1c500a5a1f80b603d92c46bb9475524011d23ffb01786cf78",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4/research_log/joint_release.md",
+      "origin": "auction/V4/research_log/joint_release.md",
+      "sha256": "eb667ed061253425c4bc14dc33a6c255b1f99c6c1259016b817a3c93b900becd",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4/research_log/release_audit.md",
+      "origin": "auction/V4/research_log/release_audit.md",
+      "sha256": "bb90f1a65ca1ba21d90056b96332c5c367961dbdc71c60d28daee2c01fdc6b94",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4/research_log/report_independent_audit.md",
+      "origin": "auction/V4/research_log/report_independent_audit.md",
+      "sha256": "084805d7569469542044695df63416a630639712aadacffa9bc9048c16a87197",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4/research_log/residual_functional.md",
+      "origin": "auction/V4/research_log/residual_functional.md",
+      "sha256": "3892ef36d2f3c9f3329f0459d0aaf3181ac81675cd080bd7e018db64ecbc7692",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4/research_log/retrieval_tickets.md",
+      "origin": "auction/V4/research_log/retrieval_tickets.md",
+      "sha256": "5236af5c916a76cef6f948f71ebd16d10efbaac16a35931e4c1ee38ba7255663",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4/research_log/route_ledger.md",
+      "origin": "auction/V4/research_log/route_ledger.md",
+      "sha256": "372f68010d214cd003530d69c0e8ad2aff7396a666c770fa676dc306a866bc4f",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4/research_log/screening_independent_audit.md",
+      "origin": "auction/V4/research_log/screening_independent_audit.md",
+      "sha256": "63a3d62290c846c5362a8d243529db1015e1bd18f6988f299ecd7b8bb186aa61",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4/research_log/type_dependent_screening.md",
+      "origin": "auction/V4/research_log/type_dependent_screening.md",
+      "sha256": "1e747dfbf7a1225e1a97ef02957bb18b95c9e1ba4574c23abeade23d69cf43e3",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4/research_log/verification.md",
+      "origin": "auction/V4/research_log/verification.md",
+      "sha256": "da41030a512c4a16d01e38b39f34a45121ebf3c9b00f703574d85c2c623cd38a",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4/verifier/free_capacity_fibers.py",
+      "origin": "auction/V4/verifier/free_capacity_fibers.py",
+      "sha256": "25f57109900a99169b2ea07ec141c1a29923e6e4e11997d73daa6909ee5a9984",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/REPORT.md",
+      "origin": "auction/V4_02/REPORT.md",
+      "sha256": "b4a9890e8317091923c508e553dbe432259fe48de2558f69330f219c7b8f4804",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/certificate/base_split_cost.json",
+      "origin": "auction/V4_02/certificate/base_split_cost.json",
+      "sha256": "c3ee09aa39f93ad7dc07a94eef746ad36cf3f59ef90ec2a7210f0db007c50e7e",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/certificate/compression_boundary_sign.json",
+      "origin": "auction/V4_02/certificate/compression_boundary_sign.json",
+      "sha256": "a2a788797f2d9cf640161267f67ce51ed0c88888ae665133710f5cb1faf0e15f",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/certificate/independent_split_revenue.json",
+      "origin": "auction/V4_02/certificate/independent_split_revenue.json",
+      "sha256": "23100ec654e9059a319f9128d493d612cb2f3b4a0842ddd9983936b0a9f60b5b",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/certificate/joint_geometry.json",
+      "origin": "auction/V4_02/certificate/joint_geometry.json",
+      "sha256": "2a88f5b3ff4437aff2863478af699ee8ce26ca0b68433522231c7354d96fcded",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/certificate/split_cost_revenue.json",
+      "origin": "auction/V4_02/certificate/split_cost_revenue.json",
+      "sha256": "862a11487d19241365f1c8820d50b3db0c3777ce46b036e77f380e65633a5be5",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/research_log/base_split_cost.md",
+      "origin": "auction/V4_02/research_log/base_split_cost.md",
+      "sha256": "a47663de928d55e187e83a6e3997be8f9234aeeee690675841f9ce419c6c7b90",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/research_log/compression_boundary_sign.md",
+      "origin": "auction/V4_02/research_log/compression_boundary_sign.md",
+      "sha256": "7bbb9c36c30a2713691850892400b2dc150ca82f7a92d21ae6583b66a0623a80",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/research_log/independent_affine_transform.md",
+      "origin": "auction/V4_02/research_log/independent_affine_transform.md",
+      "sha256": "bd8363c00c973ce77d786a78c30bef1bd2e5045815c7903e9b1ce1a53c23a610",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/research_log/independent_final_audit.md",
+      "origin": "auction/V4_02/research_log/independent_final_audit.md",
+      "sha256": "b341a9cbef5c6cf08674a981a1bdcf32e5910219837159d3afa8da922b9c8397",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/research_log/independent_split_revenue.md",
+      "origin": "auction/V4_02/research_log/independent_split_revenue.md",
+      "sha256": "c8a566970a80ed7d85fbc2008329c5565c0a85c8fb1d40956b7e47fae57c3689",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/research_log/joint_compatibility.md",
+      "origin": "auction/V4_02/research_log/joint_compatibility.md",
+      "sha256": "f7cc3edd170b75569f0ff5199a720de3afa3fa74919797995fa8c674518bae27",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/research_log/localized_trial_independent.md",
+      "origin": "auction/V4_02/research_log/localized_trial_independent.md",
+      "sha256": "15138f062de8cba329faa1e88b6231730cd94cae4eba83aed7b88defbebea6c6",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/research_log/route_ledger.md",
+      "origin": "auction/V4_02/research_log/route_ledger.md",
+      "sha256": "83e36f7c0b79553475ae90575ee4b7170666af6fefcbf8aa445d5e9df2084d65",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/research_log/split_cost_independent_audit.md",
+      "origin": "auction/V4_02/research_log/split_cost_independent_audit.md",
+      "sha256": "cfe94c6b212a92cc2702666320257f8d8530e6b9f33396349c76b3a62b04b296",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/research_log/split_cost_revenue_derivation.md",
+      "origin": "auction/V4_02/research_log/split_cost_revenue_derivation.md",
+      "sha256": "e05aec61cc40b18ab0266d47acc5b7b3c7c9b76305a7fb3b65598fdce0ba337d",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/verification.md",
+      "origin": "auction/V4_02/verification.md",
+      "sha256": "b7e261187094109eb43f65fe1ebc5b9ed611d94d2e7916a77dbe5b5bf6e124bb",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/verifier/base_split_cost.py",
+      "origin": "auction/V4_02/verifier/base_split_cost.py",
+      "sha256": "31b51e2354595b610f084afe6d59faecd70c8a21f277dcc5861fa1cdd9cfb4a9",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/verifier/compression_boundary_sign.py",
+      "origin": "auction/V4_02/verifier/compression_boundary_sign.py",
+      "sha256": "fc1124ca16cea3c00c0eab5fd3f40215b02cbfb3dfb7b2c4e1b3e5be44e4c734",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/verifier/independent_affine_transform.py",
+      "origin": "auction/V4_02/verifier/independent_affine_transform.py",
+      "sha256": "27957efc78bfcc7d350ce140d221bcb094c85469e775be8cbd8f942b24292a6a",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/verifier/independent_split_revenue.py",
+      "origin": "auction/V4_02/verifier/independent_split_revenue.py",
+      "sha256": "da6750bafc39a07da64c5c8e50878249194ce5e446304f46e4eed71d02e40109",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/verifier/joint_geometry_verify.py",
+      "origin": "auction/V4_02/verifier/joint_geometry_verify.py",
+      "sha256": "61f5758bcd7b0198cad5b4b524d9a38ba12e241484e022e4756ae47dd0d66601",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/verifier/localized_trial_independent.py",
+      "origin": "auction/V4_02/verifier/localized_trial_independent.py",
+      "sha256": "9d00403d953954ee7f51a2df23fd7d076a0c4a0d649ff0387adc44d21d2a0157",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/verifier/split_cost_candidate.py",
+      "origin": "auction/V4_02/verifier/split_cost_candidate.py",
+      "sha256": "2f8a2769a0f6df6ad5fa081938d1e837ea0a058cf7ebe1ff9d90ea31c058e591",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_02/verifier/split_cost_revenue.py",
+      "origin": "auction/V4_02/verifier/split_cost_revenue.py",
+      "sha256": "ca2ab53f21a70a0ca968b1a449cca645f614f2d8bb971a9ca4a26c26a90ff9c3",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_5/REPORT.md",
+      "origin": "auction/V4_5/REPORT.md",
+      "sha256": "85ca687f347d669be249200f05883614c32f6ba4fec82a8374485d6efe78ddb8",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_5/certificate/dual_support.json",
+      "origin": "auction/V4_5/certificate/dual_support.json",
+      "sha256": "7626ceb818dc931be3225a9332322c84bb923e9371dfbf1da817408cba807d52",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_5/certificate/functional_exchange.json",
+      "origin": "auction/V4_5/certificate/functional_exchange.json",
+      "sha256": "eccedd76e1e84fbcd356b4874613a4fa5f5ef98ceae1ea19497d2f795a32a965",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_5/certificate/independent_lottery.json",
+      "origin": "auction/V4_5/certificate/independent_lottery.json",
+      "sha256": "3443ec9478765c03b8a75ca2609d3f6e0c5ec00f2be474cd4d074620e86b40d3",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_5/certificate/residual_lottery.json",
+      "origin": "auction/V4_5/certificate/residual_lottery.json",
+      "sha256": "9a202ea5ed2dec4a15600ad50c6a1956cdbb07eb8481fe7eda306c87aa15e35e",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_5/certificate/residual_second_lottery.json",
+      "origin": "auction/V4_5/certificate/residual_second_lottery.json",
+      "sha256": "88d650212c8c5d62286486ccd364e59fadc8fc232eef761021a84e4b2c299c41",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_5/research_log/dual_capacity_support.md",
+      "origin": "auction/V4_5/research_log/dual_capacity_support.md",
+      "sha256": "d8a365af9420dc59c0f91452effb6a3e71270a75122267413494d8f5889fd808",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_5/research_log/functional_exchange.md",
+      "origin": "auction/V4_5/research_log/functional_exchange.md",
+      "sha256": "c36a691e46828b3fe9d9dc99ca4a6e69d6a100d951d80f3a495a852e4d96d15f",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_5/research_log/functional_independent_lottery_audit.md",
+      "origin": "auction/V4_5/research_log/functional_independent_lottery_audit.md",
+      "sha256": "c7516b77b9848de4e93dc1a333ec5d3386766e65ec5de6d733aefdfd768e6bcc",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_5/research_log/gap_and_route_ledger.md",
+      "origin": "auction/V4_5/research_log/gap_and_route_ledger.md",
+      "sha256": "2afd24e01798a70d0e0ef5878e6da437c4d123f70841aebdc78b76e0c7dd4a67",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_5/research_log/independent_lottery_audit.md",
+      "origin": "auction/V4_5/research_log/independent_lottery_audit.md",
+      "sha256": "655c3da2c848898249aa3f88b5d7e8cc9bd542a89debfb50f92d0bb64e2e02dc",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_5/research_log/residual_lottery_extension.md",
+      "origin": "auction/V4_5/research_log/residual_lottery_extension.md",
+      "sha256": "b1d05c798273a0ab73fdc50b717acc8b96c53c4a12fd07afa61ac98d503c3e58",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_5/research_log/residual_second_lottery.md",
+      "origin": "auction/V4_5/research_log/residual_second_lottery.md",
+      "sha256": "7532880252811684cbafdfbb1ef9219a0ac57f1d018f3b128067c44a57189442",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_5/research_log/trial_scope.md",
+      "origin": "auction/V4_5/research_log/trial_scope.md",
+      "sha256": "9c2ecf6fa36a6db48e89f85e7988c0aaa3b9ab12d1bd22181901d2d618478bcd",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_5/verification.md",
+      "origin": "auction/V4_5/verification.md",
+      "sha256": "230fb7794c515243c8c5e051a8347f2b4bf62eab4aa121b58b7b6bf30258fabe",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_5/verifier/dual_support_verify.py",
+      "origin": "auction/V4_5/verifier/dual_support_verify.py",
+      "sha256": "3463d4a0e9eb18898547522ff80859107d63efc473cded2b18178bae001aa1db",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_5/verifier/functional_exchange.py",
+      "origin": "auction/V4_5/verifier/functional_exchange.py",
+      "sha256": "6fa526b097aeb797b47644c123baaa61d8e78e035c906c8d1d9f519842533715",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_5/verifier/independent_lottery.py",
+      "origin": "auction/V4_5/verifier/independent_lottery.py",
+      "sha256": "2135b56efc36653d93b2dbd38f432170575bd21b7a14e955f604176796a27072",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_5/verifier/residual_lottery.py",
+      "origin": "auction/V4_5/verifier/residual_lottery.py",
+      "sha256": "4deef02644cf9ef3ecf9d0232a791f6f7407fbaebd05cd0ec1c9ace0f4e174af",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_5/verifier/residual_second_lottery.py",
+      "origin": "auction/V4_5/verifier/residual_second_lottery.py",
+      "sha256": "a2c1cec98aa2fe916230583d71a01fab62690972bb64b82ebe5eb4e32e0c1aa8",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/REPORT.md",
+      "origin": "auction/V4_6/REPORT.md",
+      "sha256": "0819fd3000a0c993f55e49799a5af3033b3b6fc6e8008c00ccb6f13e12008481",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/VERIFICATION.md",
+      "origin": "auction/V4_6/VERIFICATION.md",
+      "sha256": "f021e1b8aadf8a188b8d63e57e686f5789e557cc47a8ab0e645808084276d240",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/certificate/consolidated_bounds.json",
+      "origin": "auction/V4_6/certificate/consolidated_bounds.json",
+      "sha256": "f13b3aee4ed0768be813a439b8ccffd87645c8948ca563b790db4363e79208e3",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/certificate/free_bidder_one.json",
+      "origin": "auction/V4_6/certificate/free_bidder_one.json",
+      "sha256": "2226bb4e0a05104378c4e2782b586ea4861133ce6c65e4d4065b9ea361d6057a",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/certificate/independent_revenue.json",
+      "origin": "auction/V4_6/certificate/independent_revenue.json",
+      "sha256": "144329c0586a7371e5f788542e53ac500a86f2c2205de54aeb508d79684ad138",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/certificate/inner_diagonal_capacity.json",
+      "origin": "auction/V4_6/certificate/inner_diagonal_capacity.json",
+      "sha256": "ec50253a67319f292825e50ed782b8cbf9a84030bb1a3a055e22ac7263aa2d22",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/certificate/inner_lottery_certificate.json",
+      "origin": "auction/V4_6/certificate/inner_lottery_certificate.json",
+      "sha256": "ef20317f292e16bd65f3e1d723037041092b243fcd1405694a0510a532852171",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/certificate/outer_bundle_exchange.json",
+      "origin": "auction/V4_6/certificate/outer_bundle_exchange.json",
+      "sha256": "15df1287b2c3d4ad40136ce3b3d562bdc5f16d517a415c3820bf7993872c0689",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/certificate/outer_bundle_reoptimized.json",
+      "origin": "auction/V4_6/certificate/outer_bundle_reoptimized.json",
+      "sha256": "37f2d9866526eec37ce14e9b428d7a0f233dd05e80f08837f95e760d4dad1c8d",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/certificate/outer_fee_polygon_audit.json",
+      "origin": "auction/V4_6/certificate/outer_fee_polygon_audit.json",
+      "sha256": "539855d8af709113ec1ef2db3c36658690d3e4b43cb2619dbafa0ea8b1928fed",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/certificate/outer_lottery_strip.json",
+      "origin": "auction/V4_6/certificate/outer_lottery_strip.json",
+      "sha256": "fe09da5b81ca06daee1a1cf5434175f61ea50757b91db2c61cf480a80ef30ded",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/certificate/price_joint_reallocation.json",
+      "origin": "auction/V4_6/certificate/price_joint_reallocation.json",
+      "sha256": "d3ebbe8ebef84b9d7f806c1628b3da61af0d69a8f6193c66e4bda59b6daf4496",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/certificate/price_joint_revenue.json",
+      "origin": "auction/V4_6/certificate/price_joint_revenue.json",
+      "sha256": "6a1c1f7c13c494a54558e8ba2e54c77b87e70ec3f75f9b930ae1fdf1af062443",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/research_log/conditional_coverage.md",
+      "origin": "auction/V4_6/research_log/conditional_coverage.md",
+      "sha256": "1b17d8fc538445104f66588b217b6942c5d6395bd8793d274a2682bfa20450a2",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/research_log/free_bidder_one.md",
+      "origin": "auction/V4_6/research_log/free_bidder_one.md",
+      "sha256": "c33aa6c47f0a384dd8a2c896baac14c9671cbde75ee3c8c887d573f0eda92522",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/research_log/independent_inner_audit.md",
+      "origin": "auction/V4_6/research_log/independent_inner_audit.md",
+      "sha256": "caf952a31bc6e24bcbe2574fffd12a55e3e88566939f20eb833d03ccc4c2b43b",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/research_log/inner_diagonal_capacity.md",
+      "origin": "auction/V4_6/research_log/inner_diagonal_capacity.md",
+      "sha256": "292ca833ea4740538dddedce9106518a36239b72c40c334e2aaf19783df46098",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/research_log/inner_joint_price_audit.md",
+      "origin": "auction/V4_6/research_log/inner_joint_price_audit.md",
+      "sha256": "52886a9ab2d8f1d3df81c6bb024198861bb8d201d0bd39c622ef81a3c9014647",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/research_log/inner_lottery_certificate.md",
+      "origin": "auction/V4_6/research_log/inner_lottery_certificate.md",
+      "sha256": "dbef2d5225a58fe15fd3d0da496e1a585deee00f1bf64be6ab4eb0dfea47183a",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/research_log/outer_bundle_exchange.md",
+      "origin": "auction/V4_6/research_log/outer_bundle_exchange.md",
+      "sha256": "683c85156713c667ff2e9ac0f8cd0f30c493dc2420be7c5a0c6c0a02698a13ab",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/research_log/outer_bundle_reoptimized.md",
+      "origin": "auction/V4_6/research_log/outer_bundle_reoptimized.md",
+      "sha256": "e8fc683d6ab2caeadcdc563c2cad8e5cec8f98f750ed94562fe4cb347c27e689",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/research_log/outer_capacity_junctions.md",
+      "origin": "auction/V4_6/research_log/outer_capacity_junctions.md",
+      "sha256": "d3e77855fdeb156074e5cb505b31955a450cc9f4b928d6d69fd8b80490fcb26c",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/research_log/outer_fee_polygon_audit.md",
+      "origin": "auction/V4_6/research_log/outer_fee_polygon_audit.md",
+      "sha256": "976a5862352b792ff39f102793017fc9d8cc453ea7b9eae0491f759369236aaa",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/research_log/outer_lottery_strip.md",
+      "origin": "auction/V4_6/research_log/outer_lottery_strip.md",
+      "sha256": "48157edb1cef0430f58f462ba571ea6d58e92498108ccb122f4c96a669212fc7",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/research_log/phase_delta.md",
+      "origin": "auction/V4_6/research_log/phase_delta.md",
+      "sha256": "ae1150961bec34b3095e38b08b48580ea5a960ecd9c0ea5d6eddab60b95bbad4",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/research_log/price_joint_exact_revenue.md",
+      "origin": "auction/V4_6/research_log/price_joint_exact_revenue.md",
+      "sha256": "4665ad994ee13576c52041ca3ce631239345d7163da972d848579252b0f4504e",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/research_log/price_joint_reallocation.md",
+      "origin": "auction/V4_6/research_log/price_joint_reallocation.md",
+      "sha256": "0de9b287f00c0114d8637060f9576c33896cf182c317d4b7ef80744b970b29fe",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/research_log/report_audit.md",
+      "origin": "auction/V4_6/research_log/report_audit.md",
+      "sha256": "5eb6e44525e8c64bbf439aa302b18c1cb92a95caa90fa303481fc903b2b35e47",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/verifier/consolidated_bounds.py",
+      "origin": "auction/V4_6/verifier/consolidated_bounds.py",
+      "sha256": "a329d1cc709e3a62d9446bcd2df428e5f4e9f52122b76686714e607472e82b67",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/verifier/free_bidder_one.py",
+      "origin": "auction/V4_6/verifier/free_bidder_one.py",
+      "sha256": "ea5ff87b4d313a2ad5d048698e5e46b9239937150271a0bd78b3e58115f5f48f",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/verifier/independent_revenue.py",
+      "origin": "auction/V4_6/verifier/independent_revenue.py",
+      "sha256": "9c39186b4dee4acb8ec25071a0c7ad8f2b552bb6225b32b4094ddc3b2ecf1f47",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/verifier/inner_diagonal_capacity.py",
+      "origin": "auction/V4_6/verifier/inner_diagonal_capacity.py",
+      "sha256": "ac274932aa2b2f057c45682905bf07568d4c664ba37b0852bd7d747bee72e39d",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/verifier/inner_lottery_certificate.py",
+      "origin": "auction/V4_6/verifier/inner_lottery_certificate.py",
+      "sha256": "497f584470794f45aafd871cda4880d15b8c1908fa76cc3343b5299129144845",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/verifier/outer_bundle_exchange.py",
+      "origin": "auction/V4_6/verifier/outer_bundle_exchange.py",
+      "sha256": "b446d988c634f66a52a43b66d3b44ad3e9d55d5eff455e304863f4d24555c54d",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/verifier/outer_bundle_reoptimized.py",
+      "origin": "auction/V4_6/verifier/outer_bundle_reoptimized.py",
+      "sha256": "fabbfde1217747f51b18910150045b76766caa806b3aeb19ecf86af0034d6b38",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/verifier/outer_fee_polygon_audit.py",
+      "origin": "auction/V4_6/verifier/outer_fee_polygon_audit.py",
+      "sha256": "76d5dd8610558aa65955853e164656fa44e32c947b9a1819c81d716127559279",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/verifier/outer_lottery_strip.py",
+      "origin": "auction/V4_6/verifier/outer_lottery_strip.py",
+      "sha256": "4337b5f467c7163c8b58ed3dc6074c42fa573f494a9455c7bb98c0eea287564f",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/verifier/price_joint_reallocation.py",
+      "origin": "auction/V4_6/verifier/price_joint_reallocation.py",
+      "sha256": "dffa5684e7451aede598278d65dd2241e34fd235a6c14f2c1ebc3ed6b2e3276e",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6/verifier/price_joint_revenue.py",
+      "origin": "auction/V4_6/verifier/price_joint_revenue.py",
+      "sha256": "52ef88a2cbdbcf95ed8b542b68edf217d8f2a3dea360d7ecfd2182c0c2540c93",
+      "role": "frozen mathematical dependency or proof note"
+    },
+    {
+      "path": "source/V4_6_archive_audit/revenue/fresh_exact_gap.py",
+      "origin": "independent_archive_audit/revenue/fresh_exact_gap.py",
+      "sha256": "b158f394aad7fa40ca4bb6c70fe5bfdceb544804af7b1b3f6c09e724c04ec821",
+      "role": "fresh independent audit"
+    },
+    {
+      "path": "source/V4_6_archive_audit/revenue/fresh_exact_gap.json",
+      "origin": "independent_archive_audit/revenue/fresh_exact_gap.json",
+      "sha256": "79e4dfdffcbf98f8760bc06948bd84754a5fde4987102bb11e93b35f21024a40",
+      "role": "fresh independent audit"
+    },
+    {
+      "path": "source/V4_6_archive_audit/primal/check_primal.py",
+      "origin": "independent_archive_audit/primal/check_primal.py",
+      "sha256": "57b2941cd2b796e27679d82aa330d11a809d4db972cf5f90102ebc8638889185",
+      "role": "fresh independent audit"
+    },
+    {
+      "path": "source/V4_6_archive_audit/primal/regression_result.json",
+      "origin": "independent_archive_audit/primal/regression_result.json",
+      "sha256": "9d03f408f7d2c78f898cc2b37acbfc62ddf1c9487335c85531b92c922097d300",
+      "role": "fresh independent audit"
+    },
+    {
+      "path": "source/V4_6_archive_audit/dual/fresh_exact_dual_checks.py",
+      "origin": "independent_archive_audit/dual/fresh_exact_dual_checks.py",
+      "sha256": "b53d3851daffe0cb14437d1cace2bc29fe94056e4e12e2b039df62c17bf4e607",
+      "role": "fresh independent audit"
+    },
+    {
+      "path": "source/V4_6_archive_audit/dual/fresh_exact_dual_checks.json",
+      "origin": "independent_archive_audit/dual/fresh_exact_dual_checks.json",
+      "sha256": "c59c0d1deeb64adfc8ae03bcf4df4bd13b0a0b281074c53ee1f691c555a6bc8a",
+      "role": "fresh independent audit"
+    },
+    {
+      "path": "source/V4_6_archive_audit/dual/fresh_final_residual_checks.py",
+      "origin": "independent_archive_audit/dual/fresh_final_residual_checks.py",
+      "sha256": "a9ebfb830ea6def69c9b1eea4bba04fea07c264d2ccd77b293a1b1e78dd6d956",
+      "role": "fresh independent audit"
+    },
+    {
+      "path": "source/V4_6_archive_audit/dual/fresh_final_residual_checks.json",
+      "origin": "independent_archive_audit/dual/fresh_final_residual_checks.json",
+      "sha256": "67c99d87d6c940ad18270bb61e2d4bbbce0aa49958897de1b42665c2c7cdbd07",
+      "role": "fresh independent audit"
+    }
+  ]
+}

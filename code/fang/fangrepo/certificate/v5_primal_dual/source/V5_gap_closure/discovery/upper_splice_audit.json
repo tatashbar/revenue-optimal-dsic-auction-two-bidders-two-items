@@ -1,0 +1,17 @@
+{
+  "status": "GLOBAL_SUPPORT_SPLICE_INDEPENDENT_AUDIT_PASS",
+  "scope": "Full primary continuous-cell replay plus independent exact arithmetic comparisons; written source-aware identities reviewed separately.",
+  "primary_root_count": 294,
+  "primary_leaf_count": 12294,
+  "exact_monomial_integral_comparisons": 1251,
+  "rational_coefficient_enclosure_comparisons": 1182,
+  "selected_exact_Bernstein_control_comparisons": 132,
+  "selected_Bernstein_roots": 12,
+  "exact_global_gain_lower": "8262246819901529360710917153446068033269526723060361038513366813346284714615632232143140808023839788015611629422124786215278219261745197300668474830701535053652205068861113276930760549344679098453529783427/18349197442922920146574987892162486503014900787162982468108964895482119902354879799645268409682513925206483728598398546575700033017462003256702213311177031680000000000000000000000000000000000000000000000000000",
+  "sources": {
+    "verifier\\global_duality.py": "ceb56adf3dc6359d3c9800ea29a15ee33543e31f3085c2771098f915ce6ea639",
+    "certificate\\global_duality.json": "10594c74bd2f40c2aea6f8878f600809e93e8922a4eff268298b541f34b291f7",
+    "research_log\\global_duality.md": "008c30c6258c20b8bcfce97ad792ac245a5617205fdb55c11cd5ecd1fda49229",
+    "D:\\\u6587\u6863\\ChatGPT\\AI4MATH\\research\\closed\\two-bidder-two-item-dsic-certificates\\certificate\\continuous_stream_degree4_two_level_nonuniform_upper_bound\\manifest.json": "65040d3569530e81c2c026a351c6b9fab84c4f556ebe95425ec6abf433d287a4"
+  }
+}

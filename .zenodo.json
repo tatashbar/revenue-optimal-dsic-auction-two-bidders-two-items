@@ -1,0 +1,108 @@
+{
+  "title": "A Revenue-Optimal DSIC Auction for Two Bidders and Two Items with Independent Uniform Values: An Exact Limit Construction and Certified Revenue Bounds",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-20",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>A seller has two goods and two bidders. Each bidder's value for each good is an independent draw, uniform between zero and one, and the seller may keep a good unsold. The auction must make truth telling a dominant strategy: reporting the true values must be best for each bidder against every report of the other. What is the largest expected revenue such an auction can earn, and which auction earns it? We study dominant-strategy incentive compatible (DSIC) auctions, possibly randomized, in which no bidder pays more than the value of what it receives. We prove that an optimal auction exists and specify one by an exact limit construction: a measurable (Borel) auction defined at every pair of reports through nested projections and limits. Its revenue, the optimal revenue, is the limit of a decreasing sequence of optimal values of finite linear programs on finer and finer grids, with an explicit error bound; the grids needed even for three correct decimals are far too large to compute. The construction is exact but not explicit: we have no finite stopping rule for the allocation at an arbitrary pair of reports and no closed form for the optimal prices. A deterministic menu with three prices earns more than 0.87697648305164; this is a lower bound, and the menu is not claimed to be optimal. A rational vector field, together with the monotonicity of each bidder's allocation in its own value, shows that no such auction earns more than 0.87791803797181. The optimal revenue therefore lies in an interval of width below 0.000942. The exact result does not rely on either numerical bound. The paper has not yet been peer reviewed.</p><p><strong>How this work was carried out.</strong> The modeling work in this paper was carried out by the author with the use of two AI systems, Astra 6.3 (OpenAI) and Claude Fable 5.2 (Anthropic), along with his own AI modeling tool, Economic Modeling Studio (\"The Studio\"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the results, their proofs, the programs and the first version of the text were obtained with Astra; separate checks, made with Claude Fable 5.2, went through the proofs, reran the programs of the repository that need no compiler and no third-party code, recomputed the two bounds with separately written programs and compared the cited results with their sources, and led to corrections (credit to Jiang, Parkes and Wang (2026) for the grid linear programs, their monotonicity under refinement and their upper bound was added; the opening claim was restated as the existence of an optimal auction with a limit construction; the class of auctions was named in Theorem 1; the stopping rule for the revenue is called effective in principle only; and statements on other work were corrected against the sources). The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments in separate readings and corrected them where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.</p><p>Not yet peer reviewed.</p><p>The programs, input data, certificates and saved outputs are at https://github.com/tatashbar/revenue-optimal-dsic-auction-two-bidders-two-items in the folder code/; README.md gives the commands. The folder code/fang/fangrepo/ (Jiarui Fang; CC BY 4.0 and MIT) and the Butler files in code/butler/ (Joe Butler; MIT) are third-party material under their own licences; see THIRD_PARTY.md.</p><p>The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: paper, text and saved outputs of the author CC BY 4.0; programs of the author MIT; third-party material under its own licence.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "optimal auctions",
+    "multi-item auctions",
+    "dominant-strategy incentive compatibility",
+    "revenue maximization",
+    "linear programming",
+    "certified bounds",
+    "mechanism design"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/j.geb.2026.104084",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24637319",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25400054",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1137/16M1072218",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1145/3439722",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0304-4068(87)90007-3",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1145/3670865.3673454",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25143132",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2606.10112",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2610.11051",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2611.38727",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2612.20462",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/Baymax-ray/two-bidder-two-item-dsic-certificates/tree/fb8a1222446c0543bd9f875b142ccbc32c3c1833",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/joe-butler-23/auction-bic-dsic-certificates/tree/5472caf9d3d82526accc6ba0e33ede9ce9c72d38",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/aieconcs/econcs-bench/blob/5fe2cb4b4f2d98d6bfdf731ae3e6f5e099c8d434/revenue-optimal-dsic-auction/PROBLEM.md",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/tatashbar/revenue-optimal-dsic-auction-two-bidders-two-items",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "version": "1.0",
+  "language": "eng"
+}

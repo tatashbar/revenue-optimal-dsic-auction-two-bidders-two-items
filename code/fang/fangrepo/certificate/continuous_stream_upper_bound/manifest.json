@@ -1,0 +1,48 @@
+{
+  "certificate": "adaptive_degree4_stream_upper_bound",
+  "candidate_file": "candidate_degree4_exact.json",
+  "candidate_sha256": "986ad35634a2e72ddedbb3095f5b9f9583738316d27f37207d3e365db85dbe8f",
+  "basis": {
+    "maximum_total_degree": 4,
+    "dimension": 32,
+    "order": "lexicographic exponent order; keep e < (e1,e0,e3,e2)"
+  },
+  "partition": {
+    "base_depth": 20,
+    "base_rule": "largest adjacent-control variation until final four base levels; then minimum one-step certified child charge",
+    "adaptive_extra_depth": 1,
+    "adaptive_rule": "compare hold charge 2*b with all four exact one-step child-charge sums; split only on a strict decrease, first axis on ties",
+    "fail_closed": true
+  },
+  "fixed_point_scale": 1000000000,
+  "arithmetic_audit": {
+    "maximum_axis_degree": 8,
+    "initial_rounding_error_units": 1,
+    "maximum_error_units_at_common_depth_21": 169,
+    "maximum_initial_absolute_control": 1475346733,
+    "maximum_stored_absolute_control_plus_error": 1475346902,
+    "maximum_int64_pair_sum_or_difference": 2950693466,
+    "signed_int64_limit": 9223372036854775807,
+    "control_dtype": "numpy.int64",
+    "mean_and_accumulator_type": "Python arbitrary-precision integer"
+  },
+  "target": "372431922023109/419430400000000",
+  "expected": {
+    "maximum_initial_absolute_control": 1475346733,
+    "accumulator": "930318295428931",
+    "upper_fraction": "930318295428931/1048576000000000",
+    "base_fixed": 235487,
+    "base_unresolved": 277676,
+    "base_refined": 233184,
+    "base_held": 44492,
+    "adaptive_splits": 233184,
+    "adaptive_axis_counts": [58611, 58729, 57689, 58155],
+    "gain_units": 1308296197325
+  },
+  "precision_replay": {
+    "fixed_point_scale": 100000000,
+    "accumulator": "93032158147015",
+    "upper_fraction": "18606431629403/20971520000000",
+    "strictly_below_target": true
+  }
+}

@@ -1,0 +1,9 @@
+EXACT_RESERVE_PARAMETER_CERTIFICATE_PASS
+tau 83/10000
+lower_enclosure ['0.876514341027067549900397423113', '0.876514355424052828335888359874']
+gap_enclosure ['0.005837230064743747869698532390', '0.005837244461729026305189469151']
+gain_display ['0.000002129396457594287760206699', '0.000002132250309840655156283107']
+slope_display ['-0.002506135223757949679858921972', '-0.002504465872273007233484021710']
+family_maximum_upper_display 0.876514355426451214417070256420
+ownership {'center': ['1577/2000', '123/200', '3/5', '4/5'], 'radius': '1/10000', 'volume': '1/625000000000000', 'seed_margin': '1/1250', 'transformed_margin': '1719/5000000', 'seed_allocation': [[1, 1], [0, 0]], 'transformed_allocation': [[1, 0], [0, 1]], 'whole_box_branch_certified': True, 'affine_vertex_comparisons': 192}
+RESERVE_IMPLEMENTATION_CHECK_PASS 328 profiles 1968 deviations 16 witness vertices

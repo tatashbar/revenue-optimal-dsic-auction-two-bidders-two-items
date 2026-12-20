@@ -1,0 +1,8 @@
+Track 2 positive divergence slack, minimum, maximum (scaled by D): 10000 10 4399140
+Independent CDF upper enclosure (0.881755613079467687272356, 0.881755613079467687272357]
+[PASS] 2x2 U[0,1] DSIC UB (M=10):     <= 0.8817556131  (sha256=68f30f07a043da03.., t=0.62s)
+Exact agreement with Butler polygon integral.
+After correction (upper rounded): 88145459644092 / 10^14
+After correction (upper rounded): 88144890968883 / 10^14
+Lean data only, independently checked. BIC = 62105/69984 DSIC <= 2324277/2621440
+Same 4-grid DSIC flux, integrated exactly (upper rounded): 88483179816205 / 10^14

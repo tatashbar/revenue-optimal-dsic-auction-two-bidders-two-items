@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.pdf binary
+# keep the programs, certificates and third-party snapshots byte for byte (SHA256SUMS)
+code/** -text

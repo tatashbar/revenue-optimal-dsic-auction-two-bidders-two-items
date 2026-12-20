@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "A Revenue-Optimal DSIC Auction for Two Bidders and Two Items with Independent Uniform Values: An Exact Limit Construction and Certified Revenue Bounds"
+authors:
+  - family-names: "Atashbar"
+    given-names: "Tohid"
+    orcid: "https://orcid.org/0009-0006-9907-2777"
+version: "1.0"
+date-released: "2026-12-20"
+license: CC-BY-4.0
+repository-code: "https://github.com/tatashbar/revenue-optimal-dsic-auction-two-bidders-two-items"
+abstract: "A seller has two goods and two bidders. Each bidder's value for each good is an independent draw, uniform between zero and one, and the seller may keep a good unsold. The auction must make truth telling a dominant strategy: reporting the true values must be best for each bidder against every report of the other. What is the largest expected revenue such an auction can earn, and which auction earns it? We study dominant-strategy incentive compatible (DSIC) auctions, possibly randomized, in which no bidder pays more than the value of what it receives. We prove that an optimal auction exists and specify one by an exact limit construction: a measurable (Borel) auction defined at every pair of reports through nested projections and limits. Its revenue, the optimal revenue, is the limit of a decreasing sequence of optimal values of finite linear programs on finer and finer grids, with an explicit error bound; the grids needed even for three correct decimals are far too large to compute. The construction is exact but not explicit: we have no finite stopping rule for the allocation at an arbitrary pair of reports and no closed form for the optimal prices. A deterministic menu with three prices earns more than 0.87697648305164; this is a lower bound, and the menu is not claimed to be optimal. A rational vector field, together with the monotonicity of each bidder's allocation in its own value, shows that no such auction earns more than 0.87791803797181. The optimal revenue therefore lies in an interval of width below 0.000942. The exact result does not rely on either numerical bound. The paper has not yet been peer reviewed."
+keywords:
+  - "optimal auctions"
+  - "multi-item auctions"
+  - "dominant-strategy incentive compatibility"
+  - "revenue maximization"
+  - "linear programming"
+  - "certified bounds"
+  - "mechanism design"

@@ -1,0 +1,161 @@
+{
+  "status": "V5_PORTABLE_MATHEMATICAL_PACKAGE",
+  "entrypoint": "verify_v5.py",
+  "entrypoints": [
+    {
+      "kind": "source",
+      "path": "V5_gap_closure/verifier/global_duality.py",
+      "label": "V5 global_duality"
+    },
+    {
+      "kind": "source",
+      "path": "V5_gap_closure/verifier/bb_global.py",
+      "label": "V5 bb_global"
+    },
+    {
+      "kind": "source",
+      "path": "V5_gap_closure/verifier/primal_face_integrals.py",
+      "label": "V5 primal_face_integrals"
+    },
+    {
+      "kind": "source",
+      "path": "V5_gap_closure/verifier/primal_global.py",
+      "label": "V5 primal_global"
+    },
+    {
+      "kind": "source",
+      "path": "V5_gap_closure/verifier/primal_independent.py",
+      "label": "V5 primal_independent"
+    },
+    {
+      "kind": "adapter",
+      "adapter": "upper_splice_audit",
+      "label": "V5 upper_splice_audit (provenance adapter)"
+    },
+    {
+      "kind": "adapter",
+      "adapter": "upper_bb_audit",
+      "label": "V5 upper_bb_audit (provenance adapter)"
+    },
+    {
+      "kind": "source",
+      "path": "V4_8A_frozen_primal/verifier/master_certificate.py",
+      "label": "V4.8A master_certificate"
+    },
+    {
+      "kind": "source",
+      "path": "V4_8A_frozen_primal/verifier/master_independent.py",
+      "label": "V4.8A master_independent"
+    },
+    {
+      "kind": "adapter",
+      "adapter": "fresh_structure",
+      "label": "fresh_structure (original audit and receipt comparison)"
+    },
+    {
+      "kind": "adapter",
+      "adapter": "fresh_upper",
+      "label": "fresh_upper (original audit and receipt comparison)"
+    },
+    {
+      "kind": "adapter",
+      "adapter": "fresh_face_cubature",
+      "label": "fresh_face_cubature (original audit and receipt comparison)"
+    },
+    {
+      "kind": "adapter",
+      "adapter": "numerical_remainder",
+      "label": "V4.6.3 numerical_remainder --depth-b 20 --depth-d 20 --depth-avg 26"
+    }
+  ],
+  "lower_enclosure": [
+    "0.876512208776757709245241140006",
+    "0.876512226027595234048128153175"
+  ],
+  "upper": "41633573878672737296912156242885809141291624901751643754645460524439983259963071676800128256714387374860011650292126107236569442723605126535991001222821586655459704406343244109848287029385046825910755834261455583338689259236046105040688037504806530577591936832188897881637798170386815238309015117176824853562214416583537007713942251912079261294386646706048576482553528195953/47184789559378389637399332661811400305800073101086982571642952271339370841545994999311325392862801043601551124190197512907122247091094190388965346229914862531301157400354556042255530841235254951630396642645415904876400810608838628951127883272699388025250477805316397921574293466240151490746004749870334600976567348096532480000000000000000000000000000000000000000000000000000",
+  "upper_enclosure": [
+    "0.882351585488796576205586892263",
+    "0.882351585488796576205586892264"
+  ],
+  "gap_enclosure": [
+    "0.005839359461201342157458739089",
+    "0.005839376712038866960345752257"
+  ],
+  "guarantee": "0.993382",
+  "upper_formula": "U_V462 - E_lower - G_master - G_splice - G_BB",
+  "upper_components": {
+    "predecessor_upper": "13567868514857895377422588406542072007419811564286894575878522410727788846371952817118058918329875423712283695826717748044723616278183916405286408466921019145566408172251659463/15366988623506010839300830964448254142215307259735475230302635058848387209170137623759432896455546120917565820755151689314984524762582018568697850980189516580519936000000000000",
+    "numerical_remainder_lower": "43257276992365621821946985834299140440180362070838253415590227363781531890801820436160147993292363939087342798956640562797160928828130691790552942633483016316179311800730699984159505591444990279/357790585223259656673782294719672159809044265647779107799349237672248557423477471427978782366391879527772912307529516734997381567083811819755887868352921600000000000000000000000000000000000000000000",
+    "master_gain_lower": "1145431332256568623154646916890835707534637718328387521627233193333763458983868966595200506216736402870879177188487736895858323809924685018208979383032330527095051475623375026171540998855436303963369498809297630104645321209317153089/118208382240569218115459645158594486841732084996270969114929361871557713332247614948252878071663119462494974783360978577343753326897574640756972717034351996721877793864564300902637556577116502689816464498164672851562500000000000000000000000",
+    "splice_gain_lower": "8262246819901529360710917153446068033269526723060361038513366813346284714615632232143140808023839788015611629422124786215278219261745197300668474830701535053652205068861113276930760549344679098453529783427/18349197442922920146574987892162486503014900787162982468108964895482119902354879799645268409682513925206483728598398546575700033017462003256702213311177031680000000000000000000000000000000000000000000000000000",
+    "BB_gain": "4786305147/17179869184000000"
+  },
+  "unrestricted_optimum": "OPEN",
+  "workspace_preservation_replayed": false,
+  "source_files": 54,
+  "archive_dependencies": 16,
+  "package_files": {
+    "dependencies.json": "24832c302cf026bdf3d8d99136b9dd9712a47d801f879994d5603e99aa7cabd3",
+    "portable_assembly.py": "91ca209eed4d801fc2635dd2c979f6e0954da92d4bf00ac72a797bffed4d7c66",
+    "provenance_adapter.py": "20aa05c6b352149a097fec149c3c80c570b9beba18f1c68082ebc0595eca12c1",
+    "README.md": "cf64c5547ec9c745de1afc3c8a0a4de643bdae67e67dd5ec702878d6fecc14b4",
+    "source/V4_6_3_slack_atlas/certificate/atlas_ledger.json": "02d5de03c49c5838fcdf49f6684e0ba06b85f31c44f7811e81ac99703205e952",
+    "source/V4_6_3_slack_atlas/certificate/numerical_remainder.json": "29b73101a91327157118e7d3191b099d5b6c8f1030ec158db3a14f09414b01d9",
+    "source/V4_6_3_slack_atlas/research_log/numerical_remainder.md": "9d30987f531f2c9ca0385abb97dc8fbf12d97d8f79b952cd26b5a84e5dfeec93",
+    "source/V4_6_3_slack_atlas/verifier/independent_lifted_fields.py": "c26e287d522a89d5e0da93b734eb0a27379ee67340f88e95de9ccfc0616bc96c",
+    "source/V4_6_3_slack_atlas/verifier/independent_menu_classifier.py": "d994da87071f76db19c409261bd09893c1b76410f0748e5969115761204d23cf",
+    "source/V4_6_3_slack_atlas/verifier/numerical_remainder.py": "ba6cf595f57a622cc9e16333fa9a1bcec7959f339312148f9278df30f63dba9f",
+    "source/V4_7/certificate/psd_local_certificate.json": "b0621a0f42d8ab0470c7b8ab34c8945b96e75731585b146859a2070170465200",
+    "source/V4_7/verifier/independent_psd_first_event.py": "8ccf719cccb63117aba9ee43deebb1057080eaf4a4311dd2aafe40a9e15f0c04",
+    "source/V4_7/verifier/psd_polynomials.py": "3e5671d87cc7acf9d46390db795a8257b459a443c1bec0dc0c971d69dce8b7de",
+    "source/V4_8A_frozen_primal/certificate/first_event_gain.json": "132f653790b8d66be9f0cb97eef702e0379462c05d7f1005f4f5cc447379924d",
+    "source/V4_8A_frozen_primal/certificate/master_certificate.json": "6658caaeb077bda3f1f403a24a242d15716509d4d182797e856062417b1e2f8f",
+    "source/V4_8A_frozen_primal/certificate/master_independent.json": "4c19e684ee316da9c1cea75a06c950c17786476642e4f32e26255a460c6b5db5",
+    "source/V4_8A_frozen_primal/research_log/global_master_theorem.md": "0e0e131b124b6a89107b3cddc3e163a3298aa2900da986ded02793b5697ac485",
+    "source/V4_8A_frozen_primal/verifier/master_algebra.py": "8b25dcafe56f51d0e3f9fb8b4f231509e84b162b0816f62d6e398c5bb3eced44",
+    "source/V4_8A_frozen_primal/verifier/master_certificate.py": "a06d54e80b781da704bee5171c62b7629968a46ddfed5ec2c73be277de081a31",
+    "source/V4_8A_frozen_primal/verifier/master_independent.py": "a3f694f153456c19f90049253913f68c3d9911e8ada8e21d570677d87c92b531",
+    "source/V4_8B_support_redesign/certificate/phase_ledger.json": "2ccefd604fc294055e4c5c65fccd891694603d6a1ed25ede710360dc9c88d833",
+    "source/V5_archive_audit/primal_structure/fresh_structure_check.py": "5a6d5a310a9146a8cb1b59ed5f97d99c77ca6b6a8d3c13c8bc73f3cbc291cc2c",
+    "source/V5_archive_audit/primal_structure/fresh_structure_receipt.json": "8cba0385c719c2227f03999c9a7ce9aca7c4711203f841b37f09a0f3850bd046",
+    "source/V5_archive_audit/replay_revenue/independent_face_cubature.json": "9d10529f90017b8bd6170018630dad1a4a60ac7cf54ca13afb6d1c71f4418470",
+    "source/V5_archive_audit/replay_revenue/independent_face_cubature.py": "94903bfb7f202d32642242d9c081f22bd5f68441687f3577e276fdd148259af2",
+    "source/V5_archive_audit/upper/independent_upper_checks.json": "77eea3c3aac5b47048d1f538c3f83331db83a0b1d51756799fe19fb0f035a54a",
+    "source/V5_archive_audit/upper/independent_upper_checks.py": "5c10f8b239c81f84c4ec8c5f25f4de5bd4feb0c65577341149b00a0bd79c5d44",
+    "source/V5_gap_closure/certificate/bb_global.json": "53c2ae563ff137bd90afc8962bca1d9e5132d87847b18076693ecf148ed429e1",
+    "source/V5_gap_closure/certificate/bb_global_input.json": "2fa2dc7a15a8bcf7e5bd3c22415574585ffa5b06571f3224819067b0e703277b",
+    "source/V5_gap_closure/certificate/global_duality.json": "10594c74bd2f40c2aea6f8878f600809e93e8922a4eff268298b541f34b291f7",
+    "source/V5_gap_closure/certificate/phase_ledger.json": "57512ea060ac5dd89e31a67db310a9a7184e78b198bbf0d86cde0e7767707280",
+    "source/V5_gap_closure/certificate/primal_face_integrals.json": "76b945d181bfac652c7c0446e2355ea78005fdf291b36671e8f79f1cce1bae12",
+    "source/V5_gap_closure/certificate/primal_global.json": "b4eba45b977a6640373f8c51f6a23f05be966d9cd8468ecc6bea3c7789af53fb",
+    "source/V5_gap_closure/certificate/primal_independent.json": "94367e8c6c7020c22c535afa49e791f54222a3393f931ee4730f23de34bf2075",
+    "source/V5_gap_closure/certificate/upper_global.json": "37a9038d18569538b4d1f824de715a641b6fe597bab76bea5e2cadb624bec2ab",
+    "source/V5_gap_closure/discovery/bb_center_fields.py": "0bd1bb4ae947997725d8ef968cfc8b64ce23113f75616c2bee5023d223815f84",
+    "source/V5_gap_closure/discovery/bb_centered_fields.json": "9e4543b2dae1b0f46a3dc13dca20e0506a47c843b4a1008602dbd81672c451cf",
+    "source/V5_gap_closure/discovery/bb_translation_intervals.py": "04fc7abc87014d1ab9ff065c1ba59f72b69b9fa96392c425590ff58a07100f38",
+    "source/V5_gap_closure/discovery/upper_bb_audit.json": "d17b47ef63b5a389e3c4e5b2f9fb4c81492c00d23abdf11bf893d993307b9c0c",
+    "source/V5_gap_closure/discovery/upper_bb_audit.py": "ae4c5db0c5592b23afe705af0cf2397121cefec91d375d336038f7118713eb41",
+    "source/V5_gap_closure/discovery/upper_splice_audit.json": "456e9289a07e3e802005ba5504aa3073f0bba80fca967f9d2307857c5192b287",
+    "source/V5_gap_closure/discovery/upper_splice_audit.py": "10cdf19ccf01866826639392f65584f3927ab31b77d678dc340def73294b950f",
+    "source/V5_gap_closure/README.md": "833492517a8999cb0f4a8b1fd00f80b7cd8a27cba92c8a24e0a41e57ee22be97",
+    "source/V5_gap_closure/REPORT.md": "8b084787e62b0dc2cfd36794c53c29af9cd5178e075bc450f026cffef975ffbe",
+    "source/V5_gap_closure/research_log/bb_global.md": "27b4cc23b07bf65236af8385e54d20423251b398c0036332834e68afffdeb8c2",
+    "source/V5_gap_closure/research_log/gap_ledger.md": "b0c775291da830b2867b0863a892e145f48d7dd34fba1f544d5f464f2dc822ec",
+    "source/V5_gap_closure/research_log/global_duality.md": "008c30c6258c20b8bcfce97ad792ac245a5617205fdb55c11cd5ecd1fda49229",
+    "source/V5_gap_closure/research_log/primal_global.md": "380c83e05647c9c99a0392c48c3687aeebc76d98ca0ae45fda53615939ad710d",
+    "source/V5_gap_closure/research_log/primal_independent_review.md": "922ec8049e7923bc82bcd3d25e6cc837551e84ee4d79647f142f610efbabb7f7",
+    "source/V5_gap_closure/research_log/upper_global.md": "e4f6d932aacc795adf8eb57502550df7d7a468c5196ad5774a56cf84822309b4",
+    "source/V5_gap_closure/VERIFICATION.md": "5eb86844e9583a16a27cf4efa08f2f6f4efe9483a2015136baa012e3fc298ffb",
+    "source/V5_gap_closure/verifier/bb_global.py": "9ac59ce04f29af66cdda844a97a70df17f16f146a49ab5c94ad4480ad3322664",
+    "source/V5_gap_closure/verifier/global_duality.py": "ceb56adf3dc6359d3c9800ea29a15ee33543e31f3085c2771098f915ce6ea639",
+    "source/V5_gap_closure/verifier/phase_ledger.py": "b1a7ef9f5cfe4c72e3b0a51d03c658dc47d1b19d0468e020f96c708ca0ee26b8",
+    "source/V5_gap_closure/verifier/primal_face_integrals.py": "c77c876f3ada2ec3b78441d0efbdc623206af5067a46705a7ae07b65af3352fd",
+    "source/V5_gap_closure/verifier/primal_global.py": "ddf0fb4d64b860771aa96cb60a39377142f287b54f411cae0e9fde4accf7c6cb",
+    "source/V5_gap_closure/verifier/primal_independent.py": "ba30800b8923acbbe4c5ca505b2bff059a87ccfefc570b7fdd7b937d3e792ee1",
+    "source/V5_gap_closure/verifier/run_all.py": "445b30fc1c494be7fafd56206325f7e02d9c919f90d511f26ed834a2296a43df",
+    "source_bindings.json": "964cc5ff3eeffe58aa0543670ffc05b189385685490c85d5250fe932b837fb40",
+    "verify_v5.py": "9c49d8e8a0b63b11742c4ad089c88f6fea0569cf1877db4aec737bf8f8d272ac"
+  },
+  "component_scope": "Inherited unrestricted upper and face moments; intermediate lower at tau=1/100, not the final publication lower.",
+  "final_lower_record": "../reserve_parameter/manifest.json"
+}

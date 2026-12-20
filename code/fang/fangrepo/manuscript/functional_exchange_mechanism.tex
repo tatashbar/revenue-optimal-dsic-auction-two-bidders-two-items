@@ -1,0 +1,93 @@
+\subsection{The seed menu system}\label{sec:refined-mechanism}
+Put
+\[
+ A=\frac23,\quad d=\frac12,\quad c=\frac{157}{500},\quad
+ q=\frac{93}{500},\quad \nu=\frac{q^2}{2},\quad a=A+\nu,
+\]
+\[
+ b=a+c=\frac{1496947}{1500000},\qquad
+ s=a+d=\frac{1775947}{1500000},\quad
+ \lambda=\frac45,\quad \bar u=\frac{3421}{10000}.
+\]
+The symbol $\bar u$ denotes a threshold parameter, not utility. Define
+\begin{equation}\label{eq:refined-threshold}
+ g(r)=\lambda(\bar u-r)\mathbf1_{[c,\bar u]}(r),\qquad
+ h(r)=r+q+g(r),\qquad J=g(c)=\frac{281}{12500}.
+\end{equation}
+The increasing, right-continuous $h$ jumps upward at $c$. Its generalized
+inverse on the needed reports is
+\[
+ k(t)=\begin{cases}
+ t-q,&t\le d,\\
+ c,&d<t\le d+J,\\
+ (t-q-\lambda\bar u)/(1-\lambda),&d+J<t<\bar u+q,\\
+ t-q,&t\ge\bar u+q.
+ \end{cases}
+\]
+In particular, the proof uses $x<k(t)\Rightarrow h(x)<t$ and
+$x\ge k(t)\Rightarrow h(x)\ge t$. The plateau does not satisfy
+$h(k(t))=t$ at all its interior points.
+
+\paragraph{Complete menus.}
+For either bidder, let the opposing report be $w$, with
+$t=\max(w)$, $\rho=\min(w)$ and $z=w_1+w_2$. In oriented menus,
+``scarce'' means the opponent's high-valued physical item and ``safe''
+means the other item. If the coordinates tie, designate item 2 as high.
+Put $b_0=(4-\sqrt2)/3$, $T=1-2c/3$ and $T'=5/3-2c$.
+Every menu includes empty allocation at zero payment.
+\begin{enumerate}
+\item On the closed region $Q=\{t\le A,z\le b\}$, if $t\le d$,
+offer both singletons at $A$ and the bundle at $\max(b_0,z)$.
+If $t>d$, set
+\[
+ C_0(k)=\frac56+\frac34k^2,\quad
+ C=\max\{C_0(k(t)),z,k(t)+h(\rho)\},\quad
+ B=\min\{A,C-k(t)\}.
+\]
+Offer safe at $B$, scarce at $A$, and bundle at $C$.
+\item On the open region $E=\{A<t<T,\rho<c\}$, put
+\[
+ \delta=\frac9{16}(T-t)(T'-t),\quad \alpha=3t-2,
+ \quad\beta=\frac{\alpha}{\alpha+2\delta}.
+\]
+Offer safe at $d+\delta$, scarce at $t$, bundle at $t+c+\delta$,
+and allocation $(1,\beta)$ in scarce/safe order at price $t+\beta c$.
+\item For every remaining opponent report, put
+\[
+ H=\max(0,w_1-a,w_2-a,z-b),\qquad
+ P_j=H+\min(a,s-w_{3-j}),\qquad P_B=H+b.
+\]
+Offer both singletons and bundle at these prices, adding $g(\rho)$
+to the safe singleton and bundle. The face $\rho=c$ receives the
+positive fee in \eqref{eq:refined-threshold}.
+\end{enumerate}
+At zero maximal utility, retain empty only. At positive maximal utility,
+retain every maximizing option. From the Cartesian product of the two
+retained sets choose the first jointly feasible pair in lexicographic
+order, bidder 1 first. Menu orders are empty/item 1/item 2/bundle for free
+$Q$ and base, empty/safe/scarce/bundle for constrained $Q$, and
+empty/safe/scarce/bundle/lottery for $E$.
+
+\begin{proposition}[Complete functional-exchange mechanism]\label{prop:refined-feasible}
+This selection is defined at every real report profile. It is Borel,
+pointwise feasible, DSIC and ex-post IR. Its expected revenue is
+\begin{equation}\label{eq:refined-revenue}
+\begin{split}
+ R_*={}&\frac{35791404252341621852527735747861637}
+ {42525000000000000000000000000000000}
+ +\frac{31}{1215}\sqrt2\\
+ &-\frac{15059524650320123}{8305664062500000000000}\sqrt{493894}.
+\end{split}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Appendix~\ref{app:compatibility} proves that every pair of conditional menus
+has a jointly feasible maximizing pair, including all region junctions,
+inverse-plateau knots and ties. The finite selection is Borel. For a fixed
+opponent report, a deviation returns another option of the same menu and
+cannot improve the true type's utility. Empty proves IR. Disjoint intervals
+of lengths $x_{1j},x_{2j}$ for each item realize the feasible allocation
+probabilities; truthfulness concerns expected utility over that randomization.
+The appendix also gives the exact conditional integration underlying
+\eqref{eq:refined-revenue}.
+\end{proof}

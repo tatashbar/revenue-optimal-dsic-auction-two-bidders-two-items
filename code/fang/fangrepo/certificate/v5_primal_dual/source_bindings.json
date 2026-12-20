@@ -1,0 +1,389 @@
+{
+  "scope": "Frozen source inventory for the portable component. Roles distinguish proof/replay inputs, independent checks, source/accounting provenance, and unused candidates. The entrypoint list is in manifest.json; not every bound file is executed or contributes to the final upper.",
+  "role_definitions": {
+    "required": "Primary mathematical input, checker, helper or analytic reference.",
+    "independent_check": "Separate implementation or its frozen comparison input; independence scope is documented in the manuscript.",
+    "provenance": "Retained only where replay checks an accounting identity or source binding.",
+    "unused_candidate": "A preserved, source-bound attempt with no accepted contribution to the final upper; not an entrypoint."
+  },
+  "files": [
+    {
+      "path": "source/V4_6_3_slack_atlas/certificate/atlas_ledger.json",
+      "origin": "V4_6_3_slack_atlas/certificate/atlas_ledger.json",
+      "sha256": "02d5de03c49c5838fcdf49f6684e0ba06b85f31c44f7811e81ac99703205e952",
+      "role": "provenance",
+      "status": "required_accounting_input"
+    },
+    {
+      "path": "source/V4_6_3_slack_atlas/certificate/numerical_remainder.json",
+      "origin": "V4_6_3_slack_atlas/certificate/numerical_remainder.json",
+      "sha256": "29b73101a91327157118e7d3191b099d5b6c8f1030ec158db3a14f09414b01d9",
+      "role": "required",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V4_6_3_slack_atlas/research_log/numerical_remainder.md",
+      "origin": "V4_6_3_slack_atlas/research_log/numerical_remainder.md",
+      "sha256": "9d30987f531f2c9ca0385abb97dc8fbf12d97d8f79b952cd26b5a84e5dfeec93",
+      "role": "required",
+      "status": "analytic_reference"
+    },
+    {
+      "path": "source/V4_6_3_slack_atlas/verifier/independent_lifted_fields.py",
+      "origin": "V4_6_3_slack_atlas/verifier/independent_lifted_fields.py",
+      "sha256": "c26e287d522a89d5e0da93b734eb0a27379ee67340f88e95de9ccfc0616bc96c",
+      "role": "independent_check",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V4_6_3_slack_atlas/verifier/independent_menu_classifier.py",
+      "origin": "V4_6_3_slack_atlas/verifier/independent_menu_classifier.py",
+      "sha256": "d994da87071f76db19c409261bd09893c1b76410f0748e5969115761204d23cf",
+      "role": "independent_check",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V4_6_3_slack_atlas/verifier/numerical_remainder.py",
+      "origin": "V4_6_3_slack_atlas/verifier/numerical_remainder.py",
+      "sha256": "ba6cf595f57a622cc9e16333fa9a1bcec7959f339312148f9278df30f63dba9f",
+      "role": "required",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V4_7/certificate/psd_local_certificate.json",
+      "origin": "V4_7/certificate/psd_local_certificate.json",
+      "sha256": "b0621a0f42d8ab0470c7b8ab34c8945b96e75731585b146859a2070170465200",
+      "role": "required",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V4_7/verifier/independent_psd_first_event.py",
+      "origin": "V4_7/verifier/independent_psd_first_event.py",
+      "sha256": "8ccf719cccb63117aba9ee43deebb1057080eaf4a4311dd2aafe40a9e15f0c04",
+      "role": "independent_check",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V4_7/verifier/psd_polynomials.py",
+      "origin": "V4_7/verifier/psd_polynomials.py",
+      "sha256": "3e5671d87cc7acf9d46390db795a8257b459a443c1bec0dc0c971d69dce8b7de",
+      "role": "required",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V4_8A_frozen_primal/certificate/first_event_gain.json",
+      "origin": "V4_8A_frozen_primal/certificate/first_event_gain.json",
+      "sha256": "132f653790b8d66be9f0cb97eef702e0379462c05d7f1005f4f5cc447379924d",
+      "role": "provenance",
+      "status": "required_accounting_input"
+    },
+    {
+      "path": "source/V4_8A_frozen_primal/certificate/master_certificate.json",
+      "origin": "V4_8A_frozen_primal/certificate/master_certificate.json",
+      "sha256": "6658caaeb077bda3f1f403a24a242d15716509d4d182797e856062417b1e2f8f",
+      "role": "required",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V4_8A_frozen_primal/certificate/master_independent.json",
+      "origin": "V4_8A_frozen_primal/certificate/master_independent.json",
+      "sha256": "4c19e684ee316da9c1cea75a06c950c17786476642e4f32e26255a460c6b5db5",
+      "role": "independent_check",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V4_8A_frozen_primal/research_log/global_master_theorem.md",
+      "origin": "V4_8A_frozen_primal/research_log/global_master_theorem.md",
+      "sha256": "0e0e131b124b6a89107b3cddc3e163a3298aa2900da986ded02793b5697ac485",
+      "role": "required",
+      "status": "analytic_reference"
+    },
+    {
+      "path": "source/V4_8A_frozen_primal/verifier/master_algebra.py",
+      "origin": "V4_8A_frozen_primal/verifier/master_algebra.py",
+      "sha256": "8b25dcafe56f51d0e3f9fb8b4f231509e84b162b0816f62d6e398c5bb3eced44",
+      "role": "required",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V4_8A_frozen_primal/verifier/master_certificate.py",
+      "origin": "V4_8A_frozen_primal/verifier/master_certificate.py",
+      "sha256": "a06d54e80b781da704bee5171c62b7629968a46ddfed5ec2c73be277de081a31",
+      "role": "required",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V4_8A_frozen_primal/verifier/master_independent.py",
+      "origin": "V4_8A_frozen_primal/verifier/master_independent.py",
+      "sha256": "a3f694f153456c19f90049253913f68c3d9911e8ada8e21d570677d87c92b531",
+      "role": "independent_check",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V4_8B_support_redesign/certificate/phase_ledger.json",
+      "origin": "V4_8B_support_redesign/certificate/phase_ledger.json",
+      "sha256": "2ccefd604fc294055e4c5c65fccd891694603d6a1ed25ede710360dc9c88d833",
+      "role": "provenance",
+      "status": "required_accounting_input"
+    },
+    {
+      "path": "source/V5_archive_audit/primal_structure/fresh_structure_check.py",
+      "origin": "V5_archive_audit/primal_structure/fresh_structure_check.py",
+      "sha256": "5a6d5a310a9146a8cb1b59ed5f97d99c77ca6b6a8d3c13c8bc73f3cbc291cc2c",
+      "role": "independent_check",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_archive_audit/primal_structure/fresh_structure_receipt.json",
+      "origin": "V5_archive_audit/primal_structure/fresh_structure_receipt.json",
+      "sha256": "8cba0385c719c2227f03999c9a7ce9aca7c4711203f841b37f09a0f3850bd046",
+      "role": "independent_check",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_archive_audit/replay_revenue/independent_face_cubature.json",
+      "origin": "V5_archive_audit/replay_revenue/independent_face_cubature.json",
+      "sha256": "9d10529f90017b8bd6170018630dad1a4a60ac7cf54ca13afb6d1c71f4418470",
+      "role": "independent_check",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_archive_audit/replay_revenue/independent_face_cubature.py",
+      "origin": "V5_archive_audit/replay_revenue/independent_face_cubature.py",
+      "sha256": "94903bfb7f202d32642242d9c081f22bd5f68441687f3577e276fdd148259af2",
+      "role": "independent_check",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_archive_audit/upper/independent_upper_checks.json",
+      "origin": "V5_archive_audit/upper/independent_upper_checks.json",
+      "sha256": "77eea3c3aac5b47048d1f538c3f83331db83a0b1d51756799fe19fb0f035a54a",
+      "role": "independent_check",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_archive_audit/upper/independent_upper_checks.py",
+      "origin": "V5_archive_audit/upper/independent_upper_checks.py",
+      "sha256": "5c10f8b239c81f84c4ec8c5f25f4de5bd4feb0c65577341149b00a0bd79c5d44",
+      "role": "independent_check",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_gap_closure/README.md",
+      "origin": "V5_gap_closure/README.md",
+      "sha256": "833492517a8999cb0f4a8b1fd00f80b7cd8a27cba92c8a24e0a41e57ee22be97",
+      "role": "provenance",
+      "status": "not_executed_not_in_final_assembly"
+    },
+    {
+      "path": "source/V5_gap_closure/REPORT.md",
+      "origin": "V5_gap_closure/REPORT.md",
+      "sha256": "8b084787e62b0dc2cfd36794c53c29af9cd5178e075bc450f026cffef975ffbe",
+      "role": "provenance",
+      "status": "not_executed_not_in_final_assembly"
+    },
+    {
+      "path": "source/V5_gap_closure/VERIFICATION.md",
+      "origin": "V5_gap_closure/VERIFICATION.md",
+      "sha256": "5eb86844e9583a16a27cf4efa08f2f6f4efe9483a2015136baa012e3fc298ffb",
+      "role": "provenance",
+      "status": "not_executed_not_in_final_assembly"
+    },
+    {
+      "path": "source/V5_gap_closure/certificate/bb_global.json",
+      "origin": "V5_gap_closure/certificate/bb_global.json",
+      "sha256": "53c2ae563ff137bd90afc8962bca1d9e5132d87847b18076693ecf148ed429e1",
+      "role": "required",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_gap_closure/certificate/bb_global_input.json",
+      "origin": "V5_gap_closure/certificate/bb_global_input.json",
+      "sha256": "2fa2dc7a15a8bcf7e5bd3c22415574585ffa5b06571f3224819067b0e703277b",
+      "role": "required",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_gap_closure/certificate/global_duality.json",
+      "origin": "V5_gap_closure/certificate/global_duality.json",
+      "sha256": "10594c74bd2f40c2aea6f8878f600809e93e8922a4eff268298b541f34b291f7",
+      "role": "required",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_gap_closure/certificate/phase_ledger.json",
+      "origin": "V5_gap_closure/certificate/phase_ledger.json",
+      "sha256": "57512ea060ac5dd89e31a67db310a9a7184e78b198bbf0d86cde0e7767707280",
+      "role": "required",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_gap_closure/certificate/primal_face_integrals.json",
+      "origin": "V5_gap_closure/certificate/primal_face_integrals.json",
+      "sha256": "76b945d181bfac652c7c0446e2355ea78005fdf291b36671e8f79f1cce1bae12",
+      "role": "required",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_gap_closure/certificate/primal_global.json",
+      "origin": "V5_gap_closure/certificate/primal_global.json",
+      "sha256": "b4eba45b977a6640373f8c51f6a23f05be966d9cd8468ecc6bea3c7789af53fb",
+      "role": "required",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_gap_closure/certificate/primal_independent.json",
+      "origin": "V5_gap_closure/certificate/primal_independent.json",
+      "sha256": "94367e8c6c7020c22c535afa49e791f54222a3393f931ee4730f23de34bf2075",
+      "role": "independent_check",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_gap_closure/certificate/upper_global.json",
+      "origin": "V5_gap_closure/certificate/upper_global.json",
+      "sha256": "37a9038d18569538b4d1f824de715a641b6fe597bab76bea5e2cadb624bec2ab",
+      "role": "unused_candidate",
+      "status": "not_executed_not_in_final_assembly"
+    },
+    {
+      "path": "source/V5_gap_closure/discovery/bb_center_fields.py",
+      "origin": "V5_gap_closure/discovery/bb_center_fields.py",
+      "sha256": "0bd1bb4ae947997725d8ef968cfc8b64ce23113f75616c2bee5023d223815f84",
+      "role": "provenance",
+      "status": "required_source_binding"
+    },
+    {
+      "path": "source/V5_gap_closure/discovery/bb_centered_fields.json",
+      "origin": "V5_gap_closure/discovery/bb_centered_fields.json",
+      "sha256": "9e4543b2dae1b0f46a3dc13dca20e0506a47c843b4a1008602dbd81672c451cf",
+      "role": "required",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_gap_closure/discovery/bb_translation_intervals.py",
+      "origin": "V5_gap_closure/discovery/bb_translation_intervals.py",
+      "sha256": "04fc7abc87014d1ab9ff065c1ba59f72b69b9fa96392c425590ff58a07100f38",
+      "role": "required",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_gap_closure/discovery/upper_bb_audit.json",
+      "origin": "V5_gap_closure/discovery/upper_bb_audit.json",
+      "sha256": "d17b47ef63b5a389e3c4e5b2f9fb4c81492c00d23abdf11bf893d993307b9c0c",
+      "role": "independent_check",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_gap_closure/discovery/upper_bb_audit.py",
+      "origin": "V5_gap_closure/discovery/upper_bb_audit.py",
+      "sha256": "ae4c5db0c5592b23afe705af0cf2397121cefec91d375d336038f7118713eb41",
+      "role": "independent_check",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_gap_closure/discovery/upper_splice_audit.json",
+      "origin": "V5_gap_closure/discovery/upper_splice_audit.json",
+      "sha256": "456e9289a07e3e802005ba5504aa3073f0bba80fca967f9d2307857c5192b287",
+      "role": "independent_check",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_gap_closure/discovery/upper_splice_audit.py",
+      "origin": "V5_gap_closure/discovery/upper_splice_audit.py",
+      "sha256": "10cdf19ccf01866826639392f65584f3927ab31b77d678dc340def73294b950f",
+      "role": "independent_check",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_gap_closure/research_log/bb_global.md",
+      "origin": "V5_gap_closure/research_log/bb_global.md",
+      "sha256": "27b4cc23b07bf65236af8385e54d20423251b398c0036332834e68afffdeb8c2",
+      "role": "required",
+      "status": "analytic_reference"
+    },
+    {
+      "path": "source/V5_gap_closure/research_log/gap_ledger.md",
+      "origin": "V5_gap_closure/research_log/gap_ledger.md",
+      "sha256": "b0c775291da830b2867b0863a892e145f48d7dd34fba1f544d5f464f2dc822ec",
+      "role": "provenance",
+      "status": "not_executed_not_in_final_assembly"
+    },
+    {
+      "path": "source/V5_gap_closure/research_log/global_duality.md",
+      "origin": "V5_gap_closure/research_log/global_duality.md",
+      "sha256": "008c30c6258c20b8bcfce97ad792ac245a5617205fdb55c11cd5ecd1fda49229",
+      "role": "required",
+      "status": "analytic_reference"
+    },
+    {
+      "path": "source/V5_gap_closure/research_log/primal_global.md",
+      "origin": "V5_gap_closure/research_log/primal_global.md",
+      "sha256": "380c83e05647c9c99a0392c48c3687aeebc76d98ca0ae45fda53615939ad710d",
+      "role": "required",
+      "status": "analytic_reference"
+    },
+    {
+      "path": "source/V5_gap_closure/research_log/primal_independent_review.md",
+      "origin": "V5_gap_closure/research_log/primal_independent_review.md",
+      "sha256": "922ec8049e7923bc82bcd3d25e6cc837551e84ee4d79647f142f610efbabb7f7",
+      "role": "required",
+      "status": "analytic_reference"
+    },
+    {
+      "path": "source/V5_gap_closure/research_log/upper_global.md",
+      "origin": "V5_gap_closure/research_log/upper_global.md",
+      "sha256": "e4f6d932aacc795adf8eb57502550df7d7a468c5196ad5774a56cf84822309b4",
+      "role": "unused_candidate",
+      "status": "not_executed_not_in_final_assembly"
+    },
+    {
+      "path": "source/V5_gap_closure/verifier/bb_global.py",
+      "origin": "V5_gap_closure/verifier/bb_global.py",
+      "sha256": "9ac59ce04f29af66cdda844a97a70df17f16f146a49ab5c94ad4480ad3322664",
+      "role": "required",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_gap_closure/verifier/global_duality.py",
+      "origin": "V5_gap_closure/verifier/global_duality.py",
+      "sha256": "ceb56adf3dc6359d3c9800ea29a15ee33543e31f3085c2771098f915ce6ea639",
+      "role": "required",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_gap_closure/verifier/phase_ledger.py",
+      "origin": "V5_gap_closure/verifier/phase_ledger.py",
+      "sha256": "b1a7ef9f5cfe4c72e3b0a51d03c658dc47d1b19d0468e020f96c708ca0ee26b8",
+      "role": "provenance",
+      "status": "not_executed_not_in_final_assembly"
+    },
+    {
+      "path": "source/V5_gap_closure/verifier/primal_face_integrals.py",
+      "origin": "V5_gap_closure/verifier/primal_face_integrals.py",
+      "sha256": "c77c876f3ada2ec3b78441d0efbdc623206af5067a46705a7ae07b65af3352fd",
+      "role": "required",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_gap_closure/verifier/primal_global.py",
+      "origin": "V5_gap_closure/verifier/primal_global.py",
+      "sha256": "ddf0fb4d64b860771aa96cb60a39377142f287b54f411cae0e9fde4accf7c6cb",
+      "role": "required",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_gap_closure/verifier/primal_independent.py",
+      "origin": "V5_gap_closure/verifier/primal_independent.py",
+      "sha256": "ba30800b8923acbbe4c5ca505b2bff059a87ccfefc570b7fdd7b937d3e792ee1",
+      "role": "independent_check",
+      "status": "replayed_or_imported"
+    },
+    {
+      "path": "source/V5_gap_closure/verifier/run_all.py",
+      "origin": "V5_gap_closure/verifier/run_all.py",
+      "sha256": "445b30fc1c494be7fafd56206325f7e02d9c919f90d511f26ed834a2296a43df",
+      "role": "provenance",
+      "status": "not_executed_not_in_final_assembly"
+    }
+  ]
+}
