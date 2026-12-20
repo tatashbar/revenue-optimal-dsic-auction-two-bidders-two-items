@@ -8,6 +8,7 @@ This folder holds the programs, input data and certificates of the paper *A Reve
 2. Sections 5 and 6 give an executable deterministic lower bound. The rational interpolation earns 0.87697648305164247250... and is strictly improvable (Section 14). The programs in `lower/` compute its revenue exactly and test the menu at many reports.
 3. Section 7 proves the upper bound 154619366160837650896 / 176120502681600000000 from the integer array `upper/stream.z` and a monotonicity argument. The programs in `upper/` recompute it in integer arithmetic.
 4. Sections 9 to 17 (new in version 1.1) give structural results on optimal auctions. Most of them use no program. The programs in `phase/` compute the exact integer bounds behind Theorem 8 and the localized sale constraint of Section 11 from `upper/stream.z`, and `lower/check_lottery.py` checks the lottery variation of Section 14.
+5. Sections 18 to 20 (new in version 1.2) give necessary conditions on a hypothetical deterministic optimum at the boundary cases of Theorem 21. Most of them use no program. The programs in `boundary/` check the rational constants and evaluate the integer certificate of Proposition 25 from the witness `boundary/pure.z`; the certificate excludes an early switch to separate menus only and is not a bound on the optimal revenue.
 
 ## How to run
 
@@ -46,6 +47,16 @@ sh verify-structural.sh
 ~~~
 
 It runs `lower/check_lower.py`, `lower/check_lottery.py`, `phase/passive.py`, `phase/forced.py` and `phase/passive_independent.py upper/stream.z`. The first four Python steps use only the Python standard library; `phase/passive_independent.py` needs NumPy (the reference run used CPython 3.12.16 and NumPy 2.3.5). The two exclusion computations must both print `2471232742860947496173 / 2817928042905600000000`, the localized sale test must print `851475717617948881703` for the deleted score saving, and the last line is `Structural checks passed.` The reference output is `structural-replay.txt`. None of these programs imports code from `fang/fangrepo/` or `butler/`. `lower/check_lottery.py` imports the package's module `profile`, a name the Python standard library also uses, so it must be run from inside `lower/` and without Python's isolated mode (`-I`, `-P` or `PYTHONSAFEPATH`); `verify-structural.sh` does this.
+
+### Checks of the boundary results (version 1.2)
+
+Run from this folder:
+
+~~~sh
+sh verify-boundary.sh
+~~~
+
+It runs `boundary/constants.py`, `boundary/pure.py` and `boundary/pure_audit.py`, which use only the Python standard library (Python 3.11 or 3.12; about two minutes in all; on Windows the output has CR LF line ends). The witness `boundary/pure.z` (9,241,307 bytes) holds two streams of 35 x 35 x 36 x 36 signed 32-bit little-endian integers, compressed by zlib. The two integer checkers must both print the numerators `14722832959041787726772` and `14734029931794726089849` and the total `29456862890836513816621 / 33592320000000000000000`, and the last line is `Boundary checks passed.` The reference output is `boundary-replay.txt`. In that output, the two lines labelled "twice the lower bound on the gain per unit" give the endpoint differences of Section 18 (gain minus the cost bound, doubled). None of these programs imports code from `fang/fangrepo/` or `butler/`.
 
 ## Try the auctions
 
@@ -86,6 +97,7 @@ The small grid files carry certificates for both the LP optimum and a projection
 | fang/ | Independent integration, comparison code, mathematical replay log, attribution in AUDIT.md and NOTICE.md, and the pinned source snapshot fangrepo/ |
 | butler/ | Track 2 input and original checker, independent reconstruction, original Lean project and upstream logs; NOTICE.md |
 | phase/ | Exact integer checks of Section 11: the exclusion bound computed in two ways (`passive.py`, `passive_independent.py`) and the localized sale test (`forced.py`) |
+| boundary/ | Section 18: rational constants (`constants.py`) and the integer certificate of Proposition 25 computed in two ways (`pure.py`, `pure_audit.py`) from the witness `pure.z` |
 | butler/atashbar/ | Certificates and verification scripts of the author's earlier text on the Bayesian and DSIC claims |
 
 The folder includes the inputs used in the numerical proofs. The SHA-256 digest of upper/stream.z is 6e7b3567615211b822272f6f8e3989eb37045ba5ce004e686132e4af41e8d2dd. The signed field was found with floating-point optimization. Its validity follows from exact checks on the frozen array and the proof in Section 7. To repeat the search in a fresh scratch copy of upper, with no iron36.npy present, use

@@ -1,5 +1,12 @@
 # Changes
 
+## Version 1.2 (20 December 2026)
+
+Not yet peer reviewed.
+
+- **Text.** Version 1.2 adds Sections 18 to 20: Theorem 22, Propositions 23 to 25 and 27 and Lemma 26 on the boundary cases of Theorem 21 (for a deterministic auction that attains the unrestricted optimum with prices at least the rival's values: the lowest single-good price is exactly 1/2, and a switch to separate prices at a threshold strictly between 5/6 and 1), Propositions 28 to 35 on which price assumptions can be removed, and an audit of these proofs. These are necessary conditions; no existence of such an auction is claimed, except for Propositions 28 and 29, which need only optimality among deterministic auctions. Equations (28) to (33) are new. In the abstract one sentence was added and the clause that each bidder must sometimes gain and sometimes lose when the rival's values rise was moved out (it remains in the introduction). Nothing of versions 1.0 and 1.1 was renumbered; "How this work was carried out" is now Section 21. In Section 17 two sentences were reworded to point to the new sections and a pointer to Proposition 28 was added; the introduction and the last section were extended.
+- **Programs.** New: `code/boundary/` (`constants.py`, `pure.py`, `pure_audit.py` and the witness `pure.z`), run by `code/verify-boundary.sh`, with the reference output `code/boundary-replay.txt`; `code/SHA256SUMS` remade.
+
 ## Version 1.1 (20 December 2026)
 
 Not yet peer reviewed.

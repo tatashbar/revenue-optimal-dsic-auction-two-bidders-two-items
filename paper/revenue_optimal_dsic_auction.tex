@@ -26,13 +26,13 @@
 \title{\vspace{-3em}A Revenue-Optimal DSIC Auction for Two Bidders and Two Items\\ with Independent Uniform Values\\[0.6ex] \large An Exact Limit Construction and Certified Revenue Bounds}
 \author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the
 author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
-\date{Version 1.1, 20 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check \url{https://github.com/tatashbar/revenue-optimal-dsic-auction-two-bidders-two-items}.}}
+\date{Version 1.2, 20 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check \url{https://github.com/tatashbar/revenue-optimal-dsic-auction-two-bidders-two-items}.}}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-\noindent A seller has two goods and two bidders. Each bidder's value for each good is an independent draw, uniform between zero and one, and the seller may keep a good unsold. The auction must make truth telling a dominant strategy: reporting the true values must be best for each bidder against every report of the other. What is the largest expected revenue such an auction can earn, and which auction earns it? We study dominant-strategy incentive compatible (DSIC) auctions, possibly randomized, in which no bidder pays more than the value of what it receives. We prove that an optimal auction exists and specify one by an exact limit construction. Its revenue, the optimal revenue, is the limit of a decreasing sequence of optimal values of finite linear programs, with an explicit error bound. The construction is exact but not explicit: we have no finite stopping rule for the allocation at an arbitrary pair of reports. A deterministic menu with three prices earns more than 0.87697648305164; this is a lower bound, and we show that it can be strictly improved. A rational vector field shows that no such auction earns more than 0.87791803797181. We also prove that a best deterministic auction exists, and that if lotteries earn strictly more, every nearly optimal auction uses them with probability bounded away from zero. Against almost every rival report with both values below 1/3, every optimal auction offers each bidder the optimal one-bidder menu; each bidder must sometimes gain and sometimes lose when the rival's values rise; and no sequence of affine maximizers approaches the optimal revenue. These results are partial: whether lotteries are needed, and the optimal prices in closed form, remain open. The paper has not yet been peer reviewed.
+\noindent A seller has two goods and two bidders. Each bidder's value for each good is an independent draw, uniform between zero and one, and the seller may keep a good unsold. The auction must make truth telling a dominant strategy: reporting the true values must be best for each bidder against every report of the other. What is the largest expected revenue such an auction can earn, and which auction earns it? We study dominant-strategy incentive compatible (DSIC) auctions, possibly randomized, in which no bidder pays more than the value of what it receives. We prove that an optimal auction exists and specify one by an exact limit construction. Its revenue, the optimal revenue, is the limit of a decreasing sequence of optimal values of finite linear programs, with an explicit error bound. The construction is exact but not explicit: we have no finite stopping rule for the allocation at an arbitrary pair of reports. A deterministic menu with three prices earns more than 0.87697648305164; this is a lower bound, and we show that it can be strictly improved. A rational vector field shows that no such auction earns more than 0.87791803797181. We also prove that a best deterministic auction exists, and that if lotteries earn strictly more, every nearly optimal auction uses them with probability bounded away from zero. Against almost every rival report with both values below 1/3, every optimal auction offers each bidder the optimal one-bidder menu, and no sequence of affine maximizers approaches the optimal revenue. If some deterministic auction is optimal among all auctions and its prices are at least the rival's values, then its lowest single-good price is exactly 1/2 and, for at least one bidder and one labelling of the goods, against rival reports with a low value for the second good it must switch to separate prices at a threshold strictly between 5/6 and 1. These results are partial: whether lotteries are needed, and the optimal prices in closed form, remain open. The paper has not yet been peer reviewed.
 \end{abstract}
 
 \noindent\textbf{JEL:} D44, D82, C61, C63. \quad \textbf{Keywords:} optimal auctions, multi-item auctions, dominant-strategy incentive compatibility, revenue maximization, linear programming, certified bounds, mechanism design.
@@ -137,13 +137,39 @@ of these conditions also assume a bundle discount and prices at least the rival'
 computer-assisted bound of Section~\ref{sec:forced}. They do not decide whether such an auction exists. Section~\ref{sec:phaseaudit} records the separate checks of these proofs and the arguments that
 failed.
 
+\paragraph{Necessary conditions at the boundary.} Sections~\ref{sec:boundary} to~\ref{sec:third-audit}
+continue Section~\ref{sec:reciprocal}. They concern a hypothetical deterministic auction that attains the
+unrestricted optimum, that is, earns at least as much as every randomized auction; we do not claim that such an
+auction exists. Section~\ref{sec:boundary} assumes in addition that its prices are at least the rival's values
+for the corresponding goods and bundle, and Section~\ref{sec:relax} asks which of these price assumptions can be
+dropped. For such an auction, Theorem~\ref{thm:boundary} (Section~\ref{sec:boundary}) shows that the first
+alternative of Theorem~\ref{thm:triples} is impossible and that the lowest essential single-good price is exactly
+$1/2$; a separate discount assumption is not needed. For at least one bidder and one labelling of the goods, on
+the strip where the rival's second value is below $L=(2-\sqrt2)/3$, the menus must switch to separate prices at
+a threshold strictly between $5/6$ and $1$, and the other bidder's first single-good price equals this threshold
+on a set of reports of positive area. The lower end $5/6$ rests on an exact integer certificate
+(Proposition~\ref{prop:puretail}) that excludes an earlier switch; it is not a bound on the optimal revenue. The
+theorem as a whole also uses the computer-assisted bound of Section~\ref{sec:forced}.
+Section~\ref{sec:relax} shows that singleton dominance implies a bundle discount, allowing equality, in a
+deterministic optimum (Proposition~\ref{prop:premium-contact}); this needs only optimality among deterministic
+auctions. Assuming only a bundle discount, it gives further restrictions on asymmetric prices. Without either
+assumption it proves a price floor of $15/32$ for symmetric bidders (Proposition~\ref{prop:symfloor}), and, for
+symmetric bidders and, for asymmetric bidders when the lowest singleton price lies between $(4-\sqrt2)/6$ and
+$1/\sqrt3$, it shows where that price can occur: strictly above it on the monopoly demand set, with the nearby
+menus converging to the monopoly prices; its value is not determined. Section~\ref{sec:third-audit} records the
+checks of these proofs and the questions that remain. Apart from
+Propositions~\ref{prop:premium-contact} and~\ref{prop:diagonal-projection}, which need only optimality among
+deterministic auctions, these results are necessary conditions on a hypothetical optimum: they do not show that
+the switch occurs in any optimum, and they do not decide whether lotteries are needed.
+
 These results leave open whether a deterministic auction attains the optimal revenue, and they give neither
 the optimal allocation nor the optimal prices in closed form. The auction of Theorem~\ref{thm:main}, which has
 minimal norm among optimal auctions (Corollary~\ref{cor:unique}), need not be the only optimal auction, and the
 statements about every optimal auction use separate arguments. For the randomization question, start with
 Section~\ref{sec:detproof}. The proof that competition must sometimes help a bidder is in
-Section~\ref{sec:forced}, the simultaneous price change in Section~\ref{sec:floorstep}, and the audit of the
-new proofs in Section~\ref{sec:phaseaudit}.
+Section~\ref{sec:forced}, the simultaneous price change in Section~\ref{sec:floorstep}, the audit of these proofs in
+Section~\ref{sec:phaseaudit}, the boundary theorem in Section~\ref{sec:boundary}, and the audit of
+Sections~\ref{sec:boundary} and~\ref{sec:relax} in Section~\ref{sec:third-audit}.
 
 \paragraph{Plan of the paper.} Section~\ref{sec:model} sets out the incentive constraints, the normalization
 of payments and the implementation by a lottery. Section~\ref{sec:grid} defines the rational numbers $G_n$ and
@@ -152,7 +178,8 @@ Section~\ref{sec:rule} specifies the auction at every profile and completes the 
 Theorem~\ref{thm:main}. Sections~\ref{sec:lower} and~\ref{sec:patch} give the deterministic lower bound,
 Section~\ref{sec:field} the upper bound, and Section~\ref{sec:lit} the record of related work.
 Sections~\ref{sec:detproof} to~\ref{sec:reciprocal} give the structural results described above, and
-Section~\ref{sec:phaseaudit} the audit of their proofs.
+Section~\ref{sec:phaseaudit} the audit of their proofs. Sections~\ref{sec:boundary} and~\ref{sec:relax} give
+the necessary conditions at the boundary, and Section~\ref{sec:third-audit} the audit of their proofs.
 Appendix~\ref{sec:fang-independent} recomputes the revenue of Fang's auction, and Appendix~\ref{sec:audit}
 describes the audit of the proof and the replays of earlier certificates. Section~\ref{sec:how} says how
 this work was carried out and gives the status of every result.
@@ -4819,7 +4846,7 @@ $m=1/2$ by Section~\ref{sec:onset}.
 \end{proof}
 \section{Audit of the structural results}\label{sec:phaseaudit}
 
-\paragraph{What has been decided.}
+\paragraph{What was decided before Section~\ref{sec:boundary}.}
 For the uniform model let $V_D$ denote the best deterministic revenue.
 Theorem~\ref{thm:detcomp} shows that this maximum exists and that
 equality $V_D=\OPT$ would be realized by an everywhere deterministic
@@ -4911,7 +4938,8 @@ violates capacity here for sufficiently small $\epsilon$.
 This is a failure of a local feasibility inference, with no claim
 that these two menus occur in an optimum.
 
-Theorem~\ref{thm:triples} leaves a continuous approach to the minimum
+Sections~\ref{sec:boundary} to~\ref{sec:third-audit} revisit the following limits of the earlier
+argument. Theorem~\ref{thm:triples} by itself leaves a continuous approach to the minimum
 price possible as $t+r$ decreases to $b_*$ or $r$ decreases to $L$.
 The strict separation in Corollary~\ref{cor:noonset} depends on the
 distance to these boundaries. It cannot be evaluated at distance zero.
@@ -4920,7 +4948,8 @@ prices simultaneously in a thin neighborhood of these boundaries,
 including the lost revenue on the reverse menu. Even a contradiction
 under discount and dominance would still require a proof excluding
 premiums and asymmetric violations of dominance, or a separate
-argument for those cases. Symmetric averaging does not preserve
+argument for those cases (Proposition~\ref{prop:premium-contact} now shows
+that singleton dominance excludes premiums). Symmetric averaging does not preserve
 determinism. For an explicit optimum, the conditional maximizations
 and joint capacity equalities of Theorem~\ref{thm:measuredual}
 remain to be solved by the same admissible pair of menus and prices.
@@ -4939,6 +4968,1996 @@ results decides the questions of Sections~\ref{sec:detproof} to~\ref{sec:recipro
 for the present model. We claim no priority for these partial results.
 The new integer checks are run by \texttt{sh}~\prog{verify-structural.sh} inside \prog{code/}.
 The original checks and qualifications concerning Lean are recorded in the appendices and in \prog{code/README.md}.
+\section{What remains of the two boundary cases}\label{sec:boundary}
+All references to
+$m$, the active set and the floors $h$ here use the definitions in
+Section~\ref{sec:reciprocal}. In particular $L=(2-\sqrt 2)/3$
+and $A=2/3$. The pure strip is $0<r<L$. A price triple in physical
+order lists the price of $X$, the price of $Y$, and the price
+of both goods. Except for Lemma~\ref{lem:wide} and the rectangular
+result, every result of this section assumes that a deterministic
+mechanism maximizes revenue among all mechanisms.
+
+\begin{theorem}[The lowest price under price dominance]\label{thm:boundary}
+Suppose a deterministic maximizer of unrestricted
+revenue has canonical prices satisfying
+\[
+ P_i(t,r)\ge t,\qquad B_i(t,r)\ge r,\qquad C_i(t,r)\ge t+r
+\]
+almost everywhere for both bidders. Then its global essential
+minimum singleton price is exactly $1/2$. The first alternative
+of Theorem~\ref{thm:triples} is impossible in every orientation.
+All four second prices on $t\le A$ satisfy $B_i\ge1/2+\eta$
+almost everywhere for some common $\eta>0$.
+
+For at least one bidder and choice of the first physical item
+there exists a number $5/6<T<1$ with the following properties.
+\begin{enumerate}
+\item On $A<t<T$, $0<r<L$, the conditional menus have a
+strict bundle discount. On $T<t<1$, $0<r<L$, the prices are
+$(t,1/2,t+1/2)$. These statements hold almost everywhere.
+\item Conditional revenue on the pure strip jumps strictly
+downward at $T$. The other bidder's first singleton price has an
+atom at $T$: it equals $T$ on a set of reports of positive area. On
+$x>T$, $y<63/100$ it equals $x$ almost everywhere.
+The untruncated reverse barrier $H_i(t)-t$ is below $3/5$
+before the switch and at least $63/100$ after it, almost everywhere
+on $(A,1)$.
+\item In this orientation there exist active regular menus with
+$B_i\to1/2$, $r\to L$ from above, and $\liminf t\ge T$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{prop:premium-contact} below implies the discount
+hypothesis from singleton dominance. Thus Theorem~\ref{thm:triples}
+applies. If its first alternative occurs, Proposition~\ref{prop:lowerjump}
+forces $m=1/2$ and separate menus immediately above $A$.
+Proposition~\ref{prop:separatetail} then forces these menus on the whole
+pure strip above $A$, contradicting Proposition~\ref{prop:puretail}.
+
+The required active sequence of Theorem~\ref{thm:triples} must
+therefore be in its second alternative, giving $m=1/2$. For each
+of its regular first coordinates the corresponding pure menu
+is separate. We use the conull set of first coordinates from
+Section~\ref{sec:separatetail}, which can be imposed when taking
+the active sequence. Hence $T<1$ in that section, and
+Proposition~\ref{prop:puretail} forces $T>5/6$. The same active
+sequence proves item~3: its rival reports satisfy $r\to L$ from above
+by case~2 of Theorem~\ref{thm:triples}, and since separate pure menus
+occur almost everywhere only for $t\ge T$, its first coordinates
+satisfy $\liminf t\ge T$ after discarding a null set. The jump and
+atom follow from Proposition~\ref{prop:separatetail}, and the price
+identity follows from Section~\ref{sec:wider} and dominance. The same section proves
+the two barrier inequalities.
+The uniform assertion follows by taking a sequence approaching
+the essential minimum if it failed.
+\end{proof}
+
+On the pure strip the menus $(t,1/2,t+1/2)$ are those of separate
+second-price auctions with reserve $1/2$, the benchmark $R^S$ of Yin
+(2026, Section~2). By Theorem~2 of Yin (2026) that benchmark is not optimal
+among dominant-strategy auctions. The theorem concerns only where such
+menus must appear.
+
+The proof separates two issues. The first is a change on a strip
+of reports where a discontinuity could otherwise sustain the lowest
+price. The second is an exact integral inequality for all allocations
+obeying the implied restrictions if the separate menus start too
+early. The latter is used only to exclude a specified pattern.
+\subsection{The lower-coordinate boundary forces separate pricing above the singleton reserve}
+\label{sec:pressurejump}
+Throughout this subsection assume the hypotheses of
+Theorem~\ref{thm:triples}. We prove the following implication.
+\begin{proposition}[Separate prices above the reserve in the first case]\label{prop:lowerjump}
+If the first alternative of Theorem~\ref{thm:triples} occurs, then
+$m=1/2$. In its orientation, almost every pure menu against
+$(t,r)$ with $A<t<A+\eta$ and $0<r<L$ is separate at prices
+$t,1/2$, for some $\eta>0$. In particular a sequence in the
+second alternative exists, without requiring that sequence to be
+active.
+\end{proposition}
+
+\paragraph{Pure prices and one-sided limits.}
+Write $P'(x,y)$ for the reverse first price and
+$E_t=\{P'<t\}$. By the global upgrade bound, for $0<r<L$ only
+item 1 can be contested, precisely on $E_t$. By
+Section~\ref{sec:purestrip} and dominance, $P=\max(A,t)$,
+$B\le A$ there. Indeed for $t>A$ one has
+$\operatorname{ess\,sup}_{E_t}x=t$ by the price bound
+$P'(x,y)\le\max(A,x+y)$, and for $t\le A$ the supremum is at most
+$t$. The conditional comparisons of Proposition~\ref{prop:unique}
+give a common triple $p(t)$ for almost every $r$ at each regular
+$t$. Write $V(t)$ for its revenue.
+
+We detail how the one-sided limits used below may be taken.
+For almost every $s<t$, both pure menus are feasible for $E_s$,
+so $V(s)\ge V(t)$. At the earlier argument we may also test the
+half mixture with a rational price increase of the plane pairing
+one second singleton and the other bundle. This change is feasible
+because neither component buys item 1 on $E_s$. We may lower the
+larger bundle price at fixed upgrade $k=C-B$ when its upgrade
+is also the larger one, stopping before the other bundle price.
+Indeed a new item 1 sale requiring $x>k$ and $x+y>C_{\rm new}$
+would already receive item 1 in the comparison menu. Finally we may
+interpolate the two bundle prices at their larger upgrade and
+larger first price, whenever the resulting menu is discounted and
+has legal prices. Its item 1 sales are contained in those of the
+lower bundle-price menu. These tests hold on a common conull set
+of ordered pairs by Fubini and rational increments or rational
+interpolation weights. A failure on positive measure allows fixing
+a source menu and changing a positive measure of target menus.
+The same arguments at common $t$ using two $r$ coordinates give
+the asserted independence of $r$.
+
+Choose the regular $t$ to be Lebesgue points of the price triple,
+also satisfying the individual almost-everywhere conclusions.
+The revenue ordering extends to every ordered pair of such points
+by approximation from positive-measure neighborhoods.
+At any $T\in(0,A]$ the triples have unique one-sided limits along
+regular points. Indeed, revenues have such limits by monotonicity.
+If two distinct limiting triples occurred on one side they would
+have equal revenue and common first price $A$. Approximate them by
+ordered pairs satisfying the preceding comparisons, using the
+Lebesgue point property. The persistent strict improvements of
+Proposition~\ref{prop:unique} give a contradiction. This argument
+also works for $T=A$ approached from above. The actual first prices
+need not be equal, since the feasibility checks just given apply
+before taking limits, and the strict gains hold at common limiting
+first price $A$. Only limits near $A$ from above are needed here.
+
+\paragraph{The last occurrence of the low price.}
+Write $c_*=G(\kappa)=m+\kappa$, $f=(A,m,c_*)$ and
+$V_*=F(f)$, where $F$ is deterministic conditional revenue.
+Theorem~\ref{thm:triples} and its pure-strip comparison give
+regular $t\le A$ with pure prices arbitrarily close to $f$.
+Here $c_*>b_*$ and $\kappa>L$, both because $m<A$. Shrink to a fixed neighborhood
+of $f$. Within this neighborhood, for $t\le A$ one has
+\[
+ C=G(k),\qquad
+ k=Q(t):=\operatorname{ess\,sup}_{E_t} x,\qquad
+ k\le\kappa,\qquad V(t)\ge V_* .
+\]
+To see this, on $E_t$ one has $y\ge m$ by
+\eqref{eq:pressuresource}, and on $E_t$ with $x+y>b_*+e$ one
+has $y\ge m+d$ by Corollary~\ref{cor:noonset} and its last
+consequence, for fixed small $e,d>0$. For $x>k$ the first bound
+implies $x+y>b_*+e$ near $f$. The second then gives
+$x+y>C$, impossible on $E_t$. Thus $Q(t)\le k$, with equality
+by \eqref{eq:safeplateau}, whose proof also applies below $A$.
+Both small common changes of $B,C$ are now feasible, so $C=G(k)$.
+The minimum price gives $G(k)-k\ge m$, hence $k\le\kappa$.
+Along this family the revenue derivative is
+$-k(2-3(G(k)-k))<0$ for $L<k\le A$, proving the claim.
+
+Let $T$ be the supremum of regular $t<A$ with $V(t)\ge V_*$.
+The preceding approximation gives $T>m$, $T\ge\kappa$, and
+$V(T-)=V_*$. Indeed the approaching regular points can be taken
+strictly below $A$ and have revenues at least $V_*$ tending to
+$V_*$. If an approximating point equals $T$ repeatedly, the
+Lebesgue point property supplies the same approximation from below.
+Their triples and those approaching $T$ from the left
+must have the same limit $f$ by the ordered-pair comparisons above.
+If the approximating points converge to a point below $T$, then $V$ is
+constant on an interval, and Proposition~\ref{prop:unique} makes the triples
+constant there and equal to $f$. In particular
+\begin{equation}\label{eq:pressurepre}
+  P'(x,y)\ge T\quad\text{for almost every }x>\kappa
+\end{equation}
+by $Q(t)\le\kappa$ along a fixed sequence increasing to $T$.
+
+Let $g=(A,B,C)$ be the pure right limit at $T$, and $k=C-B$.
+If $g=f$ and $T<A$, the neighborhood property contradicts
+the definition of $T$. If $g=f$ and $T=A$, the strict-discount
+separation \eqref{eq:onsetstrict} forces separate menus almost
+everywhere on a right neighborhood, whence $B=m=1/2$ by optimal
+separate pricing of the uncontested good. This is the conclusion
+of the proposition. It remains to exclude $g\ne f$.
+
+\paragraph{A decrease of the upgrade at the jump.}
+Suppose $k<\kappa$. Apply the two-coordinate menu smoothing
+of Proposition~\ref{prop:mixjump} in the first rival coordinate
+with parameter $\epsilon$. On the crossing strip
+$T_-<T<T_+$, $0<r<L$, raise the price of just the mixed option
+pairing the pre-jump second singleton and the post-jump bundle.
+Where this plane strictly won, the reverse bidder did not get
+item 1 at $T_+$, hence did not get it at $T_-$ either. It gets
+no item 2 on this strip. Where the plane did not win, no change
+is necessary. This checks capacity apart from ties, which are
+null since the plane with the two purchases interchanged has
+strictly higher price for small $\epsilon$. At the limiting pair
+the mixed-plane derivative of Proposition~\ref{prop:unique} is
+strictly positive since $m<A$. One fixed small price increase
+therefore gives a uniform positive conditional gain by continuity.
+The strip has area of order $\epsilon$, contradicting the
+$O(\epsilon^2)$ smoothing cost.
+
+\paragraph{A uniform cost of suppressing the reverse singleton.}
+We now have $k\ge\kappa$ and $B=m+b$ for some $b>0$.
+In fact $B=m$ would force $g=f$ by Theorem~\ref{thm:triples}
+if $T<A$, and by separate pricing and
+\eqref{eq:onsetstrict} if $T=A$.
+In particular $C\ge c_*+b>b_*$.
+The following estimate handles even atoms of $P'$ at $T$.
+For small $h>0$ consider reverse menus against $(x,y)$ with
+\[
+ T\le a:=P'(x,y)<T+h,\qquad y\le A,\qquad x+y>b_*+e,
+\]
+where $0<e<C-b_*$ is fixed. Write $a,D,S$ for the two
+singleton prices and the bundle price, $u=S-a$, $j=S-D$,
+$\Delta=a+D-S$. We can prevent any reverse award against
+$t\in(T,T+h)$, $r<L$, at an integrated cost described below.
+Indeed $u\ge x+y-a>L+e-h$ by dominance.
+\begin{enumerate}
+\item If $y<m$ or $u>A+h$, raise $a$ alone by $h$.
+An upgrade from item 1 alone to the bundle can only occur at
+$r>u-h$. In the second case $r>y$, and in the first $y<m$.
+Either precludes a reverse conflict with an item 2 singleton.
+A competing bundle was already impossible against an item 1
+sale. On the target strip $r<L$ the bundle itself has negative
+utility. The loss divided by $h$ in the limit on $a=T$ is $-u(2-3T)$, which is
+nonpositive since $T\le A$; the change is a gain.
+\item Otherwise raise $a,S$ together by $h$. When
+$W=\min\{(D-A)_+,\Delta\}>h$, also offer the two rows
+\[
+ (1-h/W,0)\text{ at }a-hj/W,\qquad
+ (1-h/W,1)\text{ at }S-hj/W .
+\]
+As in Section~\ref{sec:class} these changes only remove allocations.
+In particular at $t\ge a$ the lottery surcharge over the old
+utility comparison is $h(t-j)/W\ge h$ because $a-j=\Delta$.
+At $t<a$ there was no old positive purchase for $r<L$.
+Thus the required suppression holds in either case.
+\end{enumerate}
+
+All utility changes are uniformly $O(h)$, including for small $W$,
+since the changed utility stays between the original and its
+positive part after a common $h$ deduction. At a fixed reverse
+menu with $a=T$, $y\ge m$ and $u\le A$, the limiting loss divided
+by $h$ without the two extra rows is
+\[
+ 2T-1+\tfrac32\big[(D-A)^2-(u-A)^2\big].
+\]
+This follows by differentiating the joint increase. If $D\le A$,
+then $u\le D$ bounds it above by $2T-1$. If $D>A$, then
+$W=D-A$ since $u\le A$. The level integration in
+Section~\ref{sec:class} replaces $(D-A)^2$ in this expression
+by $\int_0^1(D-A-Ws)^2\,ds=(D-A)^2/3$.
+For clarity, the deficit on the item 1 region divided by $h$
+tends to $\min(1,(t-j)/W)$, zero elsewhere. Each level $s$
+therefore removes a strip of width $Ws$ from the left of the
+bundle region, with no effect on the item 1 singleton region.
+The strip has area $Ws(1-D)+(Ws)^2/2$ and upper edge length
+$Ws$, yielding the stated correction. Thus in all cases the
+limiting loss rate is bounded above by
+\[
+ D_*:=\tfrac13+\tfrac1{18}=\tfrac7{18}<2L .
+\]
+A fixed point with $u>A$ eventually uses the first change.
+For $y<m$ the upper bound is zero. These pointwise upper bounds
+suffice by bounded convergence, or the upper Fatou inequality
+for uniformly bounded losses.
+
+\paragraph{The simultaneous variation.}
+Fix small $\delta>0$ with $C-2\delta>b_*+e$.
+On the forward strip $T<t<T+h$, $0<r<L$, use the actual pure
+prices $P_t,B_t,C_t$, replacing the upgrade $k_t$ by
+$\widehat k_t=\max(k_t,\kappa)$ and the bundle price by
+$C_t-\delta$. The second price is $C_t-\delta-\widehat k_t$.
+These are valid discounted menus for small $h,\delta$ since
+$\widehat k_t\le P_t$ and $C>A$. Only item 1 can be contested.
+Every new item 1 award requires
+\[
+ x>\widehat k_t,\qquad C_t-\delta<x+y\le C_t,
+ \qquad y\le B_t\le A.
+\]
+By \eqref{eq:pressurepre}, a conflict additionally requires
+$T\le P'(x,y)<T+h$. Apply the preceding reverse changes on
+this price interval with $x>\kappa$, $y\le\min(A,B+\rho_h)$ and
+\[
+ C-\delta-\rho_h<x+y<C+\rho_h ,
+\]
+where $\rho_h\downarrow0$ strictly exceeds the essential deviations
+of $B_t,C_t$ from $B,C$ on the strip. This covers all possible
+new conflicts. Off the forward strip the earlier capacity checks
+for the reverse changes apply without modification.
+
+Divide the total gain by $h$ and let $h\downarrow0$ with
+$\delta$ fixed. The reverse loss has upper limit at most
+$D_* b\delta$. Indeed only the atom $P'=T$ remains, and the
+part with $m\le y\le B$ in a strip of sums of width $\delta$
+has area at most $b\delta$. The forward gain tends to
+\[
+ L\,[F(A,B-\delta,C-\delta)-F(A,B,C)]
+ =L\,[2(C-G(k))\delta-\delta^2].
+\]
+Since $\kappa\le k\le A$, one has $G(k)-k\le m$,
+and $C-G(k)\ge b$. The net gain is strictly positive for small
+fixed $\delta$, by $2L>D_*$. Every variation is measurable and
+the simultaneous repair of Section~\ref{sec:rule} handles the
+null sets. This contradiction proves Proposition~\ref{prop:lowerjump}.
+\subsection{Separate pure menus must fill a terminal interval}
+\label{sec:separatetail}
+\begin{proposition}[A terminal interval of separate menus]\label{prop:separatetail}
+Assume the hypotheses of Theorem~\ref{thm:triples}, with $m=1/2$.
+Fix a bidder and physical item order. On the pure strip
+$A<t<1$, $0<r<L$, a.e. menu has first price $t$, second
+price $B\le A$, and bundle price $C\le t+B$.
+Write $V(t)$ for the common conditional revenue on that strip,
+and $S(t)=t(1-t)+1/4$.
+Then for some $T\in[A,1]$ the menus are strictly discounted
+a.e. for $t<T$ and separate at $t,1/2$ a.e. for $t>T$.
+If $A<T<1$, then $V(T-)>V(T+)=S(T)$, and the reverse singleton price has an atom at $T$: it equals $T$ on a
+set of reports of positive area. More precisely, with $\lambda$ the area
+measure and $P'$ the first reverse price,
+\[
+  L[V(T-)-S(T)]\le (2T-5/6)\lambda\{(x,y):P'(x,y)=T\}.
+\]
+
+\end{proposition}
+\begin{proof}
+The only competition on the pure strip is for item 1
+on $E_t=\{P'<t\}$. The canonical price conclusions and
+Proposition~\ref{prop:unique} give the common menu for a.e. $t$.
+The nesting of $E_t$ gives a nonincreasing version of $V$.
+These statements follow by the ordered-pair comparisons and
+Lebesgue point argument of Section~\ref{sec:pressurejump}.
+Separate prices $t,1/2$ are always feasible by dominance,
+so $V(t)\ge S(t)$, and every pure separate menu has those
+prices by quadratic maximization.
+
+On each compact interval $J\subset(A,1)$, every regular
+strictly discounted pure menu satisfies
+$V(t)\ge S(t)+\gamma_J$ for some common $\gamma_J>0$.
+Otherwise take a sequence with revenue difference tending to zero
+and pass to limiting prices $P=t_0\in J$, $B$, $C$.
+By \eqref{eq:onsetstrict}, $B\ge1/2+d'$.
+If $C=t_0+B$ the limiting revenue is strictly below $S(t_0)$.
+If $k=C-B<t_0$, mix with separate prices $t,1/2$ at each
+actual slice. Both menus avoid item 1 on $E_t$.
+Raise the price of the plane pairing the separate second singleton
+and the discounted bundle. By Proposition~\ref{prop:unique},
+a fixed small rational price increase gives a strict revenue gain
+over the mixture at the limit and hence a gain bounded away from zero
+along the sequence. The mixture's revenue differs from $V(t)$
+by a quantity tending to zero, a contradiction. These countably
+many comparisons can be imposed simultaneously on regular slices.
+Thus a separate menu at a regular point $t$ forces all regular
+points sufficiently close to its right to be separate. In fact
+$S$ is $1$-Lipschitz and $V$ is nonincreasing, so any regular
+$t'>t$ in the same $J$ with $t'-t<\gamma_J$ works.
+Using finitely many regular intermediate points in $J$ proves
+the terminal interval assertion. The same gap estimate gives the
+strict jump if $T$ is interior.
+
+For the atom bound, choose regular $s<T$ approaching $T$, and
+on $T<t<T+h$, $0<r<L$, replace the offered menu by the pure
+one at $s$. Simultaneously for $s\le P'<T+h$ raise the reverse
+first price and bundle price by the same amount $T+h-P'$.
+This latter change merely removes allocations, and precludes
+reverse item 1 purchases on the target strip. Indeed the bundle's
+upgrade over item 1 still costs at least $L$. The new forward
+menu avoids item 1 on $E_s$ and the reverse bidder never gets item 2
+on the strip. All checks hold a.e., followed by simultaneous repair.
+The reverse utility drops pointwise by at most $T+h-s$,
+so the loss per changed slice is at most $2(T+h-s)$
+by the edge formula. For a sharper bound, along the
+price change let $a$ be the first price, $D$ the fixed second price,
+and $b$ the fixed bundle upgrade over the first price. Discount
+and canonical bounds hold throughout, and the loss rate is
+\[
+ 2a-1+\tfrac32[(D-A)^2-(b-A)^2].
+\]
+It is bounded above by $2(T+h)-5/6$, since $b\le D\le1$.
+Thus optimality gives
+\[
+ L\int_T^{T+h}[V(s)-S(t)]\,dt
+ \le (2(T+h)-5/6)(T+h-s)\lambda\{s\le P'<T+h\}.
+\]
+First send $s\uparrow T$, then divide by $h$ and send $h\downarrow0$.
+Continuity from above of the finite area measure proves the claim.
+\end{proof}
+\subsection{An exclusion for a terminal interval of separate menus}
+\label{sec:puretail}
+\begin{proposition}[No early switch to separate menus]\label{prop:puretail}
+Under the hypotheses of Theorem~\ref{thm:triples}, neither bidder,
+for either choice of the first physical good, can have prices
+$(t,1/2,t+1/2)$ almost everywhere on $5/6<t<1$, $0<r<L$.
+\end{proposition}
+\begin{proof}
+By the symmetry of the model under exchanging the bidders or the
+goods, suppose the indicated menus occur for bidder~1 with $X$ first. Necessarily $m=1/2$.
+Use $p=m$. We have $h(t)=t+1/2$ almost everywhere on $(5/6,1)$.
+In fact, if $h(t)<t+1/2$, equation~\eqref{eq:bundlefloor} forces
+$C=\max(t+r,h(t))<t+1/2$ on the indicated strip.
+
+Write $(x,y)$ for a bidder's values and $(t,r)$ for the rival's,
+in physical order $X,Y$. Two implications hold almost everywhere
+for \emph{both} bidders:
+\begin{align*}
+ x>5/6,\quad x>t,\quad x+1/2>t+r
+    &\implies \text{this bidder receives } X,\\
+ t>5/6,\quad y<1/2,\quad x+y<t+1/2
+    &\implies \text{this bidder cannot receive } Y .
+\end{align*}
+In the first case choose $a<x$ close enough to $x$ that
+$a>\max(t,5/6)$ and $h(a)=a+1/2>t+r$.
+Equation~\eqref{eq:priceupper} gives $P\le a<x$, so the discount
+implies the award. In the second case the common floor precludes a
+bundle and the singleton costs at least $1/2$. Additionally, for
+bidder 1 alone, if $t>5/6$ and $r<7/36<L$, then this bidder
+receives exactly the goods whose own values exceed $t$ and $1/2$,
+respectively, away from ties.
+
+We now show that every DSIC, individually rational mechanism,
+randomized or not, whose allocations satisfy the restrictions below
+almost everywhere earns revenue $R$ below the revenue of a feasible
+auction. Use Section~\ref{sec:field} with $N=36$ and $D_0=10^6$ (here
+$D_0=10^6$, not $10^8$ as for \prog{code/upper/stream.z}); each cell
+value is rounded up to a multiple of $10^{-10}$ in endpoint units.
+Allow a separate arbitrary integer stream $H$ for each bidder
+with the same zero boundary. For $Y$ swap the two pairs of item
+indices and use $\widetilde H_{i,j;k,l}=-H_{j,i;l,k}$ in that order.
+The two stream contributions to divergence still cancel by commutation
+of finite differences. The file \prog{code/boundary/pure.z} contains the interior
+entries $H_{i,j;k,l}$, $1\le i,j<N$, $0\le k,l<N$, for bidder 1
+followed by bidder 2, each in lexicographic order as zlib-compressed
+signed little-endian 32-bit integers.
+
+For $X$ use own cell indices $i,j$ and rival indices $k,l$ in order
+$X,Y$ for each bidder. For $Y$ use indices in order $Y,X$. Impose
+the following whole-cell restrictions.
+\begin{itemize}
+\item For $X$ require the award if $i\ge30$, $i>k$,
+$k+l+2\le i+18$. Forbid it if $k\ge30$, $i<k$,
+$i+j+2\le k+18$. Also forbid it for bidder 1 if $k\ge30$, $l<7$,
+$i<k$.
+\item For $Y$ forbid the award if $l\ge30$, $i<18$,
+$i+j+2\le l+18$. For bidder 1 if $l\ge30$ and $k<7$, require the
+award for $i\ge18$ and forbid it for $i<18$.
+\end{itemize}
+Each follows on open cells from the preceding implications. The
+scores may first be rounded up and any decreasing segments flattened
+as in Section~\ref{sec:field}. This increases the integral against
+the actual allocations before the restrictions are used. Take the
+required recipient's mean score alone if there is one, even when
+negative, and otherwise maximize pointwise over zero and the allowed
+recipients' scores. Exact summation by \prog{code/boundary/pure.py}, adding the bounds
+for $X$ and $Y$, gives
+\[
+ R\le
+ \frac{29456862890836513816621}{33592320000000000000000}
+ < 0.87689278057713 < 0.87697648305164 .
+\]
+This is below the revenue $0.87697648305164\ldots$ of the deterministic
+menu of Section~\ref{sec:profile}, a feasible auction.
+\end{proof}
+\subsection{A lottery forcing a wider interval of reverse prices}
+\label{sec:cliff}
+On a rival slice suppose item 2 is uncontested and item 1 is forbidden
+on a measurable set $E$, up to area zero, with no other constraints.
+\begin{lemma}[A wider interval of reverse prices]\label{lem:wide}
+If separate prices $p,1/2$, $A<p\le1$, maximize revenue against
+all truthful randomized menus under this constraint, then
+\[
+ \lim_{n\to\infty}
+ \operatorname*{ess\,sup}_{(x,y)\in E,\ p-1/n<x<p}y
+ \ge g(p):=\frac12+\frac1{6+6\sqrt{2/(3p)}} .
+\]
+Use zero for a null section.
+\end{lemma}
+\begin{proof}
+Otherwise choose $0<a<g(p)-1/2$ such that $a+1/2$ exceeds the
+limit. Put $d=1/6-a>0$. Keep both singletons
+and the empty row, change the bundle price to $p+1/2-\epsilon d$,
+and add
+\[
+ (0,1-\epsilon)\qquad\text{at price}\qquad 1/2-\epsilon A ,
+ \qquad (1,1-\epsilon)\qquad\text{at price}\qquad p+1/2-\epsilon A .
+\]
+For small $\epsilon>0$ both payments are positive.
+A new first-item award to $x<p$ must be a bundle since the second new row loses to the first.
+It must beat the first new row,
+so $x>p+\epsilon(A-d-y)$. In particular $y>A-d$ and $x$ is
+within $O(\epsilon)$ of $p$. This cannot happen on $E$ up to null
+sets by the choice of $d$. The old sale at $x>p$ already satisfied
+the constraint.
+
+For $p<1$, divide the utility increment by $\epsilon$. It is bounded
+and tends almost everywhere in the square and along its upper edges to
+$\max(d,A-y)$ on $x>p,y>1/2$, to $(A-y)_+$ on $x<p,y>1/2$, and to zero
+elsewhere. Integration by parts gives the revenue derivative
+\[
+ \frac{pd}{2}-3p\int_{1/2}^{A}(A-y)\,dy
+   +(3p-2)\int_{1/2}^{A-d}(A-d-y)\,dy
+ =\frac{3p}{2}(1/6-a)^2-a^2>0 .
+\]
+For $p=1$ the same expression is a lower bound. On the right
+edge above $1/2$ the limiting increment is at least $\max(d,A-y)$ because
+of the bundle and the second new row, and all other terms still hold.
+In applications on almost every rival slice the parameters can be
+taken rational and feasibility checked by integrating the indicator of
+conflict, so the comparisons hold simultaneously off one null set.
+\end{proof}
+
+\begin{proposition}[Reverse prices after the switch]\label{prop:cliff}
+Under the hypotheses of Theorem~\ref{thm:triples}, suppose bidder $i$
+has a terminal interval $(T,1)$ of positive length as in Proposition~\ref{prop:separatetail} (so $m=1/2$).
+Write $P'$ for the reverse first price.
+For almost every $(x,y)$,
+\[
+ y<g(\max(x,T))\quad\Longrightarrow\quad P'(x,y)\le\max(x,T).
+\]
+For almost every $(t,r)$ with $t>T$, the forward menu satisfies
+\[
+ k_i(t,r)\ge t \quad\text{or}\quad C_i(t,r)\ge t+g(t).
+\]
+When $T>A$, let the limiting pre-switch triple on the pure strip be
+$(T,b,T+l)$ with upgrade $k_-=T+l-b$. Then
+\[
+ P'(x,y)=T\quad\text{a.e. on}\quad
+ k_-<x<T,\quad T+l-x<y<g(T) .
+\]
+In particular if $l<g(T)$ the atom contains a prescribed region
+of area $\int_l^{g(T)}\min\{T-k_-,y-l\}\,dy$.
+\end{proposition}
+\begin{proof}
+For regular $t>T$ use Lemma~\ref{lem:wide} with $p=t$ and
+$E=E_t$ from the pure strip. This gives $H_i(t)\ge t+g(t)\ge t+g(T)$.
+If $k_i(t,r)<t$, the definition of $H_i(t)$ gives
+$C_i(t,r)\ge H_i(t)$, since otherwise the forward menu would
+award both goods at positive reverse utility. This proves the
+dichotomy on all regular slices, including $r\ge m$.
+
+Cut the reverse first price toward $\max(x,T)$ wherever it is
+higher and $y<g(\max(x,T))$. A new first-item winner $(t,r)$ requires
+$t>\max(x,T)$. By the dichotomy and monotonicity of $g$, $(x,y)$ cannot buy the forward
+bundle, and it cannot buy the first singleton because $x<t$.
+Only new first singleton awards need checking. The cut is strictly
+profitable by the singleton derivative above $A$, including the
+one-sided formula if a premium is introduced, since the initial
+upgrade is at least $L$. Optimality proves the bound.
+
+The left limit exists by the argument of
+Section~\ref{sec:pressurejump}, which works also at $A<T<1$
+with common limiting first price $T$ in
+Proposition~\ref{prop:unique}. Its first upgrade $k_-$ is strictly
+less than $T$, since the limiting revenue exceeds the best separate
+revenue at first price $T$. At a strict point of the indicated
+region the limiting earlier menu sells both items. Along a fixed
+regular sequence increasing to $T$ this remains true for all
+sufficiently late terms. Compatibility with those countably many
+slices gives $P'\ge T$ almost everywhere there. The cap gives
+equality. Integrating in $y$ gives the stated area.
+\end{proof}
+\paragraph{Sharpness for a rectangle.}
+In fact, when $E=\{x<p,\ y<h\}$ with $0<h\le1$ and $A<p\le1$,
+separate pricing at $p,1/2$ is optimal under the stated restrictions
+if and only if $h\ge g(p)$. Necessity is Lemma~\ref{lem:wide}.
+For sufficiency put
+\[
+ D(x,y)=u(x,y)-(x-p)_+-(y-1/2)_+,
+ \qquad H=g(p)-1/2,\qquad \alpha=\frac{3p-2}{3p},
+\]
+where $u$ is any competing utility. On $x\ge p$, $D$ is
+nonincreasing in $x$. On $0\le x\le p$, $y\le h$, it is constant
+in $x$ by absolute continuity on almost every horizontal segment
+and continuity on the closed rectangle. Consequently for $y<1/2$
+\[
+ D(1,y)-3\int_0^1D(x,y)\,dx
+ \le(3p-2)D(1,y)-3pD(0,y)
+ \le-2D(0,y)\le0 .
+\]
+For $0\le s\le 1/2$ put $F_x(s)=D(x,1/2+s)$ and $d(s)=F_1(s)$.
+Each $F_x$ is convex and nonincreasing, so
+\[
+ J_x=3\int_0^{1/2}F_x(s)\,ds-F_x(1/2)
+ \ge3\int_0^{1/6}F_x(s)\,ds .
+\]
+If $x\ge p$, this is at least $3\int_0^{1/6}d(s)\,ds$.
+If $x<p$, $F_x\ge d$ on $[0,H]$. The measure with density
+$3\mathbf 1_{[0,1/6]}-3\alpha\mathbf 1_{[0,H]}$ has barycenter
+$H$, since $H-3\alpha H^2=1/12$. Jensen's inequality therefore gives
+\[
+ J_x\ge 3\alpha\int_0^H d(s)\,ds+(1/2-3\alpha H)d(H).
+\]
+Summing over $x$ yields
+\[
+ \int_0^1 J_x\,dx
+ \ge \int_0^H d(s)\,ds
+ +3(1-p)\int_H^{1/6}d(s)\,ds
+ +p(1/2-3\alpha H)d(H)
+ \ge \int_0^{1/2}d(s)\,ds .
+\]
+For the last inequality the coefficient of $d(H)$ equals
+$\int_H^{1/2}(1-3(1-p)\mathbf 1_{[H,1/6]}(s))\,ds$,
+with nonnegative integrand. Together the two half-square estimates
+give nonpositive revenue change by integration by parts. This proves
+sharpness against all truthful lotteries under the rectangular
+restriction. It does not assume that the endogenous set $E_t$ has
+that shape.
+
+Moreover, the maximizing utility is unique. Equality in the lower half
+forces $D(0,y)=0$ there and then $D(1,y)=0$ since $3p-2>0$.
+Monotonicity and continuity give $D=0$ throughout that half.
+In the upper half, equality forces $F_x$ constant on $[1/6,1/2]$
+for almost every $x$ by the first bound on $J_x$. Equality in
+Jensen's inequality makes $F_x$ affine on $[0,1/6]$ for almost
+every $x<p$, since the density is strictly positive throughout
+that interval. For these $x$ we also have $F_x=d$ on $[0,H]$
+since $\alpha>0$. For almost every $x>p$, equality gives $F_x=d$
+on $[0,1/6]$. Continuity across $p$ shows that $d$ too is affine
+on $[0,1/6]$, including when $p=1$. But the last inequality in
+the proof forces $d$ constant on $[H,1/2]$. As $0<H<1/6$ and
+$d(0)=0$, all the functions vanish. This proves uniqueness.
+
+The same sufficiency and uniqueness apply whenever separate pricing
+is feasible and, for almost
+every $y<g(p)$, $E$ contains up to null sets an interval immediately
+left of $p$ in that horizontal section. A convex nondecreasing
+function of $x$ with zero derivative almost everywhere on such
+an interval is constant on $[0,p]$. In particular this applies on
+the terminal pure strip once the reverse price identity
+$P'(x,y)=x$ on $x>T$, $y<g(x)$ has been proved. In this case
+$p=t>T$ and the interval follows by continuity of $g$.
+Consequently any strict improvement there would need to change
+the opposing allocations as well.
+\subsection{A jump across a fixed interval of values}
+\label{sec:wider}
+The sharp rectangular result is useful on both sides of the switch.
+Assume the hypotheses of Theorem~\ref{thm:triples} with $m=1/2$,
+and take an orientation with a nonempty terminal interval $(T,1)$
+as in Proposition~\ref{prop:separatetail}, $5/6<T<1$. Let $H_i$ be
+the barrier before truncation as in Section~\ref{sec:lotterytest}.
+Then for almost every $t$,
+\begin{equation}\label{eq:missingrange}
+\begin{array}{ll}
+ H_i(t)-t<g(t)<3/5, & A<t<T,\\
+ H_i(t)-t\ge 63/100, & T<t<1 .
+\end{array}
+\end{equation}
+In particular the region of the atom in
+Proposition~\ref{prop:cliff} has strictly positive area, and the
+upper endpoint $g(T)$ in that region may be replaced by $63/100$.
+The same replacement works for the reverse price bound there.
+
+\begin{proof}
+At a strictly discounted pure menu the barrier is $C=t+l$.
+The menu respects the hypothetical prohibition of
+item 1 at all $x<t,y<l$, since $x+y<t+l$ there. If $l\ge g(t)$,
+the rectangular result would bound the revenue by $S(t)$, contrary to
+the strict comparison in Section~\ref{sec:separatetail}.
+The same proof gives $l<g(T)$ for the limiting menu from the left,
+using $V(T-)>S(T)$. The bound $g(t)<3/5$ follows by substitution.
+
+For the other direction we change both menus simultaneously.
+Fix an interval $I$ compactly contained in $(T,1)$.
+Use the two extra options and the bundle cut from
+Lemma~\ref{lem:wide} on $t\in I$, $0<r<L$, with
+\[
+ a=1/20,\qquad d=1/6-a,\qquad
+ f(y)=\min\{d,(y-1/2-a)_+\}.
+\]
+We allow this variation even where the reverse price would block
+the change. Its gain divided by $\epsilon$ tends to
+$L\int_I [(3t/2)d^2-a^2]dt$ by bounded convergence.
+Every new first-item sale at $x<t$ requires $x>t-\epsilon f(y)$,
+by comparison with both the second singleton and the new fractional
+second option. The reverse bidder cannot buy the second good on
+the pure strip.
+
+For $x\in I+[-\epsilon d,0]$ and reverse first price
+$p=P'(x,y)<x+\epsilon f(y)$, put $h=x+\epsilon f(y)-p$.
+By dominance $0<h\le\epsilon d$. Write $D,S$ for the other
+singleton and the bundle price, $u=S-p$, $j=S-D$,
+$\Delta=p+D-S$. Raise $p,S$ jointly by $h$. Include the two
+companion lottery rows of Section~\ref{sec:pressurejump} with
+$W=\min((D-A)_+,\Delta)$ whenever $W>h$, now with $p$ as the
+initial first price. These changes only remove allocations. For
+$r<L$ and $t<p+h$, no purchase is possible, since $u\ge L$ and
+the new lottery surcharge at $t\ge p$ is at least $h$.
+Thus all conflicts are removed. Outside the changed forward set
+we have only removed allocations. The simultaneous repair restores
+all boundary comparisons.
+
+The normalized reverse losses are uniformly bounded since the
+utility deficit lies between zero and $h$. The only limiting
+contributions come from $x\in I$, $f(y)>0$ and $p=x$. The limiting
+loss per unit $h$ there equals
+\[
+ 2x-1+\tfrac32\left[\int_0^1(D-A-Ws)^2\,ds-(u-A)^2\right],
+\]
+by the strip calculation in Section~\ref{sec:pressurejump}, including
+$W=0$ by the plain joint increase. The bracket is at most $1/24$.
+Indeed it is nonpositive when $D\le A$, and at most $1/27$ when
+$D>A\ge u$. If $u>A$, set $q=u-A$.
+Here $W=D-u\le1/3-q$, so the bracket is
+\[
+ qW+W^2/3\le 1/27+q/9-2q^2/3\le 1/24 .
+\]
+Optimality and differentiation of interval integrals now give,
+for almost every $t\in(T,1)$,
+\[
+ L[(3t/2)d^2-a^2]\le
+ (2t-15/16)\int_{\{y:P'(t,y)=t\}} f(y)\,dy .
+\]
+By the density argument in Section~\ref{sec:barrier}, the equality
+set lies below $H_i(t)-t$ up to null sets. Thus the integral is at
+most $(H_i(t)-t-1/2-a)_+^2/2$. Finally
+\[
+ 2L[(3t/2)d^2-a^2]>(2t-15/16)(2/25)^2
+ \qquad(5/6\le t\le1).
+\]
+Both sides are affine in $t$ and the two endpoint inequalities
+hold even with $L$ replaced by $39/200$. This proves the lower
+bound since $1/2+a+2/25=63/100$. Repeat the price cut argument
+of Proposition~\ref{prop:cliff} with this bound to get the enlarged
+atom and cap.
+\end{proof}
+\subsection{The upgrade identity with both goods contested}
+\label{sec:allplateau}
+The restriction $r<m$ in \eqref{eq:safeplateau} can be removed.
+Under the hypotheses of Theorem~\ref{thm:barrier}, for almost every $(t,r)$
+in the whole square, with $k=C-B$, one has
+\[
+ k\ge K_i(t,C),\qquad \min(B,A)=\min(A,C-K_i(t,C)).
+\]
+Indeed if a reverse report has $P_{-i}(x,y)<t$, then $x<t\le P$.
+For $x>k$ and $x+y>C$ it buys the bundle, excluding the reverse
+positive purchase. This proves the first assertion. Suppose now
+$B<A$ and $k>K_i(t,C)$. Raise $B$ slightly, keeping $P,C$ fixed,
+so that $k$ stays above $K_i(t,C)$. A changing purchase had to
+be a second singleton, since only this option became more expensive.
+Its former owner had $x\le k\le P$ for the old $k$, and so cannot
+switch to the first singleton except on a tie. If the new purchase
+is a bundle, this bidder already received the second good, which
+rules out any competing award of that good. A reverse purchase of
+the first good alone is excluded by $x>k_{\rm new}>K_i(t,C)$
+and $x+y>C$. Thus there is no conflict. The strict revenue gain
+from $F_B=k(2-3B)>0$ contradicts optimality by the usual rational
+changes and simultaneous repair. Applying the result in both
+physical orders shows also that for two regular reports with
+$t'\le t$ and $C'=C_i(t',r')\ge C_i(t,r)$,
+\[
+ B_i(t',r')\ge\min\{A,B_i(t,r)+C'-C_i(t,r)\}
+ \quad\text{if } B_i(t,r)\le A .
+\]
+This follows by monotonicity of $K_i$ in its two arguments.
+\subsection{A stronger inequality on the increasing floor}
+\label{sec:highfoc}
+Under the hypotheses of Theorem~\ref{thm:triples}, take a right
+continuity point $t>A$ of $h$ with $l=h(t)-t<m$. For either
+orientation and bidder set
+\[
+ B=\min\{A,h(t)-K_i(t,h(t))\},\qquad \Delta=B-l .
+\]
+At regular $t$, these are precisely the second price and discount
+on the pure strip. Then
+\begin{equation}\label{eq:highfoc}
+ B\ge \tfrac12+\tfrac34\Delta^2 .
+\end{equation}
+This inequality uses the full width of the reverse singleton
+constraint in the floor variation of Proposition~\ref{prop:floorstep}.
+
+\begin{proof}
+First $K_i(t,h(t))\le h(t)-m$. Indeed, for $\epsilon>0$ small use
+regular $a\downarrow t$ with $h(a)<h(t)+\epsilon$ in
+\eqref{eq:safeplateau}, obtaining
+$K_i(t,h(t)+\epsilon)\le h(a)-m$. Let $a\downarrow t$ and use
+right continuity of $K_i(t,\cdot)$ at $h(t)$.
+Thus $m\le B\le A$ and $L\le l<m$.
+Write $J(B,l)=1-2B+3(B-l)^2/2$.
+If $B=A$ the claim follows from $l\ge L$. Suppose instead
+$J(B,l)>0$, so $B<A$.
+
+For small $\delta>0$ raise $h$ to the step $h_1$ of
+Proposition~\ref{prop:floorstep}, on $a\ge t$ at height
+$h(t)+\delta$. Use its notation $\mathcal D$, $\pi_1$.
+For almost every $a$ contributing to $\mathcal D$, let
+$l_a=h(a)-a$, $B_a$ the pure second price, $k_a=h(a)-B_a$.
+Here $l_a\le l+\delta<m$, and
+\[
+ B_a\le h(t)+\delta-K_i(t,h(t)+\delta)=B+o(1).
+\]
+Indeed $K_i(a,h(a))\ge K_i(t,h(t)+\delta)$, using the pure
+bundle formula. Consequently $B_a<A$, and $J(B_a,l_a)$ is
+bounded below by a fixed positive constant as $\delta\downarrow0$.
+This uses that $J$ is nonincreasing in each argument on
+$m\le B_a\le A$, $L\le l_a<m$.
+
+Raise the forward bundle prices to at least $h_1(a)$ and raise
+their second prices by the same amounts as in that proposition.
+At an intermediate level $s$ with $(a,s)\in\mathcal D$,
+the affected reports have exactly $0<r<s-a=:l_s$. All changed
+second prices are bounded above by
+$h(t)+\delta-K_i(t,h(t)+\delta)<A$ using
+\eqref{eq:safeplateau}. For $r<l_a$ the old prices are exactly
+$a,B_a,h(a)$ by the barrier formulas and saturation. Thus the
+forward revenue change per $da\,ds$ equals
+\[
+ l_s\,[J(B_a,l_a)-(3a-2)(a-k_a)]+O(\delta)
+\]
+uniformly, by the joint derivative in
+Proposition~\ref{prop:floorstep}. Indeed $l_s-l_a\le\delta$,
+all derivatives are bounded, and the change in the derivative on
+the original plateau is $O(\delta)$.
+
+On the reverse side cut the first singleton to
+$\max\{A,x,\pi_1(x+y)\}$ wherever above this cap, now for
+\emph{all} $y$. These cuts preserve capacity. A new first
+singleton purchase requires $a>x$ and $h_1(a)\ge x+y$, precluding
+both competing item 1 purchases. All cuts are profitable or neutral
+by \eqref{eq:cutpremium} with lower bound zero. For a sharper
+estimate, fix $(a,s)\in\mathcal D$ and $k_a<x<a$, $y=s-x$.
+These points lie in the square since $0<y<B_a+\delta<1$.
+The forward pure menu at $a$ sells both goods to this pair,
+because $x>k_a$ and $x+y>h(a)$ with $x<a$. Thus $P'(x,y)\ge a$.
+The cap is at most $a$ as $h_1(a)>s$. Both endpoint equalities
+may be ignored in the volume integral in $da\,ds\,dx$, as may
+the null sets from forward compatibility, by Fubini. The cut
+therefore crosses level $a$ and yields at least
+$(3a-2)l_s$ per unit width by \eqref{eq:cutpremium}, since
+$C'(x,y)\ge s$, $l_s<m$ and $B'(x,y)\ge m$.
+Its contribution per $da\,ds$ is at least
+$(3a-2)l_s(a-k_a)$.
+
+The total gain per $da\,ds$ is at least
+$l_s J(B_a,l_a)-O(\delta)>0$ since $l_s\ge L$.
+Right continuity of $h$ makes $\mathcal D$ have positive area.
+Repairing the null sets as before gives a contradiction.
+\end{proof}
+\section{Which price assumptions can be removed?}\label{sec:relax}
+\subsection{What a bundle premium must protect}
+\label{sec:premium-contact}
+Suppose the auction maximizes revenue among deterministic auctions. We
+use the canonical menus of Section~\ref{sec:purestrip}. Write
+$z=(t,r)$ for an opponent's type, $v=(x,y)$ for the buyer's type,
+and $u_i(v,z)$ for the normalized buyer utility. All assertions about
+slices hold almost everywhere. For each $i,z$ let
+\[
+ R_i(z)=\{v:u_{-i}(z,v)>0\},\qquad
+ D_i(z)=u_i(z,z).
+\]
+These functions and sections may be formed using measurable versions
+of the canonical prices. Essential suprema in the following formulas
+are with respect to $v$, with empty or null sets contributing zero.
+\begin{proposition}[What a bundle premium must protect]\label{prop:premium-contact}
+Suppose a deterministic auction maximizes revenue among deterministic
+auctions. On each premium slice, $s=C-P-B>0$ satisfies
+\[
+ s=\operatorname*{ess\,sup}_{v\in R_i(z)}
+       \min\{(x-P)_+,(y-B)_+\}.
+\]
+Consequently a positive measure of premium slices occurs if and only
+if, for some physical item, a positive measure of profiles give both
+bidders strictly positive utility from their respective singleton
+options for that item. In particular singleton dominance alone implies
+the discount property. This implication needs neither bidder symmetry
+nor bundle dominance.
+\end{proposition}
+\begin{proof}
+A premium menu strictly sells the bundle exactly when both excesses
+$x-P,y-B$ exceed $s$. Feasibility therefore bounds the displayed
+supremum above by $s$. Lowering $s$ to this supremum only replaces
+some old singletons by bundles. Every such new bundle buyer faces a
+reverse buyer with zero utility almost everywhere, so the change is
+feasible. All tie sets for either bidder have zero measure in the full
+profile space by Fubini. The derivative of conditional revenue in the
+premium is strictly negative for every interior premium by
+Section~\ref{sec:purestrip} and $PB\ge 1/3$. Thus equality is necessary.
+The supremum is measurable by testing rational levels and integrating
+section indicators. One bidder's menus can be changed simultaneously,
+using the null-set repair for deterministic menus.
+
+When $s>0$, a positive measure of $v$ have both excesses positive and
+the reverse bidder has positive utility there. That bidder cannot take
+the bundle, since the first bidder has positive utility. Hence the
+reverse bidder has a profitable singleton option for one of the two
+goods, giving the asserted overlap. Conversely, whenever two bidders
+have profitable singleton options for the same item, at least one menu
+must have a premium, up to ties. In a discounted menu every such item
+is obtained. Finally, singleton dominance makes overlap impossible,
+since it would require $x>t$ and $t>x$, or the corresponding two
+inequalities for the second item.
+\end{proof}
+
+For a single buyer a bundle discount is not without loss of generality:
+the optimal deterministic mechanism of Hart and Reny (2015, Example~1)
+charges a bundle premium. For two independent uniform goods the
+single-buyer optimum is deterministic with a bundle discount
+(Daskalakis, Deckelbaum and Tzamos 2017, Section~5.1, Example~1). The
+explicit two-bidder mechanisms of Fang (2026) and of Okada and Mikami
+(2026) also have bundle discounts. Proposition~\ref{prop:premium-contact}
+concerns the conditional menus of a two-bidder deterministic optimum:
+there a premium requires a positive measure of profiles at which both
+bidders gain from their singleton options for the same good.
+
+\paragraph{The symmetric case.}
+Suppose both bidders have the same canonical prices almost everywhere.
+Write $d(z)=D_1(z)=D_2(z)$ and $\mathcal H=\{z:d(z)>0\}$. At $z\notin \mathcal H$
+all three prices satisfy dominance by the definition of $d$. At $z\in \mathcal H$
+they necessarily have the form
+\[
+ P=t-d(z),\qquad B=r-d(z),\qquad
+ C=t+r-d(z)+a(z),\qquad 0\le a(z)\le 1-\max(t,r).
+\]
+Indeed the support argument of Section~\ref{sec:barrier} gives a
+compatible pair at the diagonal. Positive utility for both bidders
+requires both singletons to maximize there. The bounds on $a$ follow
+from the bundle comparison and the canonical price limits. Put
+$m(v,z)=\min(x-t,y-r)$. Then at almost every $z\in \mathcal H$,
+\[
+ a(z)=\operatorname*{ess\,sup}_{v\in \mathcal H:\ 0<m(v,z)<d(v)}m(v,z).
+\]
+For $m(v,z)>0$ the reverse bidder can be active only if $v\in \mathcal H$.
+In that case the reverse bidder's best singleton utility is
+$d(v)-m(v,z)$ and strictly beats the bundle. The formula now follows
+from Proposition~\ref{prop:premium-contact}, since the smaller
+forward excess equals $d(z)+m(v,z)$ and the premium is $d(z)+a(z)$.
+The same reasoning for $z\notin \mathcal H$ shows that if a premium occurs then
+\[
+ s(z)=\operatorname*{ess\,sup}_{v\in \mathcal H:\ 0<m(v,z)<d(v)}
+       \min\{(x-P(z))_+,(y-B(z))_+\}.
+\]
+Thus all premiums in a symmetric deterministic optimum can be traced
+to strict diagonal utility. The formulas alone do not exclude such
+utility.
+
+\begin{proposition}[A simultaneous change under bidder symmetry]
+\label{prop:diagonal-projection}
+Suppose a deterministic auction maximizes revenue among deterministic
+auctions and its two bidders have the same canonical menus almost
+everywhere. For each $z=(t,r)$ outside $\mathcal H$, put
+\[
+ e_1(z)=\operatorname*{ess\,inf}_{(x,y)\in \mathcal H:\ x>t,\ y>r}(x-d(x,y)),
+\quad
+ e_2(z)=\operatorname*{ess\,inf}_{(x,y)\in \mathcal H:\ x>t,\ y>r}(y-d(x,y)),
+\]
+with empty infimum $+\infty$. Define
+\[
+ \widehat P=\min(P,\max(A,t,e_1)),\qquad
+ \widehat B=\min(B,\max(A,r,e_2)),\qquad
+ \widehat C=\min(C,\widehat P+\widehat B).
+\]
+Use these prices outside $\mathcal H$ and separate prices $t,r$ on $\mathcal H$.
+This simultaneous change is feasible up to null sets, and it weakly
+increases conditional revenue on every regular slice outside $\mathcal H$.
+In particular, writing $F$ for deterministic conditional revenue and
+$J(b,c)=2(b+c)-1-3bc$, optimality requires
+\begin{align*}
+ &\int_{D\setminus\mathcal H}\left[F(\widehat P,\widehat B,\widehat C)-F(P,B,C)\right]dz
+ +\int_{\mathcal H}\int_0^{a(z)}J(t+q,r+q)\,dq\,dz\\
+ &\hspace{30mm}\le
+ \int_{\mathcal H}\int_0^{d(z)}[3(t-q)(r-q)-1]\,dq\,dz .
+\end{align*}
+\end{proposition}
+\begin{proof}
+All prices after the change are dominant. At a profile $(v,z)$ with
+$v=(x,y)$ consider an item newly awarded to $v$. If $z\in \mathcal H$, then
+$v$ was already active since $x>t$ or $y>r$. The reverse buyer thus
+could not have held the bundle. If $z\notin \mathcal H$ and $x>\widehat P$
+following a cut in $P$, then $x>e_1(z)$. A positive measure of
+$w\in \mathcal H$ strictly above $z$ give $v$ positive utility, so the
+reverse buyer at $z$ cannot have held the bundle. Indeed, for almost
+every fixed $v$, almost every $w$ is compatible with $v$. If $z$
+had chosen the reverse bundle strictly, every $w$ strictly above
+$z$ would also have preferred that bundle against $v$. The second
+item has the same argument.
+
+Every newly awarded singleton outside $\mathcal H$ either follows such a cut
+or replaces an old purchase. A new bundle outside $\mathcal H$ requires
+$\widehat C<C$ and consequently $x>\widehat P$, $y>\widehat B$.
+If neither applicable price was cut, the buyer already had positive
+utility. Thus no new singleton can conflict with an old retained
+bundle, and no newly awarded bundle can conflict with an old retained
+bundle. Further, each new singleton has value greater than the rival
+coordinate, as do both goods in every new bundle. This precludes
+all remaining conflicts by singleton dominance or direct comparison.
+
+For revenue outside $\mathcal H$, first remove any premium, then lower each
+singleton to the stated cap in turn, keeping the current bundle price
+until the discount becomes zero and then maintaining separate pricing.
+In a discounted menu the relevant derivative is $(2-3P)(C-P)$,
+or its counterpart for $B$, and in a separate menu it is $1-2P$.
+The cuts take place above $A$, so none loses revenue.
+On $\mathcal H$ start from separate prices $t,r$ and lower all three nonempty
+prices by $d$. At an intermediate decrease $q$ the derivative in $q$
+is $3(t-q)(r-q)-1$, by the exclusion rectangle and the utility
+revenue identity. Then raise the bundle price by $a$, with derivative
+$-J(t+q,r+q)$ at the intermediate increase $q$. Lowering $(t,r,t+r)$ by
+$d$ already creates the premium $d$; this is why the bundle derivative is
+$-J(t+q,r+q)$ and not $-J(t-d+q,r-d+q)$. Integrating gives the
+claimed inequality. All new quantities are measurable by section
+integration and the deterministic repair is available.
+\end{proof}
+
+A pressure exerted on prices below a diagonal violation comes directly
+from feasibility. For almost every $v=(x,y)\in \mathcal H$ and almost every
+$z=(t,r)$ with $t>x-d(v)$ and $t-x>r-y$, either
+\[
+ C(z)-B(z)\ge x\qquad\text{or}\qquad
+  P(z)\ge x,\quad C(z)\ge x+y .
+\]
+In fact $z$ receives item 1 against $v$. If $x>C(z)-B(z)$, then
+$v$ strictly prefers the bundle to singleton 2 and cannot have
+a positive singleton 1 or bundle option. On the subregion $x>t$,
+$y>r$, $z\notin\mathcal H$, the inequality $e_1(z)\le t$ holds for almost every such
+pair by Fubini, so the cap is operative whenever $P>\max(A,t)$.
+
+\begin{proposition}[A price floor under bidder symmetry]
+\label{prop:symfloor}
+Suppose a deterministic auction attains the unrestricted optimum and
+the two bidders' canonical menus coincide almost everywhere. Without
+assuming dominance or a discount, every singleton price is at least
+$15/32$ almost everywhere.
+\end{proposition}
+\begin{proof}
+Let $m$ be the lesser essential infimum of the two singleton prices.
+Suppose $m<15/32$. By the conditional classification and the calculation
+in Section~\ref{sec:onset}, discounted menus have singleton prices at
+least $15/32$. Thus all prices sufficiently near $m$ occur in premium
+menus. We have $m>1/3$ by the premium bound. Orient the physical items
+so the first price has essential infimum $m$.
+
+Consider a premium slice against $(x,y)$ with prices $p,b,p+b+s$,
+where $p$ is sufficiently close to $m$. We have $b\ge 1/(3p)>A$.
+Increasing $p$ and the bundle price together at unit speed has derivative
+of revenue
+\[
+ 1-2p+(3b-2)s+3s^2/2>0.
+\]
+This follows by differentiating the premium areas in
+Section~\ref{sec:premium}. The formula also holds when $b+s=1$
+since that upgrade stays fixed and $p+s<1$.
+The only possible new item award is item 2 when a first singleton
+switches to a second singleton. Indeed the relative ranking of the
+first singleton and bundle is unchanged. Such a switch under an
+increase $h>0$ requires the buyer's values $(t,r)$ to satisfy
+$r>b$ and $r-t\ge b-p-h$. By the diagonal description the opposite
+second price against $(t,r)$ is at least $\min(r,r-t+m)$, since
+$d(t,r)\le t-m$ on $\mathcal H$. Thus a reverse second singleton
+is impossible for all sufficiently small $h$ if $y<b-p+m$. The
+reverse bidder could not have held a bundle against a first singleton.
+Optimality using rational increases forces $y\ge b-p+m>A$ on
+the indicated regular slices.
+
+In fact, for every sufficiently small $e>0$, a positive measure of
+slices in $\mathcal H$ have first price below $m+e$. Otherwise take
+$p<m+e/2$ outside $\mathcal H$, so $y\le b$. In the preceding switch,
+$r>b\ge y$ excludes a reverse second singleton outside $\mathcal H$.
+Inside $\mathcal H$ a reverse second singleton would require
+$r-d(t,r)<y$, so the corresponding first price would satisfy
+\[
+ t-d(t,r)<t-r+y\le p-b+h+y\le p+h<m+e
+\]
+for $0<h<e/2$. This too is impossible almost everywhere. The profitable
+joint increase therefore applies on a positive measure of slices,
+giving the desired contradiction.
+
+Take the pure strip of Section~\ref{sec:purestrip} with rival first
+value $t$ just above $m$ and second value in a fixed compact interval
+inside $(0,\min(1/3,\sqrt{2/3}-m))$ of positive length.
+All reverse pressure $E_t$ has $y>A$. Moreover, on a positive
+measure subset of $E_t$ we have $x\ge m$ by the preceding paragraph
+and $x=p+d(x,y)$ on $\mathcal H$. Below $m$ in this strip the
+monopoly menu is optimal and forced by its uniqueness.
+Proposition~\ref{prop:mixjump} supplies a sequence of regular post
+menus with second price $B$ tending to $A$. Indeed $B\le A$ on
+discounted pure menus and a premium pure menu has
+$B\le 1/2+s/2-3s^2/4\le7/12$ by Section~\ref{sec:purestrip}.
+Consequently the sequence is eventually discounted with $P\ge A$.
+
+For these menus $k=C-B\ge m$, since on $E_t$ the second singleton
+is strictly profitable and the first item is forbidden. Lowering
+$B,C$ together a little at fixed $k$ preserves feasibility on
+$E_t$, even at zero discount, since every point of $E_t$ has $x\le k$:
+there $y>A\ge B$ and $C=B+k$. Its revenue derivative is
+\[
+ 2(C-G(k))+3(P-A)^2/2>0
+\]
+for all sufficiently late terms. Indeed
+$G(k)-k=1/2+3(A-k)^2/4\le7/12$ on $[1/3,1]$.
+This contradicts conditional optimality.
+\end{proof}
+\subsection{A jump at a least active singleton price without price dominance}
+\label{sec:swap-onset}
+Let $m$ be the minimum of the four essential infima of the singleton
+prices of a putative deterministic maximizer among all mechanisms.
+By the localized sales result $m<A$. For $0<t<\sqrt{2/3}$ set
+$R(t)=\min(1/3,\sqrt{2/3}-t)$.
+The active set relevant to the first price of the reverse bidder is
+now the entire first-item demand set of the monopoly menu,
+\[
+ D_X=\{x>A\}\cup\{x>L,\ x+y>b_*\}.
+\]
+Its definition includes $x>A$ even if $x+y<b_*$. Use the corresponding
+set after exchanging goods. Write $M$ for the minimum of $A$ and
+the four essential infima of the singleton prices on their respective
+active sets $D_X$ in the appropriate orientation. Thus $M\ge m$.
+
+\begin{proposition}[The least active price without dominance]\label{prop:swap-onset}
+Suppose a deterministic auction maximizes revenue among all mechanisms
+and its canonical menus are discounted almost everywhere.
+No ordering of the prices relative to rival reports and no symmetry
+is required. If $M<A$, then for each $d>0$ the first reverse singleton price has
+essential infimum strictly greater than $M$ on
+\[
+ \{x>A+d\}\cup\{x>L+d,\ x+y>b_*+d\}.
+\]
+This holds for all four orientations. Moreover the prices on
+$M<t<M+h$, $0<r<R(t)$ converge in relative measure as $h\downarrow0$
+to $(A,A,b_*)$. That is, the measure outside each neighborhood of
+this triple is $o(h)$.
+\end{proposition}
+
+\begin{proof}
+The conditional classification gives $m\ge15/32$ by the computation
+in Section~\ref{sec:onset}, which does not use dominance.
+On $y<m$ the reverse first singleton price $P'(x,y)$ is at least $A$.
+Otherwise increasing that price slightly at fixed bundle price is
+profitable, since $C'\ge\sqrt{2/3}>A$. The reverse bidder may now
+receive the second item in a bundle replacing its first singleton.
+The forward bidder could not previously have held a bundle against
+that singleton, and cannot buy the second item alone since $y<m$.
+This proves the bound by the usual almost-everywhere repair.
+
+Below $t=M$, $0<r<R(t)$, the reverse bidder can buy only
+item one and only off $D_X$. Hence the forward monopoly menu $f$
+is feasible, and its uniqueness forces its use.
+Fix a compact interval $I\subset(0,R(M))$ with positive length.
+Apply the simultaneous smoothing of Proposition~\ref{prop:mixjump}.
+For $M<T_+<M+h$, $r\in I$, the mixed forward menu is
+$W=(f+g)/2$ with $g$ the post menu and prices $P,B,C$.
+On this strip $P\ge A$, $B\le A$. The proposition forces
+$B\to A$ in relative measure.
+
+We also have $P\to A$ in relative measure. If $P>A$, raise the price
+of the single plane pairing the first singleton of $f$ with empty
+in $g$. Its strict cell, up to boundaries, is
+\[
+ A<x<P,\qquad 0<y<\min(L,C-x).
+\]
+Indeed $y<L<B$, so the displayed inequalities characterize the two
+choices. Only this cell changes, and there is no reverse pressure on
+either good there, since $y<L<m$ and $T_\pm<A$. Its area is positive.
+It has no contact with the upper edges that contributes to the
+right derivative, since at $P=1$ the right edge has a tie with the
+first singleton in $g$. The right derivative of revenue is therefore
+three times that area. This strict improvement persists near every
+limiting triple with $P>A$ by continuity at a fixed sufficiently
+small price increment. Finite covering on $P\ge A+e$ for each $e>0$
+and the $O(h^2)$ smoothing cost prove the assertion.
+
+Consider a remaining limiting triple $(A,A,c)$. The no-sale area
+forces $b_*\le c\le 2A$. For $c>b_*$ put
+\[
+ K(c)=\{x,y<A,\ b_*<x+y<c\},\qquad
+ \mu(c)=|K(c)|^{-1}\int_{K(c)}y\,dx\,dy .
+\]
+If $m>\mu(c)$, choose $\mu(c)<a<m$. Use the variation of
+Corollary~\ref{cor:noonset} that subtracts $\delta(A-a)$ from the
+planes involving the bundle of $f$ and adds $\delta(y-a)$ back
+to the pairing $Z$ of that bundle with empty in $g$. At the limit
+its derivative of revenue is $3|K(c)|(a-\mu(c))>0$.
+Here feasibility has a shorter check. Reverse pressure is only on
+item one, occurs only at $y\ge m$, and is at most $1/2$ on $D_X$
+since $T_-<M$. Off $D_X$ the old winner with a first component
+not awarding the first item remains unchanged. The modified $Z$
+does not exceed the old $W$, since for $y>A$ it is dominated by
+the original plane pairing the bundle with the second singleton
+of $g$ and $B\le A$. At pressure points in $D_X$ the menu $g$ does not assign item one.
+A competing pair assigning more than half must assign item one
+in both components. Hold its $f$-component fixed and replace its
+$g$-component by the maximizing choice of $g$. This still weakly
+improves its score after the change, since the common subtraction
+depends only on the $f$-component and the possible extra term
+$\delta(y-a)$ is positive there. Thus capacity holds off ties.
+The same compact-neighborhood argument excludes each such limit
+on all but $o(h)$ measure.
+
+For completeness,
+\[
+ \mu(c)=A-\frac{(A-L)^3-(2A-c)^3}
+                    {3((A-L)^2-(2A-c)^2)} .
+\]
+It increases with $c$ since adding higher sums raises their mean
+and the two coordinates enter symmetrically. In particular
+$\mu(1)<15/32$ and $\mu(2A)<51/100$ by substitution.
+Only $m\le51/100$, $c\ge1$ still needs consideration.
+
+We give a simultaneous variation for this last case. Denote by
+$\mathcal S_h$ the post strip $M<t<M+h$, $0<r<R(t)$ and by
+$E_t$ the fixed reverse pressure set of Section~\ref{sec:purestrip}.
+All conditional revenues on the strip at the same $t$ agree for
+almost all $r$, since the constraints coincide. Moreover these
+revenues are nonincreasing in $t$ up to null sets. Indeed for almost
+every ordered pair of strip points the menu at the higher first
+coordinate is feasible at the lower, by nesting of $E_t$.
+A strict improvement on a positive measure of pairs would permit
+fixing a source point by Fubini and changing all profitable target
+menus. The same reasoning for pairs with common $t$ uses a fixed
+source second coordinate and measurable dependence on $t$.
+The pairwise monotonicity gives a monotone representative, for
+instance by taking the essential supremum of the revenues to
+the right at Lebesgue points.
+
+Thus the conditional revenue has a unique essential right limit
+at $M$. Along the strips all limiting triples outside sets of
+relative measure tending to zero have $P=B=A$. This conclusion
+extends from $I$ to the full strip by exhausting $(0,R(M))$.
+Since $F(A,A,c)$ decreases strictly for $b_*<c\le 2A$
+by the common fee derivative $-3|K(c)|$, the price triples
+converge in relative measure to one $(A,A,c)$. Equivalently this
+follows by compactness and continuity of revenue.
+If $c\ge1$ and $m\le51/100$ as above, fix a small $\tau>0$.
+On the post strip change only the menus within $\tau^2$ in each
+coordinate of this limit. Decrease $B,C$ together by $\tau$,
+keeping $P$ and $k=C-B$ fixed. These discounted menus have valid
+prices for sufficiently small $\tau$, also when $c=2A$.
+Any new first-good sale requires $x>k$ and
+$C-\tau<x+y\le C$. By the bound on $P'$ any reverse obstruction
+lies in the fixed region
+\[
+ T_\tau=\{x>c-A-2\tau^2,\quad y\ge m,\quad
+             c-\tau-\tau^2<x+y\le c+\tau^2\}.
+\]
+The area of this region is at most
+$(\tau+2\tau^2)(A-m+3\tau^2)$ by integration in $x+y,y$.
+For small $\tau$ this region lies in $D_X$, so $P'\ge M$.
+There, whenever $P'<M+h$, raise $P',C'$ jointly by $h$.
+This only removes allocations, since the menus are discounted,
+and the reverse bidder is now excluded throughout the changed
+forward strip on this region. No other conflict is possible.
+
+For the reverse change, putting $s=P'+B'-C'$, the derivative
+per unit increase is
+\[
+ 1-2P'-(3B'-2)s+3s^2/2\ge 1-2P'-1/6.
+\]
+The same formula holds along the segment, since $P'\le M+2h$
+and $s$ stays fixed. For $m\le y<M$ we have a sharper bound.
+If $P'<A$, necessarily $C'\le b_*$. Otherwise raising $P'$
+slightly is profitable, since any new award of item two requires
+a bundle replacing the first singleton at $(t,r)$ with
+$r>C'-A>L$ and $t+r>C'>b_*$. Thus the competing bidder cannot
+take the second singleton since $y<M$, and it cannot have taken
+the bundle against that former sale. For $C'\le b_*$ and $P'<A$
+the exclusion area forces $B'>A$. The initial joint derivative is
+\[
+ 1-2(C'-B')-\tfrac32(B'^2-(C'-P')^2)
+ \ge 1-3C'P'+\tfrac32 P'^2
+ \ge 1-3b_*A+\tfrac32 A^2>-29/500 .
+\]
+Here the first inequality minimizes in $B'\in[A,C']$.
+This bound incurs only an $O(h)$ error along the segment.
+The forward derivative per unit decrease at
+the limiting prices is $3|K(c)|$, since both singleton derivatives
+vanish there. These formulas apply also at zero discount, using
+separate pricing along the relevant segment. First let $h$ tend to
+zero at fixed $\tau$ and then $\tau$ tend to zero. The lower limit
+of the total gain divided by $h\tau$ is at least
+\[
+ 3R(M)|K(c)|-(2M-5/6)(A-M)-\tfrac{29}{500}(M-m)>0 .
+\]
+Indeed, in the area estimate one splits at $y=M$, and
+$|K(c)|\ge |K(1)|=1/18$. Replacing $m$ by $15/32$ and $R(M)$
+by $\min(1/3,81/100-M)$ gives the minimum of two lower bounds,
+both quadratics in $M$ with positive leading coefficient and
+negative discriminant. This contradicts optimality.
+Consequently $c=b_*$.
+
+Finally choose a regular post menu sufficiently close to the limiting
+triple. It awards the first item everywhere on the two indicated
+sets with margin $d$ off ties. The reverse price there must be
+at least this menu's $t>M$ almost everywhere. The result follows.
+\end{proof}
+
+\paragraph{What remains without discount.}
+Now take the crossing threshold to be $m$ itself, replacing
+$M$ by $m$ throughout the smoothing argument. If $m<1/\sqrt3$, the conclusions $P,B\to A$
+on the post strip persist even with premiums in the auction.
+Indeed the post premiums themselves have
+$B\le 1/2+(3Q-2)v/2-3v^2/4\le7/12$ by
+Section~\ref{sec:purestrip}, so they occupy only $o(h)$ measure
+by Proposition~\ref{prop:mixjump}. On $y<m$, raising a reverse
+premium first price $p<1/\sqrt3$ at fixed $C',B'$ has strictly
+positive derivative. Writing $v=C'-p-B'>0$, it is
+\[
+ (2-3p)(B'+v)-3v^2/2
+ \ \ge\ (2-3p)/(3p)+(2-3p)v-3v^2/2>0.
+\]
+The final quadratic is concave on $0\le v\le1-p$ and positive
+at both endpoints, as $p<1/\sqrt3$. The reverse first demand
+weakly shrinks and any new second demand is safe as above.
+Thus there is still no reverse pressure below $y=m$ near onset,
+and the first-singleton paired-plane argument applies. Here the
+hypothesis $m<1/\sqrt3$ gives $P'\ge1/\sqrt3>m$ on $y<m$; premium reverse prices
+in $[1/\sqrt3,A)$ are not excluded and are not needed.
+The mixed variation for $m>\mu(c)$ remains valid too.
+In the remaining simultaneous variation, raising $P',C'$ together
+can turn a premium first singleton into a second singleton. Hence
+the cost estimate above cannot be used for arbitrary premiums.
+\paragraph{A simultaneous change with arbitrary premiums.}
+In fact, when
+\[
+ b_*/2\le m<1/\sqrt3,
+\]
+both conclusions of Proposition~\ref{prop:swap-onset} hold with $m$
+in place of $M$, without any symmetry, dominance or discount assumption.
+Use the preceding first-singleton test at threshold $m$.
+The post prices converge in relative measure to $(A,A,c)$ for some
+$b_*\le c\le2A$ by the revenue ordering and compactness argument above.
+The ordering still holds since the forbidden sets $E_t$ are nested
+and the bidder may copy any later menu. The exceptional post premium
+menus occupy $o(h)$ measure. At pressure points $y\ge m$.
+
+Suppose $c>b_*$. We already excluded $\mu(c)<m$.
+Write $\mu=\mu(c)$, and choose $\mu<a<A$. Fix small
+$\delta,\rho>0$. First raise all reverse nonempty prices by $h$
+where $P'<m+h$ and
+\[
+ m\le y<a,\qquad
+ -\rho\le \min(A,c-y)-x\le 2\delta(a-y)+\rho .
+\]
+This only removes allocations. The region's area is at most
+$\delta(a-m)^2+2\rho(a-m)$.
+The reverse loss divided by $h$ has upper limit at most
+\[
+ (3m-1)\,[\delta(a-m)^2+2\rho(a-m)].
+\]
+Indeed the difference quotients of revenue are uniformly bounded
+by the utility formula. At fixed reports only the atom $P'=m$
+can contribute in the limit. The entry fee loss rate is at most
+two minus three times the positive-utility area, thus at most
+$3P'B'-1\le 3m-1$, including when an upper edge contains ties.
+
+Apply the smoothing of Proposition~\ref{prop:mixjump} to the resulting
+auction with $\epsilon=h/(1-m)$. It costs $O(h^2)$ uniformly.
+For $m<T_+<m+h$, $r\in I$ with $I$ a compact subinterval of
+$(0,R(m))$, apply the same $Z$ modification as above when the
+post menu is discounted and its prices are within $\rho$ in each
+coordinate of $(A,A,c)$. It remains to check capacity at $y<a$.
+The lower reverse evaluation buys nothing. If the upper evaluation
+buys, $g$ does not award item one. The only possible new conflict
+is a pair awarding the whole first good. Comparing with the pair
+having the same first component and a maximizing choice of $g$
+rules this out unless the first component is the bundle of $f$
+and $g$ chose empty. In this case the comparison with $Z$ requires
+\[
+ 0\le\min(P,C-y)-x\le 2\delta(a-y)
+\]
+for the actual post prices. But the preliminary fee already
+suppressed the reverse purchase throughout this region, since
+there $P'\ge m$ and the upper evaluation could originally buy
+only item one. Thus the modified auction is feasible.
+
+Divide the gain by $h$ and let $h\downarrow0$, then $\rho\downarrow0$,
+then exhaust $(0,R(m))$ by $I$. By relative convergence of post
+prices and continuity of the finite maximum and the revenue formula,
+the forward contribution is $R(m)$ times the gain at the limiting
+pair. Divide by $\delta$ and let $\delta\downarrow0$. The derivative
+computed above gives the necessary inequality
+\[
+ 3R(m)|K(c)|(a-\mu)\ \le\ (3m-1)(a-m)^2 .
+\]
+If $m=\mu$, this fails for $a$ sufficiently close to $\mu$.
+Otherwise take $a=2\mu-m<A$, using $\mu<51/100$ and $m\ge b_*/2$.
+Put $p=A-L$, $q=2A-c$. Then
+\[
+ \mu-b_*/2=\frac{(p-q)(p+2q)}{6(p+q)}
+ \le \frac{|K(c)|}{3p},\qquad |K(c)|=(p^2-q^2)/2.
+\]
+The product $(3m-1)(\mu-m)$ decreases for $m\ge b_*/2$
+since $(\mu+1/3)/2<b_*/2$. Therefore
+\[
+ 4(3m-1)(\mu-m)
+ \le \frac{4(3b_*/2-1)}{3p}|K(c)|
+ < 3R(m)|K(c)| .
+\]
+The strict inequality follows from $m\le\mu<51/100$,
+$3R(m)>9/10$ and $4(3b_*/2-1)/(3p)<9/10$.
+This contradicts the necessary inequality. Thus $c=b_*$, and
+the essential price separation follows as before.
+\paragraph{Removing the discount under bidder symmetry at the global minimum.}
+Suppose the two bidders have the same canonical menus almost everywhere.
+Neither discount nor price dominance is assumed. The conclusions of
+Proposition~\ref{prop:swap-onset} hold with $m$ in place of $M$,
+where $m$ is the unrestricted minimum over the four singleton prices
+in the essential sense, as above.
+
+Indeed, if a report $(x,y)$ facing its own menu has positive utility
+then both singleton options maximize with that same positive utility.
+This follows from the diagonal compatibility argument in
+Section~\ref{sec:barrier}, since the only way to give disjoint
+positive-utility bundles to two identical buyers is to use the two
+singletons. In particular, if $P'(x,y)<x$ then
+$x-P'(x,y)=y-B'(x,y)$ and $B'(x,y)\ge m$.
+On $y<m$ we therefore have $P'(x,y)\ge x$. If also $x\le m$,
+the reverse menu cannot have a premium. Indeed the opposing report
+$(x,y)$ cannot buy either singleton with positive utility, so lowering
+a premium only converts singleton sales to bundles against opponents
+who could not already have a bundle. The negative premium derivative
+of Section~\ref{sec:purestrip} makes this profitable. For a discounted
+menu $P'\ge A$ on $y<m$ by the variation used above.
+
+For small $h>0$ first raise all nonempty prices in the reverse menus
+by $h$ on $y<m$, $m<x<m+h$ where $P'<m+h$. This only removes sales
+and costs $O(h^2)$ by the revenue identity and the area bound.
+Apply the smoothing of Proposition~\ref{prop:mixjump} to these
+modified menus and the original forward menus. The original proof
+of the smoothing cost still applies uniformly. In particular
+no first singleton can sell at values below $1/3$.
+On the crossing strip $m<T_+<m+h$, $r\in I\subset(0,R(m))$
+with $I$ compact, the first reverse evaluation at $T_-$
+buys nothing, and reverse pressure at $T_+$ now requires
+\[
+ y\ge m,\qquad x\le y+h .
+\]
+The second bound follows from $P'<m+h$ and the diagonal identity
+when $x>P'$, and is immediate otherwise.
+By the mixed-plane tests above we still have $P,B\to A$ in
+relative measure, ignoring the $o(h)$ forward premium slices as
+before. For a possible limiting triple $(A,A,c)$ with $c>b_*$,
+use the same modification of $Z$ with $\mu(c)<a<c/2$.
+The gain derivative is strictly positive. At pressure points with
+$y\ge a$ the same comparison as above proves capacity. For $y<a$,
+$x+y<2a+h<C-2\delta$ and $x<a+h<P-2\delta$ for fixed sufficiently
+small $\delta$, small $h$ and sufficiently close prices.
+Thus every pair assigning the whole first good loses to the pair
+with the same first component and empty in $g$, even allowing for
+the change to $Z$. This excludes all such limiting triples and
+proves both conclusions at $m$.
+\subsection{An exchange at an asymmetric contact}
+\label{sec:asymcontact}
+Suppose that the original unrestricted optimum is achieved by a deterministic
+mechanism with discounted menus for both bidders. We impose no dominance or
+symmetry condition. Fix the first good, let $i,j$ be opposite bidder labels
+and write $m>0$ with $m\le A$ for any common lower bound on singleton prices. Define
+\[
+ q_i(t)=\operatorname*{ess\,sup}_{P_j(x,y)<t}x,
+ \qquad
+ d_i(t)=\operatorname*{ess\,inf}_{a>t,r} C_i(a,r),
+ \qquad
+ D_i(s)=\operatorname*{ess\,sup}_{C_j(x,y)<s} x .
+\]
+Take zero for an empty essential supremum. Each function is nondecreasing.
+These definitions are in physical item order, and the same results apply
+with the items exchanged.
+
+\begin{proposition}[An exchange at an asymmetric contact]\label{prop:asymcontact}
+Suppose a deterministic auction attains the unrestricted optimum with
+discounted menus for both bidders.
+For almost every $(t,r)$,
+\[
+ q_i(t)\le P_i(t,r)\le\max\{A,q_i(t),D_i(t+r)\}.
+\]
+For $r<m$ one has
+\begin{equation}\label{eq:asymfloor}
+ P_i(t,r)=\max\{A,q_i(t),D_i(t+r)\}.
+\end{equation}
+For almost every $(x,t)\in(A,1)^2$,
+$q_i(t)<x$ if and only if $q_j(x)>t$.
+Suppose $A<a<b<1$ satisfy $q_i(b)=a$, $q_j(a)=b$, both $q_i,d_i$
+are continuous at $b$ and both $q_j,d_j$ are continuous at $a$.
+Assume $0<R=d_j(a)-b<m$ and put $k_i=C_i-B_i$. Define
+\[
+ L_\pm=\lim_{h\downarrow0}
+ \min\left(1,\operatorname*{ess\,inf}_{u>b\pm h,\ k_i(u,z)<a\mp h}
+ C_i(u,z)-a\right),
+\]
+where the infimum of the empty set is infinite. Then
+\[
+ (3b-2)L_-\le (3a-2)L_+ .
+\]
+In particular, if $d_i(b)>a$ then $L_-<L_+$, $d_i(b)-a\ge m$
+and $a-A\ge m(b-A)$. Thus no asymmetric contact of this kind is
+possible with both widths strictly between zero and $m$.
+\end{proposition}
+
+\begin{proof}
+At a strict positive first singleton option the bidder gets the first
+good, by discount. Capacity gives $P_i(t,r)\ge q_i(t)$.
+If $r<m$, the opposing type $(t,r)$ gets the first good precisely where
+$P_j(x,y)<t$ or $C_j(x,y)<t+r$, up to null sets. This gives the
+$D_i$ bound. If $P_i<A$, increasing it a little is profitable since
+$F_P=(C_i-P_i)(2-3P_i)$ and $C_i\ge\sqrt{2/3}$. Any new second good
+purchases switch from a first singleton to the bundle, so the opponent
+could not have won a bundle and cannot win the second singleton.
+If $P_i$ exceeds the stated maximum, decrease it a little, holding the
+other prices fixed. New awards are first singletons only, to buyers
+outside both forbidden sets. This cut also works for $r\ge m$,
+since any first-good award to the opponent still requires one of
+those two strict price comparisons. The revenue strictly increases by the
+singleton derivative, also at a zero initial discount, using
+\eqref{eq:cutpremium} or the one-sided formulas in its proof.
+These variations prove \eqref{eq:asymfloor}. All conditional changes
+here use rational increments on measurable sets of profitable slices,
+and the usual null-set repair.
+
+Since $C_j\ge P_j$, one has $D_i(t+r)\le q_i(t+r)$.
+Consequently for almost every $t>A$ the essential infimum of $P_i(t,r)$
+over $0<r<m$ is $\max(A,q_i(t))$, by continuity of $q_i$ almost
+everywhere. If $q_i(t)<x$ at a continuity point $t$ with $x>A$, then
+for all $u$ just above $t$ the same strict inequality holds, so
+$q_j(x)>t$. Conversely $q_j(x)>t$ implies that $P_i(u,r)<x$
+for a set of positive measure with $u>t$, implying $q_i(t)<x$.
+Also $C_i(t,r)\ge d_i(t)$ almost everywhere, by testing rational
+arguments below $t$ and using monotonicity and almost everywhere
+continuity.
+
+The limits defining $L_\pm$ exist by nesting of the sets and
+$L_+\ge L_-\ge\min(1,d_i(b)-a)\ge0$ by continuity.
+If $L_-=0$ the exchange inequality is immediate. Otherwise
+fix a sufficiently small $\eta>0$, with $L_-,R>4\eta$ and $R<m-4\eta$.
+For arbitrarily small $h>0$ write
+\[
+ x_+=a+h,\qquad t_-=b-h,\qquad
+ x_-=q_i(t_-),\qquad t_+=q_j(x_+).
+\]
+The endpoints tend to $a,b$ in the respective coordinates and satisfy
+$x_-\le a$, $t_+\ge b$. Take $h$ so small that the two intervals
+$I=(x_-,x_+)$ and $J=(t_-,t_+)$ have endpoints within $\eta/8$ of
+$a,b$, respectively, and lie in $(A,1)$. Throughout them
+$d_j(x)$ differs from $b+R$ by less than $\eta/8$, by continuity.
+
+We need two uniform bounds whenever $t\in J$ and $P_i(t,r)<x_+$,
+apart from null sets:
+\begin{align}
+ r&\le R+\eta,\label{eq:exchange1}\\
+ r<R-\eta &\quad\Longrightarrow\quad C_i(t,r)\le a+L_++\eta.
+ \label{eq:exchange2}
+\end{align}
+For the first, there is a positive-measure set of $(u,y)$ with
+$u>x_+$ and $C_j(u,y)<b+R+\eta/4$, by definition of $d_j(x_+)$.
+There $C_j-B_j<t$ and $C_j<t+r$ if $r>R+\eta$.
+Hence the opponent gets the first item, contradicting $u>P_i(t,r)$.
+
+For the second, if $L_+=1$ use $C_i\le P_i+1$. Otherwise almost every $(v,y)$ with
+$v>a-\rho$ has $C_j(v,y)>b+R-\eta/4$ for some $\rho>0$,
+by continuity of $d_j$ at $a$. Shrink $h$ further so $x_->a-\rho/2$.
+By definition of $L_+$ there is $\sigma>0$ and a positive-measure
+set of $(u,z)$ with $u>b+\sigma$, $k_i(u,z)<a-\sigma$ and
+$C_i(u,z)<a+L_++\eta/4$. Shrink $h$ further so that
+$t_+<b+\sigma$ and $x_->a-\sigma/2$.
+For almost every $(v,y)$ with
+\[
+ v>a-\min(\rho,\sigma),\qquad v+y>a+L_++\eta/4
+\]
+one must have $P_j(v,y)\ge t_+$. Indeed on the indicated set of
+$(u,z)$ we have $C_i-B_i<a-\sigma<v$ and $v+y>C_i$,
+so $(v,y)$ receives the first good. If \eqref{eq:exchange2} failed,
+put $P=P_i(t,r)$ and $l=C_i(t,r)-P$. Since $P\ge x_-$, choose
+$0<c<l$ with $P+c>a+L_++\eta/4$. Add the lottery
+$(1,\beta)$ at $P+\beta c$, $\beta=e/(l-c+e)$, for arbitrarily
+small $e>0$. A strict gain requires $v\ge P-e$ and $v+y\ge P+c$.
+After shrinking $e$ these reports satisfy the last two displayed
+inequalities; the opposing bidder has neither a positive first singleton,
+nor a positive bundle (since $r<R-\eta$), nor a positive second singleton.
+The lottery earns a strict gain by Section~\ref{sec:lotterytest}, since
+$P>A$, also at zero discount. This proves \eqref{eq:exchange2}.
+
+Now make simultaneous changes holding all other prices fixed:
+\begin{itemize}
+\item For $t\in J$ raise $P_i(t,r)$ to at least $x_+$.
+\item For $x\in I$ and $0<y<L_--\eta$, cut $P_j(x,y)$ to at most $t_-$.
+\end{itemize}
+The first change preserves discount and, by \eqref{eq:exchange1},
+only affects $r<m$. A new second item award from this change can
+only replace a previous first singleton by a bundle. The opposite
+bidder could not win a bundle before the change and cannot buy a second
+singleton. Nor does the second change introduce second good awards.
+A newly awarded first good from the second change is a singleton and
+requires $t>t_-$. When $k_i(t,r)<x<x_+$, the definition of
+$L_-$ ensures $C_i(t,r)\ge a+L_--\eta/4>x+y$ almost everywhere
+for all sufficiently small $h$. Otherwise $k_i(t,r)\ge x$ already
+precludes the bundle off ties. The changed first price is at least
+$x_+$ on $J$. Above $t_+$, it is at least
+$x_+$ almost everywhere, since $q_j(x_+)=t_+$. Hence there is
+no first good conflict either.
+
+Integrate the changes by the intermediate first price. The common
+region of integration in $(x,t)$ is
+\[
+ \mathcal E=\{(x,t)\in I\times J:q_i(t)<x\}
+           =\{(x,t)\in I\times J:q_j(x)>t\}
+\]
+up to null sets. It has positive area because it contains
+$(a,x_+)\times(t_-,b)$. The increase of $P_i$ crosses level $x$
+only on $\mathcal E$, since $P_i\ge q_i(t)\ge x_-$.
+The loss per $dx\,dt$, by the two uniform bounds and $C_i\le2$,
+is at most
+\[
+ (3x-2)\left[(R-\eta)(L_++2\eta)+4\eta\right].
+\]
+For the cut, $P_j(x,y)\ge q_j(x)$ so on $\mathcal E$ every
+$y\in(0,L_--\eta)$ crosses level $t$. Throughout this cut
+$C_j(x,y)-t\ge R-\eta$, by the bound on $d_j$.
+Equation~\eqref{eq:cutpremium} applies with $l=R-\eta<m$
+and the lower bound $m$ in place of $p$ in its proof
+(or any smaller common price bound strictly above $R-\eta$).
+Thus the gain per $dx\,dt$ is at least
+\[
+ (3t-2)(L_--\eta)(R-\eta).
+\]
+Other cuts contribute nonnegative revenue. As $\eta$ tends to zero
+these gain and loss bounds converge uniformly on the shrinking
+rectangles to $(3b-2)L_-R$ and $(3a-2)L_+R$, respectively.
+A strict excess of the first over the second would give a strict
+improvement on a positive-area set, a contradiction.
+
+Finally if $0<d_i(b)-a<m$, the two limits $L_\pm$ both equal
+$d_i(b)-a$. Indeed for small $h$ the prices approaching the
+infimum $d_i(b+h)$ already have $k_i<a-h$, by $B_i\ge m$.
+The resulting equality contradicts $a<b$. Thus when $d_i(b)>a$
+one necessarily has $L_-\ge m$, giving the remaining assertions.
+\end{proof}
+
+\subsection{A quantitative lower bound without regular contacts}
+\label{sec:asymwidth}
+
+\begin{proposition}[A lower bound without regular contacts]\label{prop:asymwidth}
+Suppose a deterministic auction attains the unrestricted optimum with
+discounted menus for both bidders.
+With the same notation, take any $b\in(A,1)$
+with $a=q_i(b)\ge A$. Then
+\[
+ d_i(b)^2\ge a^2+\frac23-(a-b+A)^2.
+\]
+In particular $d_i(b)>a$ when $a-b<\sqrt{2/3}-A$.
+\end{proposition}
+
+\begin{proof}
+We may use the discount-only singleton bound $m=15/32$ from the
+conditional classification. We have $d_i(b)\ge a$, since
+$C_i(t,r)\ge P_i(t,r)\ge q_i(t)\ge a$ almost everywhere for $t>b$.
+If the claimed inequality fails, choose $c$ with
+\[
+ a\le d_i(b)<c<\sqrt{a^2+2/3-(a-b+A)^2}.
+\]
+Then $c-a<1/3<m$. Indeed $a-b+A\ge1/3$ and $a\ge2/3$, with $b<1$, and
+$\sqrt{2a/3+5/9}\le a+1/3$ if and only if $a\ge2/3$.
+
+For bidder $i$ against $(t,r)$ with $t>b$, raise $C_i$ to $c$
+whenever lower, raising $B_i$ by the same amount until it reaches
+$A$ if initially below $A$, and keeping $P_i$ fixed. The menu remains
+discounted since $P_i\ge a$ and $B_i\ge m$. This change can only
+remove items. For bidder $j$ against $(x,y)$ with $x<a$ and $x+y<c$,
+cut $P_j$ to $b$ if originally higher. A newly assigned first item
+must be a singleton with $t>b$. The reverse bidder cannot buy the
+first item since its price is at least $a$, nor the bundle since
+its price is at least $c$. Hence the two changes are feasible
+almost everywhere.
+
+Fix an intermediate first change level $s\in(a,c)$ and $t>b$.
+Let $U=\{r:C_i(t,r)<s\}$. Denote the intermediate second price
+by $B_s$, put $k_s=s-B_s<a$ and let $P=P_i(t,r)$. A reverse
+cut through $t$ covers, for almost every $r\in U$, almost every
+\[
+ k_s<x<a,\qquad y=s-x .
+\]
+Indeed $x<P$, $x>C_i-B_i$ and $x+y>C_i$ force the original
+buyer to take the bundle. Thus for almost all these points
+$P_j(x,y)\ge t$, $B_j(x,y)\ge r$ and $C_j(x,y)\ge t+r$.
+The equality $P_j(x,y)=t$ is immaterial after integration over
+$t,s,x$. These are ordinary Fubini statements after the
+unit-Jacobian substitution $y=s-x$. The interval lies within the
+unit square since $s-k_s=B_s\le1$.
+
+At this reverse cut the gain rate is at least $(3t-2)r$.
+To check this even if a premium is introduced, use the derivative
+formulas in the proof of \eqref{eq:cutpremium}. When the two
+upgrades are at most one the result follows from $C_j-t\ge r$.
+For an inactive bundle and $t\ge B_j$, use $B_j\ge r$.
+For an inactive bundle with $t<B_j$, the gain rate minus
+$(3t-2)B_j$ is
+\[
+ 2t-1/2-3tB_j+3B_j^2/2
+ \ge 2t-1/2-3t^2/2\ge0 .
+\]
+At fixed $x$ the rate therefore dominates $(3t-2)$ times the
+length of the subset of $r\in U$ with $k_s<x<a$, because a
+measurable subset of $[0,1]$ has length no larger than its
+essential supremum. Integrating in $x$ gives a reverse gain at
+least $(3t-2)\int_U(a-k_s)\,dr$ per $dt\,ds$. All unused cuts
+give nonnegative gains.
+
+For each $r\in U$ the first change has derivative at least
+$F_C+F_B=1-2(s-P)+3(k_s^2-P^2)/2$, since omitting $F_B$
+above $A$ only improves this bound. Adding the allocated reverse gain
+gives
+\begin{align*}
+ &1-2s+2P-3P^2/2 + (3t-2)a +3k_s^2/2-(3t-2)k_s\\
+ &\qquad\ge 1-3s^2/2+(3t-2)a-3(t-A)^2/2\\
+ &\qquad=1-3(a-t+A)^2/2-3(s^2-a^2)/2>0 .
+\end{align*}
+The first inequality uses $A\le P\le s$ and completion of a square.
+The last sign uses $0<a-t+A\le a-b+A$ and $s<c$.
+The changed first menus have positive measure by $d_i(b)<c$.
+Integrating the derivatives now yields a strict gain, a contradiction.
+\end{proof}
+
+\subsection{An extreme sequence at the lowest singleton price}
+\label{sec:asymminimum}
+Use the common essential minimum $m<A$ of the four singleton prices.
+For this result suppose that every sufficiently near-minimal singleton
+price $B_i(t,r)$ occurs at $r<m$ up to null sets. This follows, for
+example, from the no-jump conclusion on the full monopoly demand set
+at $m$: a sequence with $r\ge m$ and $B_i(t,r)\to m$ would have
+$t\ge m$ by \eqref{eq:asymfloor} with goods exchanged, so both
+$r>L$ and $t+r>b_*$ would hold with a fixed positive margin, by
+$m\ge15/32$. Here $L=(2-\sqrt2)/3$ and $b_*=A+L$.
+
+Define
+\[
+ a=\lim_{e\downarrow0}\max_{i,\,\text{item orders}}
+ \operatorname*{ess\,sup}_{B_i(t,r)<m+e} P_i(t,r) .
+\]
+By \eqref{eq:asymfloor}, $a\ge A$. Take a sequence of regular
+menus in a single orientation with $B_i\to m$, $P_i\to a$.
+On passing to a subsequence write $t\to b$, $C_i\to c$,
+$q_i(t)\to Q$. Set $k=c-m$ and $l=c-a$.
+
+\begin{proposition}[An extreme sequence at the lowest price]\label{prop:asymminimum}
+Suppose a deterministic auction attains the unrestricted optimum with
+discounted menus for both bidders,
+and near-minimal singleton prices occur only at $r<m$, as assumed above.
+Along this sequence $d_i(t)\to c$, $k\le Q\le a$, and
+\[
+ 1-2l+\tfrac32(k^2-a^2)+(3b-2)_+(Q-k)\le0.
+\]
+When $Q=a$ this simplifies to
+\[
+ 1-2m+\tfrac32(m-l)^2-3(a-\max(A,b))(m-l)\le0 .
+\]
+\end{proposition}
+\begin{proof}
+Put
+\[
+ K_i(t,S)=\operatorname*{ess\,sup}\{x:P_j(x,y)<t,\ x+y>S\}.
+\]
+Every regular discounted menu against $(t,r)$ has
+$C_i-B_i\ge K_i(t,C_i)$: a strict violation would award the first
+item to both bidders. At $r<m$, $B_i<A$, equality is necessary.
+Otherwise raise $B_i$ slightly, keeping $P_i,C_i$ fixed.
+The only newly awarded item can be the first item in a bundle
+replacing a second singleton. The opponent could not have had a
+bundle previously. It cannot take the first singleton by the
+bound on $K_i$, or the second singleton by $r<m$. The derivative
+$(C_i-B_i)(2-3B_i)$ is strictly positive. This proves the claim.
+It also proves $k\le Q$, and $Q\le a$ follows from the price bound.
+
+Use subscript $n$ for the chosen sequence and write $k_n=C_n-B_n$.
+By right continuity in the second argument pick $0<\delta_n<1/n$
+such that $K_i(t_n,C_n+\delta_n)\ge k_n-1/n$. For any $u>t_n$,
+every regular menu with $C_i(u,z)<C_n+\delta_n$ must have
+\[
+ C_i(u,z)-B_i(u,z)\ge k_n-1/n.
+\]
+Consequently $d_i(t_n)\ge k_n-1/n+m$, while
+$d_i(t_n)\le C_n$ by regularity. The affected set of menus has
+positive measure. Uniformly on it $B_i=m+o(1)$ and hence
+$A\le P_i\le a+o(1)$, by the near-minimum property,
+\eqref{eq:asymfloor}, and the definition of $a$.
+
+Raise $C_i$ to $C_n+\delta_n$ on this affected set, raising
+$B_i$ by the same increment. The discount persists and the change
+only removes goods. All increments are $o(1)$ uniformly. At each
+intermediate level $s$ the derivative of this change is
+\[
+ 1-2s+2P_i-3P_i^2/2+3(C_i-B_i)^2/2
+ \ge 1-2l+3(k^2-a^2)/2-o(1),
+\]
+using $P_i\ge A$. In reverse menus with $x<q_i(t_n)$ and
+$x+y<C_n+\delta_n$, cut $P_j$ down to $\max(A,t_n)$ if higher.
+Every new first item sale in a reverse menu requires $u>t_n$,
+where neither a first singleton nor a bundle can be bought in
+the modified forward menu, by $P_i\ge q_i(t_n)$ and the new
+bundle floor.
+
+When $b>A$ the reverse gain per intermediate $du\,ds$ for the
+forward change is at least
+\[
+ (3u-2)\int_{\{z:C_i(u,z)<s\}}
+ \big(q_i(t_n)-(C_i(u,z)-B_i(u,z))\big)_+\,dz .
+\]
+Indeed each such $z$ gives an interval
+$C_i(u,z)-B_i(u,z)<x<q_i(t_n)$ with $y=s-x$ where the
+original buyer strictly bought a bundle. The same integration
+over $x$ as in Section~\ref{sec:asymwidth} gives this bound
+without counting any reverse cut twice. Here $y$ lies in the
+unit interval since $q_i(t_n)\le P_i(u,z)<s$ and the intermediate
+second price is less than one. Thus, per unit forward change,
+the reverse gain is at least $(3b-2)(Q-k)-o(1)$. For $b\le A$
+use just nonnegativity of the reverse gain. If the asserted
+inequality failed, for fixed sufficiently large $n$ the combined
+gain would be strictly positive on average, contradicting
+optimality. Regularity throughout requires only the almost everywhere
+conditions proved above, including the essential price bounds
+with rational positive margins.
+\end{proof}
+
+\subsection{The endpoint of the singleton comparison}
+\label{sec:asymendpoint}
+The reserve endpoint permits a stronger argument because its cost
+per unit of first-price change tends to zero.
+
+\begin{proposition}[The endpoint of the singleton comparison]\label{prop:asymendpoint}
+Suppose a deterministic auction attains the unrestricted optimum with
+discounted menus for both bidders, and let
+$m$ be a common lower bound on singleton prices as in
+Section~\ref{sec:asymcontact}. Without any continuity assumptions, if
+$b=q_j(A+)>A$, then $d_j(A)\ge b+m$. This includes $b=1$.
+\end{proposition}
+\begin{proof}
+We have $d_j(A)\ge b$ by the price bound. Suppose instead
+$d_j(A)<b+m$. Choose $0<w<\sqrt{2/3}-A$. For $h>0$ small put
+$t_-=b-h$ and choose $0<e<h^2$ so small that
+\[
+ x_+=A+e,\qquad t_+=q_j(x_+)\le b+h,
+ \qquad d_j(x_+)<b+m-3h.
+\]
+This is possible because $d_j$ is right continuous by its definition
+using $u>A$. Put $I=(A,x_+)$ and $J=(t_-,t_+)$.
+
+For $t\in J$ raise $P_i(t,r)$ to at least $x_+$. Such changes
+affect only $r<m$. Indeed for a positive-measure set of $(u,y)$
+with $u>x_+$ one has $C_j(u,y)<b+m-2h$ and hence
+$C_j(u,y)-B_j(u,y)<t$. If $r\ge m$ this forces the opponent to
+receive the first item, precluding $P_i(t,r)<x_+$. It follows from
+\eqref{eq:asymfloor} that every changed price was at least $A$.
+As in the first exchange proof, new second-item purchases cause
+no conflict. Since $C_i\ge\sqrt{2/3}$, the loss rate per
+unit price increase is at most $6e$, and the total loss is
+at most $12he^2$.
+
+Simultaneously cut $P_j(x,y)$ to $t_-$ wherever higher for
+$x\in I$, $0<y<w$. New first singleton awards require $t>t_-$,
+where the first reverse price is at least $x_+$ after the change,
+by $q_j(x_+)=t_+$ and the definition of the increase. Also
+$x+y<\sqrt{2/3}$ for small $h$, so the reverse bundle is excluded.
+All these cuts cross the interval of prices $(b-h,b-h/2)$
+because $P_j(x,y)\ge q_j(x)\ge b$. There $C_j(x,y)\ge b$,
+so \eqref{eq:cutpremium} gives a gain rate at least
+$(3(b-h)-2)h/2$. The gain is at least
+$ew(3(b-h)-2)h^2/4$, which exceeds the loss for small $h$
+because $e<h^2$ and $b>A$. This contradiction proves the claim.
+\end{proof}
+\section{Audit of the boundary results and remaining questions}
+\label{sec:third-audit}
+\paragraph{The unconditional alternatives.}
+One of the following holds. No optimum is deterministic up to a null
+set. Or some optimum is; then each deterministic optimum
+(Theorem~\ref{thm:detcomp}) either gives some bidder strictly positive
+truthful utility against its own type on a set of types of positive
+area or satisfies the hypotheses of Theorem~\ref{thm:boundary}, and not
+both.
+Indeed for each bidder the diagonal utility is
+\[
+ \max(0,t-P_i(t,r),r-B_i(t,r),t+r-C_i(t,r)).
+\]
+Use the canonical versions on regular slices to evaluate this
+quantity. This is a statement about conditional menus on a
+positive measure of rival reports. It does not assign positive
+probability to a tie of the two independent reports.
+The formula is also invariant under replacing the original optimal
+arrays by almost everywhere equal deterministic arrays, since on
+almost every rival slice continuous utilities that agree almost
+everywhere agree everywhere.
+
+By the jump in Theorem~\ref{thm:boundary}, a deterministic auction that
+is optimal among all auctions and has zero diagonal utilities almost
+everywhere cannot have all its conditional price functions
+continuous, even after null changes. On almost every fixed
+$r\in(0,L)$ in the orientation of Theorem~\ref{thm:boundary}, a
+continuous version would make the conditional revenue continuous in
+$t$ by the utility identity. This contradicts the jump. Under bidder
+symmetry and a discount, zero diagonal utilities follow as in
+Section~\ref{sec:barrier}. Symmetrizing an arbitrary deterministic
+optimum by a lottery does not give a deterministic mechanism.
+
+\paragraph{Independent reconstructions.}
+Independent AI-assisted readings checked the strip argument, the
+conditional lotteries, the propagation of separate pricing, and the
+continuum certificate, and independently written programs recomputed
+the integer certificate and the constants. These are internal checks.
+The most sensitive points from those checks and our own review follow.
+\begin{itemize}
+\item In Section~\ref{sec:pressurejump} one compares actual
+menus before passing to limiting prices. The forbidden sets need
+only be nested. Comparing two limiting revenues without the
+persistent gain test would not prove agreement of the prices.
+In the decreasing-upgrade case it is the later purchase of the first
+good that excludes both reverse evaluations. The conclusion reverses
+neither the monotonicity of the reverse demand nor the order of the
+two mixed planes.
+\item For the upward comparison the reverse cost constant is very
+close to the available gain. With the companion rows it is
+$7/18<2L$ on the relevant shell. The inequality follows already
+from $\sqrt2<283/200$. A crude bound of $1/2$ on that cost would
+fail. The strip computation remains valid at $D=1$ because a
+horizontal strip of zero initial height still has the quadratic
+area term. At $u=A$ the choice $W=D-A$ when $D>A$ is admissible
+including equality $W=\Delta$. An atom is charged once, by its area
+in the strip, before taking the second limit.
+\item The two independent integer evaluations in
+Section~\ref{sec:puretail} gave identical component numerators
+$14722832959041787726772$ and $14734029931794726089849$.
+One program integrates a product of distribution functions directly.
+The other keeps physical coordinates and uses exact Simpson integration
+between all distinct breakpoints, including constant scores.
+The bound applies only if separate menus fill the specified interval.
+It would be false as an upper bound on all auctions because the earlier
+deterministic construction exceeds it.
+\item In Section~\ref{sec:cliff} the second fractional row cannot
+win below $p$ because its price difference from the first is exactly
+$p$. At $p=1$ a right-edge tie can contribute to first order. The
+proof uses a lower bound there. In Section~\ref{sec:wider} the
+additional cost is integrated over rival types with the weight
+$f(y)$, including the effect of new first-item awards arbitrarily
+near the original boundary. The endpoint differences after
+replacing $L$ by $39/200$ are $159/160000$ and $3/16000$.
+\item All deterministic and randomized changes specify conditional
+menus built from supporting planes. Capacity checks ignore ties only
+in the full product measure. Section~\ref{sec:rule} supplies the
+pointwise repair for the comparisons. For a deterministic-only
+change one may use the compatible graph repair in
+Section~\ref{sec:detproof}. No comparison assumes a common null
+set of own types at every rival report.
+\end{itemize}
+
+\paragraph{Two missing steps for randomization.}
+First, one would have to exclude the switch for $5/6<T<1$ or
+exhibit a global optimum realizing it. The rectangular result proves
+that a unilateral menu replacement on the terminal pure strip, even
+by an infinite lottery menu, has no prospect of a strict gain with
+the other bidder fixed. A simultaneous change must account for the
+reverse atom. For instance, with $k_-$ and $l$ from
+Proposition~\ref{prop:cliff}, the area
+\[
+ \int_l^{63/100}\min\{T-k_-,y-l\}\,dy
+\]
+is a strictly positive lower bound for its mass. A test that neglects
+the cost on this set because the switching coordinate itself has
+probability zero misses a first-order term. A remaining test is to
+vary both endpoints of this region while charging the reverse losses
+on the same set of reports. The price estimate in
+Section~\ref{sec:wider} alone permits sufficiently large reverse
+barriers.
+
+Second, no argument here rules out positive diagonal utility, that is a
+failure of singleton dominance, in a deterministic optimum. This is open
+for asymmetric bidders with or without a discount, and for symmetric
+bidders without a discount. The results of
+Sections~\ref{sec:asymcontact} to~\ref{sec:asymendpoint} assume a discount for both
+bidders. The exchange also needs continuity points and contested widths
+below $m$. The payment comparison in
+Proposition~\ref{prop:diagonal-projection} does not give a strict
+sign for all possible symmetric premium regions. The minimum-price
+test with arbitrary premiums in Section~\ref{sec:swap-onset} has a
+specified range. The inequalities there cannot be extrapolated by
+continuity beyond that range.
+
+\paragraph{The optimal auction.}
+The new results describe conditional behavior of a hypothetical
+deterministic optimizer and rule out several ways it could behave.
+They supply neither a globally optimal payment schedule nor a
+matching analytical witness in the attained dual. The explicit
+lotteries in the proof are variations. Even the selection of Corollary~\ref{cor:unique} cannot identify all maximizers from a single limit.
+The conclusion of Theorem~\ref{thm:detcomp} about positive-measure
+randomization is conditional on strict revenue separation.
+
+\paragraph{Earlier work and replication.}
+Earlier work determines the Bayesian optimum and a strict gap between
+Bayesian and dominant-strategy revenue (Yin 2026; Atashbar 2026a), and
+the optimal auction for shifted uniform values, under compulsory sale
+and for two-point values (Okada and Mikami 2026; Liu, Liu and Wang
+2026). None of it decides the questions of
+Sections~\ref{sec:boundary} to~\ref{sec:third-audit} for the present model.
+The new proofs use no Lean result; the Lean limitations recorded in the
+appendices still apply. The new integral and constant checks are run by
+\texttt{sh}~\prog{verify-boundary.sh} inside \prog{code/}. The witness
+\prog{code/boundary/pure.z} is the full input of the certificate; how it
+was found is not needed for verification.
 \appendix
 \section{Fang's benchmark and an independent revenue enclosure}
 \label{sec:fang-independent}
@@ -5371,7 +7390,7 @@ because \texttt{lake} and Lean were absent, with about 1.3 GiB free
 for toolchains and dependencies. We did not recompute transitive axioms.
 See \prog{code/butler/README.md} and \prog{code/audit/audit.md} for revisions,
 commands and distinctions between source inspection and kernel verification.
-\setcounter{section}{17}
+\setcounter{section}{20}
 \renewcommand{\thesection}{\arabic{section}}
 \section{How this work was carried out}\label{sec:how}
 
@@ -5394,7 +7413,9 @@ after Theorem~\ref{thm:detcomp}; one step in the proof of Theorem~\ref{thm:tripl
 hypotheses of the results of Section~\ref{sec:reciprocal} were stated in full; the sequences of regular
 menus used in its limits were defined precisely; the converse in Corollary~\ref{cor:zeroprofitprices} was stated with the covering
 inequalities it needs; and two wordings of version~1.0
-were corrected (Sections~\ref{sec:patch} and~\ref{sec:obstruction}). The author has read the statements of the results and
+were corrected (Sections~\ref{sec:patch} and~\ref{sec:obstruction}). In version~1.2:
+the hypothesis that a deterministic auction attains the optimum among all auctions was written into the summaries and into the statements that need it; the conclusions of Theorem~\ref{thm:boundary} were stated for at least one bidder and one labelling of the goods; the separate-tail result was made a numbered proposition; one sentence was added to the proof of Theorem~\ref{thm:boundary}; the inequality certified in Proposition~\ref{prop:puretail} was stated in full; the propositions that hold for every best deterministic auction were separated from those that assume a deterministic optimum among all auctions; and the single-buyer results on bundle discounts and premiums and the benchmark of Yin (2026) were credited.
+ The author has read the statements of the results and
 followed the overall structure of the proofs, but has not checked every argument line by line. The
 line-by-line verification was delegated to a second AI system, \mbox{Claude Fable~5.2}, which checked the
 arguments in separate readings and corrected them where needed. The author is responsible for the content
@@ -5406,7 +7427,10 @@ and for any errors. The results have not yet been peer reviewed.\par}
 text, in which lemmas and corollaries share the counter of the theorems: Theorem~\ref{thm:main},
 Lemmas~\ref{lem:capacitytrans} and~\ref{lem:projection} and Corollary~\ref{cor:unique}. The statements of
 Sections~\ref{sec:detproof} to~\ref{sec:reciprocal}, new in version~1.1, continue the same counter, from
-Theorem~\ref{thm:detcomp} to Theorem~\ref{thm:triples}, so no statement of version~1.0 changed its number. The
+Theorem~\ref{thm:detcomp} to Theorem~\ref{thm:triples}, so no statement of version~1.0 changed its number. The statements of
+Sections~\ref{sec:boundary} and~\ref{sec:relax}, new in version~1.2, continue it, from
+Theorem~\ref{thm:boundary} to Proposition~\ref{prop:asymendpoint}, so no statement of versions~1.0 and~1.1
+changed its number. The
 list also gives the status of the numerical bounds and of the main results that carry no number. Where a result needs hypotheses beyond the model, they are named.
 \begin{itemize}
 \item Theorem~\ref{thm:main} (exact limit representation): proved in Sections~\ref{sec:model}
@@ -5515,6 +7539,55 @@ Section~\ref{sec:forced}, and using Theorem~\ref{thm:class}. Proof followed step
 to~\ref{sec:reciprocal} and of arguments that failed; it states no new result. Its sentences were compared with the sections in the separate reading. A second, independent
 reading compared each of its sentences with Sections~\ref{sec:detproof} to~\ref{sec:reciprocal} and found
 no error.
+\item Theorem~\ref{thm:boundary} (the lowest price under price dominance): proved given that a deterministic
+auction attains the unrestricted optimum, that is, earns at least as much as every randomized auction, and that
+its prices are at least the rival's values for the corresponding goods and bundle almost everywhere. It is a
+necessary condition; the existence of such an auction is not claimed. The lower end $5/6$ of the threshold rests
+on the computer-assisted Proposition~\ref{prop:puretail}. The theorem also rests, through
+Theorem~\ref{thm:triples} and Proposition~\ref{prop:floorstep}, on the computer-assisted bound $m<A$ of
+Section~\ref{sec:forced}. Proof followed step by step in a separate reading, with every constant and derivative recomputed exactly or symbolically. A second, independent reading followed the proof, checked incentives, participation and capacity of each variation for both bidders, recomputed the constants and found no error. One sentence of its proof, for the third item, was added in the second reading.
+\item Proposition~\ref{prop:lowerjump} (separate prices above the reserve in the first case): proved given the
+hypotheses of Theorem~\ref{thm:triples}. Proof followed step by step in a separate reading, with every constant and derivative recomputed exactly or symbolically. A second, independent reading followed the proof, checked incentives, participation and capacity of each variation for both bidders, recomputed the constants and found no error.
+\item Proposition~\ref{prop:separatetail} (a terminal interval of separate menus): proved given the hypotheses of
+Theorem~\ref{thm:triples} and $m=1/2$. Proof followed step by step in a separate reading, with every constant and derivative recomputed exactly or symbolically. A second, independent reading followed the proof, checked incentives, participation and capacity of each variation for both bidders, recomputed the constants and found no error.
+\item Proposition~\ref{prop:puretail} (no early switch to separate menus): proved given the hypotheses of
+Theorem~\ref{thm:triples}; the final inequality is the computer-assisted integer certificate below. Proof followed step by step in a separate reading, with every constant and derivative recomputed exactly or symbolically. A second, independent reading followed the proof, checked incentives, participation and capacity of each variation for both bidders, recomputed the constants and found no error. The two integer checkers were rerun with the same output. A separately written program, from the text alone, reproduced both numerators and the total $29456862890836513816621/33592320000000000000000$ exactly and checked the witness exactly on all 1,679,616 cell pairs; every rounding raises the bound.
+\item The integer certificate of Proposition~\ref{prop:puretail}: computer-assisted. The witness
+\prog{code/boundary/pure.z} holds two integer streams; \prog{code/boundary/pure.py} and, in a different way,
+\prog{code/boundary/pure_audit.py} compute the same two exact numerators and the same exact bound, which is
+below $0.87689278057713$ (the exact values are in \prog{code/boundary-replay.txt}). It excludes the specified
+early switch only and is not a bound on the optimal revenue: it lies below the revenue of a feasible auction.
+The constants of Sections~\ref{sec:cliff} and~\ref{sec:wider} and the two discriminants of
+Section~\ref{sec:relax} are checked by \prog{code/boundary/constants.py}. The two integer checkers were rerun with the same output. A separately written program, from the text alone, reproduced both numerators and the total $29456862890836513816621/33592320000000000000000$ exactly and checked the witness exactly on all 1,679,616 cell pairs; every rounding raises the bound.
+\item Lemma~\ref{lem:wide} (a wider interval of reverse prices) and the rectangular sharpness result of
+Section~\ref{sec:cliff}: proved, for one conditional problem with item~1 forbidden on a given set. Proof followed step by step in a separate reading, with every constant and derivative recomputed exactly or symbolically. A second, independent reading followed the proof, checked incentives, participation and capacity of each variation for both bidders, recomputed the constants and found no error.
+\item Proposition~\ref{prop:cliff} (reverse prices after the switch): proved given the hypotheses of
+Theorem~\ref{thm:triples} and a terminal interval of positive length. Proof followed step by step in a separate reading, with every constant and derivative recomputed exactly or symbolically. A second, independent reading followed the proof, checked incentives, participation and capacity of each variation for both bidders, recomputed the constants and found no error.
+\item The barrier inequalities \eqref{eq:missingrange} (Section~\ref{sec:wider}), the upgrade identity of
+Section~\ref{sec:allplateau} and the inequality \eqref{eq:highfoc} (Section~\ref{sec:highfoc}): proved given the
+hypotheses of Theorem~\ref{thm:triples} (with $m=1/2$ and a terminal interval for the first). Proof followed step by step in a separate reading, with every constant and derivative recomputed exactly or symbolically. A second, independent reading followed the proof, checked incentives, participation and capacity of each variation for both bidders, recomputed the constants and found no error.
+\item Proposition~\ref{prop:premium-contact} (what a bundle premium must protect): proved for an auction that
+maximizes revenue among deterministic auctions; neither bidder symmetry nor bundle dominance is assumed. In
+particular singleton dominance implies the discount property. Proof followed step by step in a separate reading, with every constant and derivative recomputed exactly or symbolically. A second, independent reading followed the proof, checked incentives, participation and capacity of each variation for both bidders, recomputed the constants and found no error. The second reading confirmed that it holds
+exactly under the hypotheses with which Theorem~\ref{thm:boundary} uses it.
+\item Proposition~\ref{prop:diagonal-projection} (a simultaneous change under bidder symmetry): proved for a
+deterministic auction that maximizes revenue among deterministic auctions and whose two bidders have the same
+canonical menus almost everywhere; it gives an inequality, not a strict sign for every symmetric premium region.
+Proof followed step by step in a separate reading, with every constant and derivative recomputed exactly or symbolically. A second, independent reading followed the proof, checked incentives, participation and capacity of each variation for both bidders, recomputed the constants and found no error.
+\item Proposition~\ref{prop:symfloor} (a price floor under bidder symmetry): proved given that a deterministic
+auction attains the unrestricted optimum and the two bidders' canonical menus coincide almost everywhere;
+neither dominance nor a discount is assumed. Proof followed step by step in a separate reading, with every constant and derivative recomputed exactly or symbolically. A second, independent reading followed the proof, checked incentives, participation and capacity of each variation for both bidders, recomputed the constants and found no error.
+\item Proposition~\ref{prop:swap-onset} (the least active price without dominance): proved given a deterministic
+maximizer among all mechanisms with discounted menus; Section~\ref{sec:swap-onset} extends its conclusions
+without a discount under bidder symmetry, and without symmetry when $(4-\sqrt2)/6\le m<1/\sqrt3$. Proof followed step by step in a separate reading, with every constant and derivative recomputed exactly or symbolically. A second, independent reading followed the proof, checked incentives, participation and capacity of each variation for both bidders, recomputed the constants and found no error.
+\item Propositions~\ref{prop:asymcontact}, \ref{prop:asymwidth} and~\ref{prop:asymendpoint} (asymmetric contacts):
+proved given a deterministic unrestricted optimum with discounted menus for both bidders; the exchange of
+Proposition~\ref{prop:asymcontact} needs continuity points and contested widths in $(0,m)$. Proof followed step by step in a separate reading, with every constant and derivative recomputed exactly or symbolically. A second, independent reading followed the proof, checked incentives, participation and capacity of each variation for both bidders, recomputed the constants and found no error.
+\item Proposition~\ref{prop:asymminimum} (an extreme sequence at the lowest price): proved under the same
+discount hypothesis and the stated assumption on near-minimal prices; it gives an inequality only. Proof followed step by step in a separate reading, with every constant and derivative recomputed exactly or symbolically. A second, independent reading followed the proof, checked incentives, participation and capacity of each variation for both bidders, recomputed the constants and found no error.
+\item Section~\ref{sec:third-audit}: a record of the separate checks of Sections~\ref{sec:boundary}
+and~\ref{sec:relax} and of the questions that remain; it states no new result. Its sentences were compared with
+Sections~\ref{sec:boundary} and~\ref{sec:relax} in both readings.
 \end{itemize}
 
 \textbf{What remains open:} The paper gives no effective stopping rule for the limits that define the
@@ -5522,16 +7595,33 @@ allocation at an arbitrary report, and no closed form for the optimal allocation
 grid sizes in Theorem~\ref{thm:main} are too large for direct computation. A finite formula for the optimal
 conditional menus and a practical rate for recovering the optimal actions are open. We do not know whether
 the best deterministic revenue equals the optimal revenue; by Theorem~\ref{thm:detcomp} this is the question
-whether some optimal auction has zero lottery cost $C$. The selected optimizer of Corollary~\ref{cor:unique}
-need not be the only optimal auction, and every statement about all optimal auctions needs its own argument.
-Theorem~\ref{thm:triples} still allows the lowest singleton price to be approached continuously as $t+r$
-decreases to $A+L$ or $r$ decreases to $L$, where the strict separation of Corollary~\ref{cor:noonset} cannot
-be evaluated; a next test would control the cost of changing both bidders' prices at once in a thin
-neighborhood of these boundaries, including the revenue lost on the reverse menu. Even a contradiction under
-the discount and dominance hypotheses of Section~\ref{sec:reciprocal} would leave premiums and asymmetric
-violations of dominance to be excluded, and symmetric averaging does not preserve determinism. For an
-explicit optimum, the conditional maximizations and the joint capacity equalities of
-Theorem~\ref{thm:measuredual} remain to be solved by one admissible pair of menus and prices. The optimal revenue is known only to lie between the two bounds of the
+whether some optimal auction has zero lottery cost $C$, and the randomization alternative of that theorem holds
+only if the two revenues differ. No explicit optimal auction, payment schedule or matching dual witness is
+known; the selected optimizer of Corollary~\ref{cor:unique} need not be the only optimal auction, uniqueness is
+not known, and every statement about all optimal auctions needs its own argument. All results of
+Sections~\ref{sec:reciprocal}, \ref{sec:boundary} and~\ref{sec:relax} are necessary conditions on a
+deterministic auction that is optimal among all auctions, whose existence is open, except
+Propositions~\ref{prop:premium-contact} and~\ref{prop:diagonal-projection}, which need only optimality among
+deterministic auctions; a best deterministic auction exists (Theorem~\ref{thm:detcomp}), so
+Proposition~\ref{prop:premium-contact} applies to it, while the bidder symmetry assumed in
+Proposition~\ref{prop:diagonal-projection} is not known for it. The terminal switch at a threshold
+$T\in(5/6,1)$ in Theorem~\ref{thm:boundary} is a necessary condition only: it is not known whether an optimum
+realizes it or whether it can be excluded, and a simultaneous change that charges the reverse atom is still to be
+done. Singleton dominance (zero diagonal utility) in a deterministic optimum is not proved, for asymmetric
+bidders with or without a bundle discount and for symmetric bidders without a discount
+(Proposition~\ref{prop:diagonal-projection} gives only an inequality); Theorem~\ref{thm:boundary} needs
+dominance, and the discount follows from dominance (Proposition~\ref{prop:premium-contact}); the converse is
+known only under bidder symmetry (Section~\ref{sec:barrier}). The value of the lowest singleton price for
+symmetric bidders without dominance is not known: only the bound $15/32$ of Proposition~\ref{prop:symfloor} is
+proved, and the value $1/2$ of Theorem~\ref{thm:boundary} needs dominance. Whether a best deterministic auction
+has bundle premiums is open; by Proposition~\ref{prop:premium-contact} this is the question whether both bidders
+gain from their singleton options for the same good on a set of profiles of positive measure. Without a discount
+and without symmetry, where the lowest singleton price can occur (Section~\ref{sec:swap-onset}) is shown only
+for $(4-\sqrt2)/6\le m<1/\sqrt3$. The asymmetric restrictions of Sections~\ref{sec:asymcontact}
+to~\ref{sec:asymendpoint} all assume a discount; the exchange excludes contacts only at continuity points with
+both widths in $(0,m)$, and Proposition~\ref{prop:asymminimum} gives only an inequality. Symmetric averaging
+does not preserve determinism. For an explicit optimum, the conditional maximizations and the joint capacity
+equalities of Theorem~\ref{thm:measuredual} remain to be solved by one admissible pair of menus and prices. The optimal revenue is known only to lie between the two bounds of the
 introduction, an interval of width below $0.000942$. The relaxations behind the upper bound drop the incentive
 constraints that link the two goods, and Section~\ref{sec:diagnostic} shows that the pointwise maximizer of
 the scores is not incentive compatible.
@@ -5557,7 +7647,13 @@ difference between the optimal and the best deterministic revenue, and neither d
 Section~\ref{sec:conditional}, whose revenues are conditional on one opponent. Theorem~\ref{thm:help} and the
 localized sale constraint rest on exact integer computations with the stored array \prog{code/upper/stream.z}.
 The checks of Section~\ref{sec:phaseaudit} are internal; they are not an external referee report or a proof
-checked by a theorem prover.
+checked by a theorem prover. The results of Sections~\ref{sec:boundary} and~\ref{sec:relax} are necessary
+conditions under the stated hypotheses; except for Propositions~\ref{prop:premium-contact}
+and~\ref{prop:diagonal-projection} they concern a deterministic auction optimal among all auctions, which is
+not known to exist. The certificate of
+Proposition~\ref{prop:puretail} is computer-assisted (two integer checkers on one witness); it excludes an
+early switch to separate menus only and is not a bound on the optimal revenue. The checks of
+Section~\ref{sec:third-audit} are internal as well.
 
 {\sloppy\textbf{Programs and saved outputs:} The programs are in the folder \prog{code/} of
 \url{https://github.com/tatashbar/revenue-optimal-dsic-auction-two-bidders-two-items}, in the subfolders
@@ -5589,7 +7685,14 @@ package's module \prog{profile}, a name the Python standard library also uses, s
 \prog{lower/} and without Python's isolated mode (\texttt{-I}, \texttt{-P} or \texttt{PYTHONSAFEPATH});
 \prog{verify-structural.sh} does this. The reference output, with the exclusion bound
 $2471232742860947496173/2817928042905600000000$ and the deleted score saving $851475717617948881703$, is in
-\prog{code/structural-replay.txt}.\par}
+\prog{code/structural-replay.txt}. The programs of Sections~\ref{sec:boundary} and~\ref{sec:relax} are in
+\prog{code/boundary/}: \prog{constants.py} checks the rational constants and the two discriminants,
+\prog{pure.py} and \prog{pure_audit.py} evaluate the certificate of Proposition~\ref{prop:puretail} in two
+ways from the witness \prog{pure.z} (9,241,307 bytes: two streams of $35\cdot35\cdot36\cdot36$ signed
+32-bit little-endian integers, compressed by zlib). The command \texttt{sh}~\prog{verify-boundary.sh}, run
+inside \prog{code/}, runs the three programs; they need Python~3 with its standard library only and import
+nothing from \prog{fang/fangrepo/} or \prog{butler/}. The reference output is in
+\prog{code/boundary-replay.txt}.\par}
 
 \textbf{Earlier work:} The lower bound changes the menu construction of Fang (2026), whose auction and revenue
 enclosure are the starting point of Section~\ref{sec:lower}; the upper certificate combines the radial score
@@ -5607,6 +7710,14 @@ in Daskalakis, Deckelbaum and Tzamos (2017, Example~1); existence of a determini
 duals with attainment were known for one buyer (Hart and Nisan 2026; Daskalakis, Deckelbaum and Tzamos 2017;
 Kleiner and Manelli 2019), and strong duality for several bidders under Bayesian incentive compatibility
 (Kolesnikov, Sandomirskiy, Tsyvinski and Zimin 2022).
+On the pure strip of Section~\ref{sec:boundary} the menus $(t,1/2,t+1/2)$ are those of separate
+second-price auctions with reserve $1/2$, the benchmark $R^S$ of Yin (2026, Section~2), which is not optimal
+among dominant-strategy auctions by Theorem~2 of Yin (2026). For a single buyer a bundle discount is not
+without loss of generality (Hart and Reny 2015, Example~1), while for two independent uniform goods the
+single-buyer optimum is deterministic with a bundle discount (Daskalakis, Deckelbaum and Tzamos 2017,
+Section~5.1, Example~1); the explicit two-bidder mechanisms of Fang (2026) and of Okada and Mikami (2026)
+also have bundle discounts, and Proposition~\ref{prop:premium-contact} concerns the conditional menus of a
+two-bidder deterministic optimum.
 Section~\ref{sec:lit} records the other related work and its scope.
 
 \textbf{Changes from version 1.0:} Version~1.1 adds Sections~\ref{sec:detproof} to~\ref{sec:phaseaudit}:
@@ -5619,6 +7730,21 @@ were corrected: the twenty-digit lower bounds for $\widehat R$ and $R_{\rm new}$
 use only digits that follow from the printed bounds on $R_{\rm det}$, and the example of
 Section~\ref{sec:obstruction} states the base prices exactly. The new sections credit the single-buyer and
 Bayesian results they extend; seven references were added. No other result changed.
+
+\textbf{Changes from version 1.1:} Version~1.2 adds Sections~\ref{sec:boundary} to~\ref{sec:third-audit}:
+Theorem~\ref{thm:boundary}, Propositions~\ref{prop:lowerjump} to~\ref{prop:puretail} and~\ref{prop:cliff} and
+Lemma~\ref{lem:wide} on the boundary cases of Theorem~\ref{thm:triples}, Propositions~\ref{prop:premium-contact}
+to~\ref{prop:asymendpoint} on which price assumptions can be removed, equations~\eqref{eq:pressurepre}
+to~\eqref{eq:exchange2}, and an audit of these proofs, with the integer certificate of
+Proposition~\ref{prop:puretail} and its programs. In the abstract one sentence on these results was added, and
+the clause that each bidder must sometimes gain and sometimes lose when the rival's values rise was moved out of
+the abstract (it remains in the introduction). The statements continue the numbering of version~1.1; no
+statement, equation, section or appendix of versions~1.0 and~1.1 was renumbered, and this section is now
+Section~\ref{sec:how}. In Section~\ref{sec:phaseaudit} two sentences were reworded to point to the new sections
+(the heading of its first paragraph and the sentence on the continuous approach to the minimum), and a pointer to
+Proposition~\ref{prop:premium-contact} was added. In the introduction and in this section the plan of the paper,
+the reading guide, the list of open questions, the limits, the programs and the earlier work were extended. No
+other sentence of version~1.1 changed, and no result of versions~1.0 and~1.1 changed.
 
 }
 
