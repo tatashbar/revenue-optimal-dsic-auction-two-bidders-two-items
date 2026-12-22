@@ -2,12 +2,14 @@
 
 **Work in progress.** This text is still being revised. The latest version is always in this repository: check here for updates.
 
-Tohid Atashbar. Version 1.3, 20 December 2026. Not yet peer reviewed.
+Tohid Atashbar. Version 1.4, 22 December 2026. Not yet peer reviewed.
 DOI (all versions): [10.5281/zenodo.25440374](https://doi.org/10.5281/zenodo.25440374). Version 1.0: [10.5281/zenodo.25440375](https://doi.org/10.5281/zenodo.25440375). Version 1.1: [10.5281/zenodo.25442648](https://doi.org/10.5281/zenodo.25442648). Version 1.2: [10.5281/zenodo.25444013](https://doi.org/10.5281/zenodo.25444013). Version 1.3: [10.5281/zenodo.25462797](https://doi.org/10.5281/zenodo.25462797).
 
 ## What this is
 
 A paper (`paper/revenue_optimal_dsic_auction.pdf`, with its LaTeX source `paper/revenue_optimal_dsic_auction.tex`, one file with the reference list inside; the paper has no figures), and in `code/` the programs, input data and certificates that recompute its numbers, with the captured output of a complete run (`code/replay.txt`). `code/README.md` describes the folders `grid/`, `lower/`, `upper/`, `audit/`, `fang/`, `butler/`, `phase/`, `boundary/`, `joint/`, `next/`, `step/`, `new/`, `gap/`, `pivot/`, `orbit/`, `edge/` and `research/`. `code/fang/fangrepo/` and parts of `code/butler/` are material of other authors under their own licences (`THIRD_PARTY.md`). `CHANGES.md` records the versions.
+
+A later text builds on this one and treats any finite numbers of bidders and goods: [A General Theory of Optimal Multi-Item Auctions: Virtual Values, Dominant Strategies, and Revenue Maximization with Arbitrarily Many Bidders and Goods](https://github.com/tatashbar/general-theory-optimal-multi-item-auctions), DOI [10.5281/zenodo.25513089](https://doi.org/10.5281/zenodo.25513089). Since version 1.4 the first page of the paper cites it in a footnote.
 
 ## The question
 
@@ -128,6 +130,6 @@ Text and saved outputs of the author: CC BY 4.0. Programs of the author: MIT. Se
 
 ## How to cite
 
-Atashbar, T. (2026). *A Revenue-Optimal DSIC Auction for Two Bidders and Two Items with Independent Uniform Values: An Exact Limit Construction and Certified Revenue Bounds.* Version 1.3, 20 December 2026. https://doi.org/10.5281/zenodo.25440374 (all versions); https://github.com/tatashbar/revenue-optimal-dsic-auction-two-bidders-two-items. See `CITATION.cff`.
+Atashbar, T. (2026). *A Revenue-Optimal DSIC Auction for Two Bidders and Two Items with Independent Uniform Values: An Exact Limit Construction and Certified Revenue Bounds.* Version 1.4, 22 December 2026. https://doi.org/10.5281/zenodo.25440374 (all versions); https://github.com/tatashbar/revenue-optimal-dsic-auction-two-bidders-two-items. See `CITATION.cff`.
 
 > This repository is part of the **experiments** I run in [my AI Studio](https://github.com/tatashbar/Economic-Modeling-Studio) using different AI models. I choose each problem, propose an approach, and guide the work step by step. I follow the main reasoning and decide whether to accept it, reject it, or suggest an alternative. I generally review the text and code at a high level, looking more closely when needed. So if you ask me about a specific detail later, I'll probably need to revisit it to refresh my memory. Any errors are mine. The results have not yet been peer reviewed.

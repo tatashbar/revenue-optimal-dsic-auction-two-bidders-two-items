@@ -2,7 +2,7 @@
   "title": "A Revenue-Optimal DSIC Auction for Two Bidders and Two Items with Independent Uniform Values: An Exact Limit Construction and Certified Revenue Bounds",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-20",
+  "publication_date": "2026-12-22",
   "creators": [
     {
       "name": "Atashbar, Tohid",
@@ -136,8 +136,13 @@
       "identifier": "https://github.com/tatashbar/revenue-optimal-dsic-auction-two-bidders-two-items",
       "relation": "isSupplementedBy",
       "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25513089",
+      "relation": "cites",
+      "scheme": "doi"
     }
   ],
-  "version": "1.3",
+  "version": "1.4",
   "language": "eng"
 }

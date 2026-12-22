@@ -1,5 +1,11 @@
 # Changes
 
+## Version 1.4 (22 December 2026)
+
+Not yet peer reviewed.
+
+- **Text.** A footnote to the title on the first page cites a later text that builds on this one and treats any finite numbers of bidders and goods ("A General Theory of Optimal Multi-Item Auctions", https://github.com/tatashbar/general-theory-optimal-multi-item-auctions, https://doi.org/10.5281/zenodo.25513089). The last section has a short paragraph "Changes from version 1.3". Nothing else changed: no statement, proof, number or program.
+
 ## Version 1.3 (20 December 2026)
 
 Not yet peer reviewed.
